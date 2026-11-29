@@ -1,12 +1,12 @@
 # Current state
 
-Use the [Alioth manifest and patch series](https://github.com/PocoF3Releases/local_manifests)
-for new checkouts. It reproduces the maintained trees from the
-[November 28 signed user build](evidence/source-refresh-20261128.md).
-See the [sync workflow](operations/framework-manifest.md).
+Source checkpoint **2026-11-28**. Verified 46 maintained branches and 43
+upstream routes. All four native recovery patches reapply.
+The release-signed Alioth user OTA is `EvolutionX-17.0-20261128-alioth-12.4-Unofficial.zip`.
+[Source and build evidence](evidence/source-refresh-20261128.md).
 
-- **Recovery:** native ROM recovery in `~/evo`. Dated PIN/local ZIP acceptance is recorded.
-  Password and Weaver remain unverified.
+- **Recovery:** native ROM recovery in `~/evo`; use the [sync/patch workflow](operations/framework-manifest.md).
+  PIN/local ZIP acceptance is dated; password/Weaver remain unverified.
 - **Parts/audio:** [November 12 checks](state/validation.md#v-parts) retain their dated artifact scope.
 - **Other limits:** haptics scale-zero/physical calibration and the manual display
   color mismatch remain in their topic owners.
