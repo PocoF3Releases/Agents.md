@@ -8,11 +8,10 @@ acceptance target for these changes. [Sources](../state/repositories.yaml),
 
 ## Repository ownership
 
-Recovery-only sources and the patch bundle live in
-[PocoF3Releases-Recovery](https://github.com/PocoF3Releases-Recovery). Shared
-framework/device repositories remain ROM sources with four local authored patches.
-Follow the single [sync, preflight and apply workflow](../operations/framework-manifest.md#recovery-overlay).
-Current public heads and local overlay identities are separate in the source ledger.
+[The Alioth build manifest](https://github.com/PocoF3Releases/local_manifests/tree/cnb)
+uses direct upstream sources and a shared patch series for native recovery and
+ROM. Follow the [sync and apply workflow](../operations/framework-manifest.md#recovery-overlay).
+The source ledger preserves the original November 28 checkout provenance.
 
 ## Existing-key storage and installation
 
