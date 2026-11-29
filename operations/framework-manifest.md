@@ -7,39 +7,20 @@ acceptance stays in the [validation register](../state/validation.md).
 
 ## Framework selection
 
-Install the maintained [poco-frameworks.xml](manifests/poco-frameworks.xml) in
-`.repo/local_manifests/`. It explicitly selects PocoF3Releases `cnb` for both
-framework repositories. Preserve the device/kernel overrides and inspect the
-resolved `repo manifest`; inherited defaults alone do not establish the route.
-Do not hand-edit generated manifests or an upstream manifest to retain our forks.
+Follow the [main organization build guide](https://github.com/PocoF3Releases/.github/blob/main/profile/README.md)
+for the manual branch and path selections. The default Alioth build uses the
+Evolution X manifest and stock EvoX `bootable/recovery`. Its NXP HAL comes from
+LineageOS. Keep release signing keys and the companion GitLab camera source in
+their documented paths. After sync, verify the selected Git heads before building.
 
 ## Recovery overlay
 
-Use [PocoF3Releases-Recovery/local_manifests](https://github.com/PocoF3Releases-Recovery/local_manifests/tree/cnb).
-Keep its XML, `apply-recovery-patches.py`, `patches/series.json` and patch files
-together. Recovery-only dependencies are forked there; shared frameworks/base
-and both Xiaomi device trees remain on the normal ROM repositories.
-
-After preserving existing edits and syncing the selected sources:
-
-```bash
-repo sync -j50
-python3 .repo/local_manifests/apply-recovery-patches.py --check
-python3 .repo/local_manifests/apply-recovery-patches.py
-python3 .repo/local_manifests/apply-recovery-patches.py --check
-```
-
-The runner preflights all projects, verifies patch hashes, rejects incompatible
-or dirty tracked trees and skips an already-applied stack. The final check must
-report zero pending patches for **frameworks/base (1), device/xiaomi/alioth (1),
-and device/xiaomi/sm8250-common (2)**. These local commits are not public ROM tips;
-do not push them into the normal framework/device branches. On a conflict,
-preserve the tree and inspect the exact base/patch before adapting anything.
-
-`-j50` applies to Repo sync, not Soong. Build only when authorized using
-`lineage_alioth-cp2a-user`; use incremental builds for development and reserve
-`m installclean` for release preparation. Native recovery is built with the ROM;
-standalone PBRP is separate. Preserve build/make's upstream linkfiles and groups.
+For optional enhanced recovery, use the
+[single-repository integration guide](https://github.com/PocoF3Releases-Recovery/android_bootable_recovery/tree/cnb/integration).
+Select its `cnb` at `bootable/recovery` and use the runner in `integration/`.
+The 31 mail patches replay on the main source selection across 30 projects.
+A successful final check reports zero pending patches. The standard ROM remains
+`lineage_alioth-cp2a-user`. Keep the recovery overlay commits local.
 
 ## Known sync maintenance
 
@@ -57,8 +38,7 @@ nor reconciles the local tool patch. Do not set it globally or use
 ## Maintained repository ownership
 
 Preserve Evolution-X/LineageOS fork relationships and imported authorship.
-Recovery dependencies from other mirror owners are standalone at their maintained
-URLs. Keep the explicit qcom/sm8250 kernel base from the source ledger; do not
+The optional recovery integration contains the shared-source compatibility patches. Keep the explicit qcom/sm8250 kernel base from the source ledger; do not
 substitute a differently named Xiaomi kernel repository.
 
 Native recovery uses `android_bootable_recovery`. Public tags were removed by the

@@ -39,7 +39,7 @@ subsystems:
     status: maintained
     memory: memory/evox-recovery.md
     keywords: [evox recovery, decryption, gatekeeper, password, sideload, raw image]
-    source_paths: [bootable/recovery, system/vold, system/security, system/sepolicy]
+    source_paths: [bootable/recovery]
   haptics:
     title: Alioth vibrator
     status: maintained

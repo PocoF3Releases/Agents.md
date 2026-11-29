@@ -1,5 +1,5 @@
 schema_version: 4
-observed: '2026-11-28'
+observed: '2026-11-29'
 history_rework: evidence/history-rework-20261122.md
 scope: Current ROM/recovery repositories and maintained tools. Historical PBRP snapshots stay in their
   topic/evidence, not this active source ledger.
@@ -14,13 +14,10 @@ repositories:
   - device/xiaomi/sm8250-common
   selected_ref: aosp-17
   refs:
-    aosp-17: 8686ef7565a95275a4131e17e6f9f7100c2703b6
+    aosp-17: b1a014681b7db7e83d969be1c0c5b27b86068c9a
   commit_links:
-    aosp-17: https://github.com/PocoF3Releases/device_xiaomi_sm8250-common/commit/8686ef7565a95275a4131e17e6f9f7100c2703b6
-  local_a17:
-    head: d3ca16ba4c385ef5b1964b842607c18e4e8d99a1
-    kind: authored_recovery_overlay
-    patches: 2
+    aosp-17: https://github.com/PocoF3Releases/device_xiaomi_sm8250-common/commit/b1a014681b7db7e83d969be1c0c5b27b86068c9a
+  local_a17: matches_selected_ref
 - repository: https://github.com/PocoF3Releases/device_xiaomi_alioth
   role: build_source
   source_tree_paths:
@@ -30,10 +27,7 @@ repositories:
     aosp-17: 337bc9a5a65154b436f3e4dd910b154d550f9a77
   commit_links:
     aosp-17: https://github.com/PocoF3Releases/device_xiaomi_alioth/commit/337bc9a5a65154b436f3e4dd910b154d550f9a77
-  local_a17:
-    head: e63b7fec82b56c77b2a8928a3d7dbc46b9e654a3
-    kind: authored_recovery_overlay
-    patches: 1
+  local_a17: matches_selected_ref
 - repository: https://github.com/PocoF3Releases/vendor_xiaomi_alioth
   role: build_source
   source_tree_paths:
@@ -71,9 +65,9 @@ repositories:
   source_tree_paths: []
   selected_ref: main
   refs:
-    main: 828c52bf7d6b753e04ac91959cdcdedf85d14f01
+    main: bf3468ad2671f2bc6a8fe0f10258328f7dcd6e6b
   commit_links:
-    main: https://github.com/PocoF3Releases/.github/commit/828c52bf7d6b753e04ac91959cdcdedf85d14f01
+    main: https://github.com/PocoF3Releases/.github/commit/bf3468ad2671f2bc6a8fe0f10258328f7dcd6e6b
 - repository: https://github.com/PocoF3Releases/references_code
   role: reference
   source_tree_paths: []
@@ -118,13 +112,10 @@ repositories:
   - frameworks/base
   selected_ref: cnb
   refs:
-    cnb: a11ed8d03dcfce791070bf74cbe080ea1f8fe1b0
+    cnb: 25bdb26aada8f8e99a145a3b279488a8c339de88
   commit_links:
-    cnb: https://github.com/PocoF3Releases/frameworks_base/commit/a11ed8d03dcfce791070bf74cbe080ea1f8fe1b0
-  local_a17:
-    head: 071cf73fd47071ffb38f727eb8905cf9a3a333b0
-    kind: authored_recovery_overlay
-    patches: 1
+    cnb: https://github.com/PocoF3Releases/frameworks_base/commit/25bdb26aada8f8e99a145a3b279488a8c339de88
+  local_a17: matches_selected_ref
 - repository: https://github.com/PocoF3Releases/hardware_qcom-caf_sm8250_display
   role: build_source
   source_tree_paths:
@@ -155,25 +146,15 @@ repositories:
   commit_links:
     cnb: https://github.com/PocoF3Releases/hardware_qcom-caf_sm8250_media/commit/18ed1f636e70e53cb86ec9af81804d31ab76b7e8
   local_a17: matches_selected_ref
-- repository: https://github.com/PocoF3Releases/android_hardware_nxp_nfc
-  role: build_source
-  source_tree_paths:
-  - hardware/nxp/nfc
-  selected_ref: lineage-24.0
-  refs:
-    lineage-24.0: 0b8bf91ca3a41a207ccb7429a553dac771433ca2
-  commit_links:
-    lineage-24.0: https://github.com/PocoF3Releases/android_hardware_nxp_nfc/commit/0b8bf91ca3a41a207ccb7429a553dac771433ca2
-  local_a17: matches_selected_ref
 - repository: https://github.com/PocoF3Releases/vendor_qcom_opensource_usb
   role: build_source
   source_tree_paths:
   - vendor/qcom/opensource/usb
   selected_ref: aosp-17
   refs:
-    aosp-17: 13d94f8120cd7e964921769b616ca084790ce6ed
+    aosp-17: 24cebdfe194964b0688703c92229c53ed1af5e22
   commit_links:
-    aosp-17: https://github.com/PocoF3Releases/vendor_qcom_opensource_usb/commit/13d94f8120cd7e964921769b616ca084790ce6ed
+    aosp-17: https://github.com/PocoF3Releases/vendor_qcom_opensource_usb/commit/24cebdfe194964b0688703c92229c53ed1af5e22
   local_a17: matches_selected_ref
 - repository: https://gitlab.com/johnmart19/vendor_xiaomi_camera
   role: required_camera_prebuilts
@@ -210,100 +191,9 @@ repositories:
   - bootable/recovery
   selected_ref: cnb
   refs:
-    cnb: 77c305cb273c4002cdd295393df5588b949a7f56
+    cnb: 54c309832f06fffa9ea2a2f16f8c999ead61be32
   commit_links:
-    cnb: https://github.com/PocoF3Releases-Recovery/android_bootable_recovery/commit/77c305cb273c4002cdd295393df5588b949a7f56
-  local_a17: matches_selected_ref
-- repository: https://github.com/PocoF3Releases-Recovery/android_build
-  role: build_source
-  source_tree_paths:
-  - build/make
-  selected_ref: cnb
-  refs:
-    cnb: b8de8b034af8da94b52a2b21928ea882cebf89be
-  commit_links:
-    cnb: https://github.com/PocoF3Releases-Recovery/android_build/commit/b8de8b034af8da94b52a2b21928ea882cebf89be
-  local_a17: matches_selected_ref
-- repository: https://github.com/PocoF3Releases-Recovery/android_device_qcom_sepolicy_vndr_legacy-um
-  role: build_source
-  source_tree_paths:
-  - device/qcom/sepolicy_vndr/legacy-um
-  selected_ref: cnb
-  refs:
-    cnb: b9ea4426d41e2af786fb7b6f757b43b44c8a0941
-  commit_links:
-    cnb: https://github.com/PocoF3Releases-Recovery/android_device_qcom_sepolicy_vndr_legacy-um/commit/b9ea4426d41e2af786fb7b6f757b43b44c8a0941
-  local_a17: matches_selected_ref
-- repository: https://github.com/PocoF3Releases-Recovery/android_external_boringssl
-  role: build_source
-  source_tree_paths:
-  - external/boringssl
-  selected_ref: cnb
-  refs:
-    cnb: a4627d84ea9c427305b37e9f2316632650d13638
-  commit_links:
-    cnb: https://github.com/PocoF3Releases-Recovery/android_external_boringssl/commit/a4627d84ea9c427305b37e9f2316632650d13638
-  local_a17: matches_selected_ref
-- repository: https://github.com/PocoF3Releases-Recovery/android_external_bzip2
-  role: build_source
-  source_tree_paths:
-  - external/bzip2
-  selected_ref: cnb
-  refs:
-    cnb: 7189d6b77cb1bfd911aa35427669f32359d34563
-  commit_links:
-    cnb: https://github.com/PocoF3Releases-Recovery/android_external_bzip2/commit/7189d6b77cb1bfd911aa35427669f32359d34563
-  local_a17: matches_selected_ref
-- repository: https://github.com/PocoF3Releases-Recovery/android_external_ntfs-3g
-  role: build_source
-  source_tree_paths:
-  - external/ntfs-3g
-  selected_ref: cnb
-  refs:
-    cnb: 4dab2a170adaa5021995484571a91c46a4ebd0ee
-  commit_links:
-    cnb: https://github.com/PocoF3Releases-Recovery/android_external_ntfs-3g/commit/4dab2a170adaa5021995484571a91c46a4ebd0ee
-  local_a17: matches_selected_ref
-- repository: https://github.com/PocoF3Releases-Recovery/android_external_rust_android-crates-io
-  role: build_source
-  source_tree_paths:
-  - external/rust/android-crates-io
-  selected_ref: cnb
-  refs:
-    cnb: 540deb2cd7ee0e8fa83e98b2d285d06fe2955e0b
-  commit_links:
-    cnb: https://github.com/PocoF3Releases-Recovery/android_external_rust_android-crates-io/commit/540deb2cd7ee0e8fa83e98b2d285d06fe2955e0b
-  local_a17: matches_selected_ref
-- repository: https://github.com/PocoF3Releases-Recovery/android_external_rust_cxx
-  role: build_source
-  source_tree_paths:
-  - external/rust/cxx
-  selected_ref: cnb
-  refs:
-    cnb: 05e8f15beab129bc052062ec974c2103502e6bef
-  commit_links:
-    cnb: https://github.com/PocoF3Releases-Recovery/android_external_rust_cxx/commit/05e8f15beab129bc052062ec974c2103502e6bef
-  local_a17: matches_selected_ref
-- repository: https://github.com/PocoF3Releases-Recovery/android_external_selinux
-  role: build_source
-  source_tree_paths:
-  - external/selinux
-  selected_ref: cnb
-  refs:
-    cnb: 06b9c9b55440318ab624bdcb3ec97611aa407159
-  commit_links:
-    cnb: https://github.com/PocoF3Releases-Recovery/android_external_selinux/commit/06b9c9b55440318ab624bdcb3ec97611aa407159
-  local_a17: matches_selected_ref
-- repository: https://github.com/PocoF3Releases-Recovery/android_external_sqlite
-  role: build_source
-  source_tree_paths:
-  - external/sqlite
-  selected_ref: cnb
-  refs:
-    cnb: 1cd2c86dc702da88a22dd1f038586952163f6350
-  commit_links:
-    cnb: https://github.com/PocoF3Releases-Recovery/android_external_sqlite/commit/1cd2c86dc702da88a22dd1f038586952163f6350
-  local_a17: matches_selected_ref
+    cnb: https://github.com/PocoF3Releases-Recovery/android_bootable_recovery/commit/54c309832f06fffa9ea2a2f16f8c999ead61be32
 - repository: https://github.com/PocoF3Releases/android_hardware_interfaces
   role: build_source
   source_tree_paths: []
@@ -314,215 +204,19 @@ repositories:
     cnb: https://github.com/PocoF3Releases/android_hardware_interfaces/commit/4dfca6cfcae8eca7aa6f362edde8fa19826cd68d
   observation: ROM publication is current; the active enhanced-recovery build selects the recovery-owned
     interfaces repository.
-- repository: https://github.com/PocoF3Releases-Recovery/android_hardware_interfaces
-  role: build_source
-  source_tree_paths:
-  - hardware/interfaces
-  selected_ref: cnb
-  refs:
-    cnb: 9b8c13ee08195367e2dd1623e88a46a694e62119
-  commit_links:
-    cnb: https://github.com/PocoF3Releases-Recovery/android_hardware_interfaces/commit/9b8c13ee08195367e2dd1623e88a46a694e62119
   local_a17: matches_selected_ref
-- repository: https://github.com/PocoF3Releases-Recovery/android_hardware_libhardware_legacy
-  role: build_source
-  source_tree_paths:
-  - hardware/libhardware_legacy
-  selected_ref: cnb
-  refs:
-    cnb: 9daff824cade88955f64b5d158f8d37d555392fb
-  commit_links:
-    cnb: https://github.com/PocoF3Releases-Recovery/android_hardware_libhardware_legacy/commit/9daff824cade88955f64b5d158f8d37d555392fb
-  local_a17: matches_selected_ref
-- repository: https://github.com/PocoF3Releases-Recovery/android_system_apex
-  role: build_source
-  source_tree_paths:
-  - system/apex
-  selected_ref: cnb
-  refs:
-    cnb: f0764b5cf7fc576a501ab8edc0e2085351a02d19
-  commit_links:
-    cnb: https://github.com/PocoF3Releases-Recovery/android_system_apex/commit/f0764b5cf7fc576a501ab8edc0e2085351a02d19
-  local_a17: matches_selected_ref
-- repository: https://github.com/PocoF3Releases-Recovery/android_system_extras
-  role: build_source
-  source_tree_paths:
-  - system/extras
-  selected_ref: cnb
-  refs:
-    cnb: ec6dc3e90120f9cdc8b8b273f001e87af0d12325
-  commit_links:
-    cnb: https://github.com/PocoF3Releases-Recovery/android_system_extras/commit/ec6dc3e90120f9cdc8b8b273f001e87af0d12325
-  local_a17: matches_selected_ref
-- repository: https://github.com/PocoF3Releases-Recovery/android_system_hardware_interfaces
-  role: build_source
-  source_tree_paths:
-  - system/hardware/interfaces
-  selected_ref: cnb
-  refs:
-    cnb: f96e90a520d54d5cfe0293f2a9a2c07777f17e56
-  commit_links:
-    cnb: https://github.com/PocoF3Releases-Recovery/android_system_hardware_interfaces/commit/f96e90a520d54d5cfe0293f2a9a2c07777f17e56
-  local_a17: matches_selected_ref
-- repository: https://github.com/PocoF3Releases-Recovery/android_system_hwservicemanager
-  role: build_source
-  source_tree_paths:
-  - system/hwservicemanager
-  selected_ref: cnb
-  refs:
-    cnb: 4d227f23b4b91b1904c4af63681bc3c0f373ab8f
-  commit_links:
-    cnb: https://github.com/PocoF3Releases-Recovery/android_system_hwservicemanager/commit/4d227f23b4b91b1904c4af63681bc3c0f373ab8f
-  local_a17: matches_selected_ref
-- repository: https://github.com/PocoF3Releases-Recovery/android_system_incremental_delivery
-  role: build_source
-  source_tree_paths:
-  - system/incremental_delivery
-  selected_ref: cnb
-  refs:
-    cnb: 2bd0d18cf7ae41966582b93c7e3c097770842907
-  commit_links:
-    cnb: https://github.com/PocoF3Releases-Recovery/android_system_incremental_delivery/commit/2bd0d18cf7ae41966582b93c7e3c097770842907
-  local_a17: matches_selected_ref
-- repository: https://github.com/PocoF3Releases-Recovery/android_system_keymaster
-  role: build_source
-  source_tree_paths:
-  - system/keymaster
-  selected_ref: cnb
-  refs:
-    cnb: 1a68a6b22bbb51447042eae2c353f9281455d6e3
-  commit_links:
-    cnb: https://github.com/PocoF3Releases-Recovery/android_system_keymaster/commit/1a68a6b22bbb51447042eae2c353f9281455d6e3
-  local_a17: matches_selected_ref
-- repository: https://github.com/PocoF3Releases-Recovery/android_system_libcppbor
-  role: build_source
-  source_tree_paths:
-  - system/libcppbor
-  selected_ref: cnb
-  refs:
-    cnb: 4de6616351d0d9bf59650dcbe73e72b23c77a4c7
-  commit_links:
-    cnb: https://github.com/PocoF3Releases-Recovery/android_system_libcppbor/commit/4de6616351d0d9bf59650dcbe73e72b23c77a4c7
-  local_a17: matches_selected_ref
-- repository: https://github.com/PocoF3Releases-Recovery/android_system_libhidl
-  role: build_source
-  source_tree_paths:
-  - system/libhidl
-  selected_ref: cnb
-  refs:
-    cnb: baf7a07f57fdeea4df1d18126e0b9ada13f2783c
-  commit_links:
-    cnb: https://github.com/PocoF3Releases-Recovery/android_system_libhidl/commit/baf7a07f57fdeea4df1d18126e0b9ada13f2783c
-  local_a17: matches_selected_ref
-- repository: https://github.com/PocoF3Releases-Recovery/android_system_librustutils
-  role: build_source
-  source_tree_paths:
-  - system/librustutils
-  selected_ref: cnb
-  refs:
-    cnb: 919d84458c81e5c144a5e373aeb1fe947ffe324b
-  commit_links:
-    cnb: https://github.com/PocoF3Releases-Recovery/android_system_librustutils/commit/919d84458c81e5c144a5e373aeb1fe947ffe324b
-  local_a17: matches_selected_ref
-- repository: https://github.com/PocoF3Releases-Recovery/android_system_libvintf
-  role: build_source
-  source_tree_paths:
-  - system/libvintf
-  selected_ref: cnb
-  refs:
-    cnb: f9beb4d0713b22b7afda414d73e0be5102fc7397
-  commit_links:
-    cnb: https://github.com/PocoF3Releases-Recovery/android_system_libvintf/commit/f9beb4d0713b22b7afda414d73e0be5102fc7397
-  local_a17: matches_selected_ref
-- repository: https://github.com/PocoF3Releases-Recovery/android_system_logging
-  role: build_source
-  source_tree_paths:
-  - system/logging
-  selected_ref: cnb
-  refs:
-    cnb: d29f49e8db151f88cb9d82794c9940b12f70a674
-  commit_links:
-    cnb: https://github.com/PocoF3Releases-Recovery/android_system_logging/commit/d29f49e8db151f88cb9d82794c9940b12f70a674
-  local_a17: matches_selected_ref
-- repository: https://github.com/PocoF3Releases-Recovery/android_system_security
-  role: build_source
-  source_tree_paths:
-  - system/security
-  selected_ref: cnb
-  refs:
-    cnb: 782168fe0ad3e36cf35dd53c4443f46e73bf6085
-  commit_links:
-    cnb: https://github.com/PocoF3Releases-Recovery/android_system_security/commit/782168fe0ad3e36cf35dd53c4443f46e73bf6085
-  local_a17: matches_selected_ref
-- repository: https://github.com/PocoF3Releases-Recovery/android_system_sepolicy
-  role: build_source
-  source_tree_paths:
-  - system/sepolicy
-  selected_ref: cnb
-  refs:
-    cnb: 82e746fcc0b41d91a446d9effd4b0b595a6202f3
-  commit_links:
-    cnb: https://github.com/PocoF3Releases-Recovery/android_system_sepolicy/commit/82e746fcc0b41d91a446d9effd4b0b595a6202f3
-  local_a17: matches_selected_ref
-- repository: https://github.com/PocoF3Releases-Recovery/android_system_server_configurable_flags
-  role: build_source
-  source_tree_paths:
-  - system/server_configurable_flags
-  selected_ref: cnb
-  refs:
-    cnb: f7e8f56cb94549d14f329eddc7bea0bc1c7cfcc5
-  commit_links:
-    cnb: https://github.com/PocoF3Releases-Recovery/android_system_server_configurable_flags/commit/f7e8f56cb94549d14f329eddc7bea0bc1c7cfcc5
-  local_a17: matches_selected_ref
-- repository: https://github.com/PocoF3Releases-Recovery/android_system_tools_aidl
-  role: build_source
-  source_tree_paths:
-  - system/tools/aidl
-  selected_ref: cnb
-  refs:
-    cnb: a6f212cfd3939db4f214acf28431361aaa444940
-  commit_links:
-    cnb: https://github.com/PocoF3Releases-Recovery/android_system_tools_aidl/commit/a6f212cfd3939db4f214acf28431361aaa444940
-  local_a17: matches_selected_ref
-- repository: https://github.com/PocoF3Releases-Recovery/android_system_vold
-  role: build_source
-  source_tree_paths:
-  - system/vold
-  selected_ref: cnb
-  refs:
-    cnb: e110086ef9e36a3d67f7f3045ed0c395dbaadb28
-  commit_links:
-    cnb: https://github.com/PocoF3Releases-Recovery/android_system_vold/commit/e110086ef9e36a3d67f7f3045ed0c395dbaadb28
-  local_a17: matches_selected_ref
-- repository: https://github.com/PocoF3Releases-Recovery/local_manifests
-  role: build_source
-  source_tree_paths:
-  - .repo/local_manifests
-  selected_ref: cnb
-  refs:
-    cnb: 3bd120708f8b9db757e464eaf81e15604f906f0c
-  commit_links:
-    cnb: https://github.com/PocoF3Releases-Recovery/local_manifests/commit/3bd120708f8b9db757e464eaf81e15604f906f0c
-  observation: Published runner, XML and four mail patches match the live checkout; all three recovery
-    overlay trees replay exactly.
 - repository: https://github.com/PocoF3Releases-Recovery/.github
   role: organization_profile
   source_tree_paths: []
   selected_ref: main
   refs:
-    main: fea05aaf07c0bf5bf5ff7b2b1546535f693954d9
+    main: fc4b733634043c25c410c5aaebdef50c352face2
   commit_links:
-    main: https://github.com/PocoF3Releases-Recovery/.github/commit/fea05aaf07c0bf5bf5ff7b2b1546535f693954d9
+    main: https://github.com/PocoF3Releases-Recovery/.github/commit/fc4b733634043c25c410c5aaebdef50c352face2
 workspace:
   android17_root: ~/evo
   recovery_workflow: operations/framework-manifest.md
-  local_overlays: Four published mail patches on three shared ROM repositories; local overlay heads are
-    not public branch tips.
+  local_overlays: Stock recovery is the default. The optional enhanced recovery carries its own replayable patch set.
 verification:
-  evidence: evidence/source-refresh-20261128.md
-  scope: Maintained upstream ancestry, recovery replay and release-signed Alioth OTA verified.
-  maintained_repositories_checked: 46
-  published_heads_checked: 46
-  canonical_routes_zero_behind: 43
-  build_routes_checked: 44
-  metadata_followup: evidence/attribution-variants-20261114.md
+  scope: Published source heads, stock checkout selection, and optional recovery patch replay verified.
+  historical_build_evidence: evidence/source-refresh-20261128.md

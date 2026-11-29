@@ -8,11 +8,10 @@ acceptance target for these changes. [Sources](../state/repositories.yaml),
 
 ## Repository ownership
 
-Recovery-only sources and the patch bundle live in
-[PocoF3Releases-Recovery](https://github.com/PocoF3Releases-Recovery). Shared
-framework/device repositories remain ROM sources with four local authored patches.
-Follow the single [sync, preflight and apply workflow](../operations/framework-manifest.md#recovery-overlay).
-Current public heads and local overlay identities are separate in the source ledger.
+The optional recovery code, Magisk/APatch installers and 31 integration patches
+live in [android_bootable_recovery](https://github.com/PocoF3Releases-Recovery/android_bootable_recovery).
+Follow the [source and replay workflow](../operations/framework-manifest.md#recovery-overlay).
+The regular Alioth build selects EvoX stock recovery.
 
 ## Existing-key storage and installation
 
