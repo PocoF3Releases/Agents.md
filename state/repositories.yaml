@@ -1,5 +1,5 @@
 schema_version: 4
-observed: '2026-11-29'
+observed: '2026-12-02'
 history_rework: evidence/history-rework-20261122.md
 scope: Current ROM/recovery repositories and maintained tools. Historical PBRP snapshots stay in their
   topic/evidence, not this active source ledger.
@@ -14,9 +14,9 @@ repositories:
   - device/xiaomi/sm8250-common
   selected_ref: aosp-17
   refs:
-    aosp-17: b1a014681b7db7e83d969be1c0c5b27b86068c9a
+    aosp-17: b952258c3b7bd3aa8b679eb23c7a8ffd9c7d1332
   commit_links:
-    aosp-17: https://github.com/PocoF3Releases/device_xiaomi_sm8250-common/commit/b1a014681b7db7e83d969be1c0c5b27b86068c9a
+    aosp-17: https://github.com/PocoF3Releases/device_xiaomi_sm8250-common/commit/b952258c3b7bd3aa8b679eb23c7a8ffd9c7d1332
   local_a17: matches_selected_ref
 - repository: https://github.com/PocoF3Releases/device_xiaomi_alioth
   role: build_source
@@ -24,9 +24,9 @@ repositories:
   - device/xiaomi/alioth
   selected_ref: aosp-17
   refs:
-    aosp-17: 337bc9a5a65154b436f3e4dd910b154d550f9a77
+    aosp-17: 5ced569ed4639500455c6a39761ad6a916c52464
   commit_links:
-    aosp-17: https://github.com/PocoF3Releases/device_xiaomi_alioth/commit/337bc9a5a65154b436f3e4dd910b154d550f9a77
+    aosp-17: https://github.com/PocoF3Releases/device_xiaomi_alioth/commit/5ced569ed4639500455c6a39761ad6a916c52464
   local_a17: matches_selected_ref
 - repository: https://github.com/PocoF3Releases/vendor_xiaomi_alioth
   role: build_source
@@ -34,9 +34,9 @@ repositories:
   - vendor/xiaomi/alioth
   selected_ref: aosp-17
   refs:
-    aosp-17: e74fcf1153a7dab955e91de65b0eb582e951f6d9
+    aosp-17: 4b83640c9786bb1a72e31a90d2476bc91761473d
   commit_links:
-    aosp-17: https://github.com/PocoF3Releases/vendor_xiaomi_alioth/commit/e74fcf1153a7dab955e91de65b0eb582e951f6d9
+    aosp-17: https://github.com/PocoF3Releases/vendor_xiaomi_alioth/commit/4b83640c9786bb1a72e31a90d2476bc91761473d
   local_a17: matches_selected_ref
 - repository: https://github.com/PocoF3Releases/vendor_xiaomi_sm8250-common
   role: build_source
@@ -44,9 +44,9 @@ repositories:
   - vendor/xiaomi/sm8250-common
   selected_ref: aosp-17
   refs:
-    aosp-17: da891a8d9fc84e5fb230493bb17377c036cfc986
+    aosp-17: 410c05adc558aaec7f272f27fda11382cbade665
   commit_links:
-    aosp-17: https://github.com/PocoF3Releases/vendor_xiaomi_sm8250-common/commit/da891a8d9fc84e5fb230493bb17377c036cfc986
+    aosp-17: https://github.com/PocoF3Releases/vendor_xiaomi_sm8250-common/commit/410c05adc558aaec7f272f27fda11382cbade665
   local_a17: matches_selected_ref
 - repository: https://github.com/PocoF3Releases/kernel_xiaomi_sm8250
   role: build_source
@@ -54,9 +54,9 @@ repositories:
   - kernel/xiaomi/sm8250
   selected_ref: aosp-17
   refs:
-    aosp-17: 576e2593cf8c361a7f7ea3f6133a8964cb9cb34d
+    aosp-17: 54312a8c7c3d3d2832e45edb41d6186e6b49f244
   commit_links:
-    aosp-17: https://github.com/PocoF3Releases/kernel_xiaomi_sm8250/commit/576e2593cf8c361a7f7ea3f6133a8964cb9cb34d
+    aosp-17: https://github.com/PocoF3Releases/kernel_xiaomi_sm8250/commit/54312a8c7c3d3d2832e45edb41d6186e6b49f244
   local_a17: matches_selected_ref
   observation: 'Canonical base: LineageOS/android_kernel_qcom_sm8250 lineage-20; current source identity
     is separate from dated device acceptance. Rebased 2026-11-22 onto 962c0fd; previous tip kept as aosp-17-pre-rebase-20261122.'
@@ -73,18 +73,18 @@ repositories:
   source_tree_paths: []
   selected_ref: main
   refs:
-    main: afb115c5ff3fa1d6f56bda2807b597f239f79104
+    main: 2732cb809dc996830676923b45bf5b59acfa3df5
   commit_links:
-    main: https://github.com/PocoF3Releases/references_code/commit/afb115c5ff3fa1d6f56bda2807b597f239f79104
+    main: https://github.com/PocoF3Releases/references_code/commit/2732cb809dc996830676923b45bf5b59acfa3df5
 - repository: https://github.com/PocoF3Releases/hardware_xiaomi
   role: build_source
   source_tree_paths:
   - hardware/xiaomi
   selected_ref: cnb
   refs:
-    cnb: 3068f018dbd341e3b9d1fe3fc10cbd48997dccc1
+    cnb: e8a0c2487dc165aabb625b65bb7bccc34a03c15a
   commit_links:
-    cnb: https://github.com/PocoF3Releases/hardware_xiaomi/commit/3068f018dbd341e3b9d1fe3fc10cbd48997dccc1
+    cnb: https://github.com/PocoF3Releases/hardware_xiaomi/commit/e8a0c2487dc165aabb625b65bb7bccc34a03c15a
   local_a17: matches_selected_ref
 - repository: https://github.com/PocoF3Releases/device_xiaomi_camera
   role: build_source
@@ -92,9 +92,9 @@ repositories:
   - device/xiaomi/camera
   selected_ref: aosp-17
   refs:
-    aosp-17: fc31247b8018cf6f5bf46d836b774556b935d10a
+    aosp-17: d13dbbc2bf46850851ef538c4041674e3fde2218
   commit_links:
-    aosp-17: https://github.com/PocoF3Releases/device_xiaomi_camera/commit/fc31247b8018cf6f5bf46d836b774556b935d10a
+    aosp-17: https://github.com/PocoF3Releases/device_xiaomi_camera/commit/d13dbbc2bf46850851ef538c4041674e3fde2218
   local_a17: matches_selected_ref
 - repository: https://github.com/PocoF3Releases/frameworks_av
   role: build_source
@@ -102,9 +102,9 @@ repositories:
   - frameworks/av
   selected_ref: cnb
   refs:
-    cnb: fa60bef03e46e3a41758c0f958a52ab7a0256378
+    cnb: 9cb577fae4ead27508d085fa5be7536222f48385
   commit_links:
-    cnb: https://github.com/PocoF3Releases/frameworks_av/commit/fa60bef03e46e3a41758c0f958a52ab7a0256378
+    cnb: https://github.com/PocoF3Releases/frameworks_av/commit/9cb577fae4ead27508d085fa5be7536222f48385
   local_a17: matches_selected_ref
 - repository: https://github.com/PocoF3Releases/frameworks_base
   role: build_source
@@ -112,9 +112,9 @@ repositories:
   - frameworks/base
   selected_ref: cnb
   refs:
-    cnb: 25bdb26aada8f8e99a145a3b279488a8c339de88
+    cnb: ff8d64ca1d1423cb4788528d468b3fc6c6cab5d4
   commit_links:
-    cnb: https://github.com/PocoF3Releases/frameworks_base/commit/25bdb26aada8f8e99a145a3b279488a8c339de88
+    cnb: https://github.com/PocoF3Releases/frameworks_base/commit/ff8d64ca1d1423cb4788528d468b3fc6c6cab5d4
   local_a17: matches_selected_ref
 - repository: https://github.com/PocoF3Releases/hardware_qcom-caf_sm8250_display
   role: build_source
@@ -122,9 +122,9 @@ repositories:
   - hardware/qcom-caf/sm8250/display
   selected_ref: cnb
   refs:
-    cnb: cfff980c725984e750b6bec703977096f5e5efc4
+    cnb: fd2d217963c19382148e5f6c40732ff253d4797e
   commit_links:
-    cnb: https://github.com/PocoF3Releases/hardware_qcom-caf_sm8250_display/commit/cfff980c725984e750b6bec703977096f5e5efc4
+    cnb: https://github.com/PocoF3Releases/hardware_qcom-caf_sm8250_display/commit/fd2d217963c19382148e5f6c40732ff253d4797e
   local_a17: matches_selected_ref
 - repository: https://github.com/PocoF3Releases/hardware_qcom-caf_sm8250_audio
   role: build_source
@@ -132,9 +132,9 @@ repositories:
   - hardware/qcom-caf/sm8250/audio
   selected_ref: cnb
   refs:
-    cnb: d5e9d2723f341962f11f22f074df486264c6e972
+    cnb: cc084f129a07d0bb2f90a0a1cd750e0001c5187c
   commit_links:
-    cnb: https://github.com/PocoF3Releases/hardware_qcom-caf_sm8250_audio/commit/d5e9d2723f341962f11f22f074df486264c6e972
+    cnb: https://github.com/PocoF3Releases/hardware_qcom-caf_sm8250_audio/commit/cc084f129a07d0bb2f90a0a1cd750e0001c5187c
   local_a17: matches_selected_ref
 - repository: https://github.com/PocoF3Releases/hardware_qcom-caf_sm8250_media
   role: build_source
@@ -142,9 +142,9 @@ repositories:
   - hardware/qcom-caf/sm8250/media
   selected_ref: cnb
   refs:
-    cnb: 18ed1f636e70e53cb86ec9af81804d31ab76b7e8
+    cnb: 28404c0fb75d45f9fc107036aac36b9f43b29d8b
   commit_links:
-    cnb: https://github.com/PocoF3Releases/hardware_qcom-caf_sm8250_media/commit/18ed1f636e70e53cb86ec9af81804d31ab76b7e8
+    cnb: https://github.com/PocoF3Releases/hardware_qcom-caf_sm8250_media/commit/28404c0fb75d45f9fc107036aac36b9f43b29d8b
   local_a17: matches_selected_ref
 - repository: https://github.com/PocoF3Releases/vendor_qcom_opensource_usb
   role: build_source
@@ -152,9 +152,9 @@ repositories:
   - vendor/qcom/opensource/usb
   selected_ref: aosp-17
   refs:
-    aosp-17: 24cebdfe194964b0688703c92229c53ed1af5e22
+    aosp-17: e6e2006ee85b8ad2297dada753065e678281b260
   commit_links:
-    aosp-17: https://github.com/PocoF3Releases/vendor_qcom_opensource_usb/commit/24cebdfe194964b0688703c92229c53ed1af5e22
+    aosp-17: https://github.com/PocoF3Releases/vendor_qcom_opensource_usb/commit/e6e2006ee85b8ad2297dada753065e678281b260
   local_a17: matches_selected_ref
 - repository: https://gitlab.com/johnmart19/vendor_xiaomi_camera
   role: required_camera_prebuilts
@@ -162,9 +162,9 @@ repositories:
   - vendor/xiaomi/camera
   selected_ref: aosp-17
   refs:
-    aosp-17: 7b976e20608a1136355fefd354835b0d642a37a6
+    aosp-17: cd9b767078f55050d1db02a3ca4df8ac51ae047c
   commit_links:
-    aosp-17: https://gitlab.com/johnmart19/vendor_xiaomi_camera/-/commit/7b976e20608a1136355fefd354835b0d642a37a6
+    aosp-17: https://gitlab.com/johnmart19/vendor_xiaomi_camera/-/commit/cd9b767078f55050d1db02a3ca4df8ac51ae047c
   local_a17: matches_selected_ref
 - repository: https://github.com/johnmart19/repoindex
   role: tool
@@ -181,9 +181,9 @@ repositories:
   - external/tinycompress
   selected_ref: lineage-24.0
   refs:
-    lineage-24.0: 46b89c51700e40a5eb1d666013c7aa77099671b1
+    lineage-24.0: f34b0709760b162049bce273976705de1181af7d
   commit_links:
-    lineage-24.0: https://github.com/PocoF3Releases/external_tinycompress/commit/46b89c51700e40a5eb1d666013c7aa77099671b1
+    lineage-24.0: https://github.com/PocoF3Releases/external_tinycompress/commit/f34b0709760b162049bce273976705de1181af7d
   local_a17: matches_selected_ref
 - repository: https://github.com/PocoF3Releases-Recovery/android_bootable_recovery
   role: build_source
@@ -191,17 +191,17 @@ repositories:
   - bootable/recovery
   selected_ref: cnb
   refs:
-    cnb: 54c309832f06fffa9ea2a2f16f8c999ead61be32
+    cnb: b89582b2ad679ba11649f63d5891f5208c39812a
   commit_links:
-    cnb: https://github.com/PocoF3Releases-Recovery/android_bootable_recovery/commit/54c309832f06fffa9ea2a2f16f8c999ead61be32
+    cnb: https://github.com/PocoF3Releases-Recovery/android_bootable_recovery/commit/b89582b2ad679ba11649f63d5891f5208c39812a
 - repository: https://github.com/PocoF3Releases/android_hardware_interfaces
   role: build_source
   source_tree_paths: []
   selected_ref: cnb
   refs:
-    cnb: 4dfca6cfcae8eca7aa6f362edde8fa19826cd68d
+    cnb: c5ef22c0f86d3b2e78b5cc3fdfde561ff8dd3295
   commit_links:
-    cnb: https://github.com/PocoF3Releases/android_hardware_interfaces/commit/4dfca6cfcae8eca7aa6f362edde8fa19826cd68d
+    cnb: https://github.com/PocoF3Releases/android_hardware_interfaces/commit/c5ef22c0f86d3b2e78b5cc3fdfde561ff8dd3295
   observation: ROM publication is current; the active enhanced-recovery build selects the recovery-owned
     interfaces repository.
   local_a17: matches_selected_ref
@@ -219,4 +219,5 @@ workspace:
   local_overlays: Stock recovery is the default. The optional enhanced recovery carries its own replayable patch set.
 verification:
   scope: Published source heads, stock checkout selection, and optional recovery patch replay verified.
+  evidence: evidence/source-refresh-20261202.md
   historical_build_evidence: evidence/source-refresh-20261128.md

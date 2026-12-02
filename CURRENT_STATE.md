@@ -1,6 +1,6 @@
 # Current state
 
-Source checkpoint **2026-11-29**. Main branches select stock recovery. The optional recovery patch set replays on the same base.
+Source checkpoint **2026-12-02**. Main branches select stock recovery. The optional recovery patch set replays on the same base.
 The release-signed Alioth user OTA is `EvolutionX-17.0-20261128-alioth-12.4-Unofficial.zip`.
 [Source and build evidence](evidence/source-refresh-20261128.md).
 
