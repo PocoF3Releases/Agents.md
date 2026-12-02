@@ -191,9 +191,9 @@ repositories:
   - bootable/recovery
   selected_ref: cnb
   refs:
-    cnb: b89582b2ad679ba11649f63d5891f5208c39812a
+    cnb: 9080e2370ffaf2b33b858a44df259920642b94c0
   commit_links:
-    cnb: https://github.com/PocoF3Releases/android_bootable_recovery/commit/b89582b2ad679ba11649f63d5891f5208c39812a
+    cnb: https://github.com/PocoF3Releases/android_bootable_recovery/commit/9080e2370ffaf2b33b858a44df259920642b94c0
 - repository: https://github.com/PocoF3Releases/android_hardware_interfaces
   role: build_source
   source_tree_paths: []
