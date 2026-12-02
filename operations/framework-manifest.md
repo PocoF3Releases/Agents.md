@@ -16,7 +16,7 @@ their documented paths. After sync, verify the selected Git heads before buildin
 ## Recovery overlay
 
 For optional enhanced recovery, use the
-[single-repository integration guide](https://github.com/PocoF3Releases-Recovery/android_bootable_recovery/tree/cnb/integration).
+[single-repository integration guide](https://github.com/PocoF3Releases/android_bootable_recovery/tree/cnb/integration).
 Select its `cnb` at `bootable/recovery` and use the runner in `integration/`.
 The 31 mail patches replay on the main source selection across 30 projects.
 A successful final check reports zero pending patches. The standard ROM remains

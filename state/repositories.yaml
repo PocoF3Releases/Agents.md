@@ -65,9 +65,9 @@ repositories:
   source_tree_paths: []
   selected_ref: main
   refs:
-    main: bf3468ad2671f2bc6a8fe0f10258328f7dcd6e6b
+    main: 3f9c7e9c7296fea5e02dfd2a876384b43a543334
   commit_links:
-    main: https://github.com/PocoF3Releases/.github/commit/bf3468ad2671f2bc6a8fe0f10258328f7dcd6e6b
+    main: https://github.com/PocoF3Releases/.github/commit/3f9c7e9c7296fea5e02dfd2a876384b43a543334
 - repository: https://github.com/PocoF3Releases/references_code
   role: reference
   source_tree_paths: []
@@ -185,7 +185,7 @@ repositories:
   commit_links:
     lineage-24.0: https://github.com/PocoF3Releases/external_tinycompress/commit/f34b0709760b162049bce273976705de1181af7d
   local_a17: matches_selected_ref
-- repository: https://github.com/PocoF3Releases-Recovery/android_bootable_recovery
+- repository: https://github.com/PocoF3Releases/android_bootable_recovery
   role: build_source
   source_tree_paths:
   - bootable/recovery
@@ -193,7 +193,7 @@ repositories:
   refs:
     cnb: b89582b2ad679ba11649f63d5891f5208c39812a
   commit_links:
-    cnb: https://github.com/PocoF3Releases-Recovery/android_bootable_recovery/commit/b89582b2ad679ba11649f63d5891f5208c39812a
+    cnb: https://github.com/PocoF3Releases/android_bootable_recovery/commit/b89582b2ad679ba11649f63d5891f5208c39812a
 - repository: https://github.com/PocoF3Releases/android_hardware_interfaces
   role: build_source
   source_tree_paths: []
@@ -205,14 +205,6 @@ repositories:
   observation: ROM publication is current; the active enhanced-recovery build selects the recovery-owned
     interfaces repository.
   local_a17: matches_selected_ref
-- repository: https://github.com/PocoF3Releases-Recovery/.github
-  role: organization_profile
-  source_tree_paths: []
-  selected_ref: main
-  refs:
-    main: fc4b733634043c25c410c5aaebdef50c352face2
-  commit_links:
-    main: https://github.com/PocoF3Releases-Recovery/.github/commit/fc4b733634043c25c410c5aaebdef50c352face2
 workspace:
   android17_root: ~/evo
   recovery_workflow: operations/framework-manifest.md

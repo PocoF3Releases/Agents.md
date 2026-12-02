@@ -9,9 +9,10 @@ acceptance target for these changes. [Sources](../state/repositories.yaml),
 ## Repository ownership
 
 The optional recovery code, Magisk/APatch installers and 31 integration patches
-live in [android_bootable_recovery](https://github.com/PocoF3Releases-Recovery/android_bootable_recovery).
+live in [android_bootable_recovery](https://github.com/PocoF3Releases/android_bootable_recovery).
 Follow the [source and replay workflow](../operations/framework-manifest.md#recovery-overlay).
-The regular Alioth build selects EvoX stock recovery.
+The regular Alioth build selects EvoX stock recovery. The December 2 move preserved the
+recovery tree and all 30 patched project trees in a fresh-clone replay.
 
 ## Existing-key storage and installation
 
