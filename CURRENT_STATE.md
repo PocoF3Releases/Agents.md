@@ -10,6 +10,7 @@ The release-signed Alioth user OTA is `EvolutionX-17.0-20261128-alioth-12.4-Unof
 - **Other limits:** haptics scale-zero/physical calibration and the manual display
   color mismatch remain in their topic owners.
 - **Release status:** [November 4 published baseline](state/releases.md).
+- **Dec 5:** kernel `e1066fe`; Daybreak 0 open ([review](evidence/daybreak-20261205.md))
 
 | Task | Read |
 | --- | --- |

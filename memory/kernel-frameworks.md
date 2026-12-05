@@ -88,3 +88,4 @@ phone checks pass. Exact human upstream replacements are now applied and reteste
 [replacement acceptance](../evidence/shutdown-upstream-review-20261025.md) owns
 source links and test limits. Earlier observer/live-policy setups were temporary,
 with no persistent autoload; they are not current-boot acceptance.
+[Dec 5 Daybreak](../evidence/daybreak-20261205.md): all merged.

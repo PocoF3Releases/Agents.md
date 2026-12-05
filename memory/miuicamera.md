@@ -76,3 +76,6 @@ six-clip MiuiCamera matrix with the mapped guarded HAL identified by hash. All
 frames decode on-device; main 4K60 remains about 60fps, ultrawide UI 60 remains
 about 30fps, and switching ultrawide to 4K returns to 1×. Camera preferences and
 the original installed HAL were restored. No further production patch was needed.
+
+Alioth has no OIS hardware: no `cam-ois` subdevice or device-tree node (checked 2026-12-05,
+[evidence](../evidence/daybreak-20261205.md)).

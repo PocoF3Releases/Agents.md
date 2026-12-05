@@ -204,8 +204,9 @@ boot restored; partition unchanged. No full conformance/release.
 
 ## V-KERNEL-ACTIVE
 
-[Identity](../evidence/kernel-redline-20261028.md); [installed KGSL](../evidence/kgsl-backports-20261028.md); [battery floor](../evidence/battery-thermistor-20261031.md).
-[November 12 rebase](../evidence/kernel-final-review-20261112.md) and [USB lifetime follow-up](../evidence/kernel-usb-lifetime-20261112.md): strict builds and scoped enforcing phone checks pass; Dagu hardware/bulk-import limits remain.
+Dec 5: [`e1066fe` flashed](../evidence/daybreak-20261205.md).
+[Identity](../evidence/kernel-redline-20261028.md); [KGSL](../evidence/kgsl-backports-20261028.md); [battery floor](../evidence/battery-thermistor-20261031.md).
+[Nov 12 rebase](../evidence/kernel-final-review-20261112.md), [USB](../evidence/kernel-usb-lifetime-20261112.md): strict builds, scoped enforcing checks pass; Dagu hardware/bulk-import limits remain.
 
 ## V-KGSL-20261028
 
