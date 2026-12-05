@@ -5,6 +5,7 @@ observations without requiring the original workstation or a raw log archive.
 
 | Record | Scope |
 | --- | --- |
+| [Daybreak security review, December 4–5](daybreak-20261205.md) | 33 findings: 28 Fixed, 5 Won't fix; fixes, approvals, device acceptance and limits |
 | [November 28 Alioth refresh](source-refresh-20261128.md) | Verified upstream ancestry, recovery patches and release-signed user OTA |
 | [Alioth clean build and source refresh, November 20–21](source-refresh-20261120.md) | Verified ROM and recovery refs, replayed patches and clean user OTA |
 | [Full source sync, November 14](source-refresh-20261114.md) | 1,265 projects synced, current upstream routes and exact restored recovery overlays; no rebuild |
