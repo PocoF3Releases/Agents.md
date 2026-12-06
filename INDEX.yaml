@@ -291,11 +291,15 @@ subsystems:
     - update docs
     - privacy
   guidance:
-    title: GPT-6.2 Sol and Codex guidance
+    title: GPT-6.2 Sol and Claude Opus 5.5 shared workflow
     status: maintained
-    memory: references/openai-guidance.md
+    memory: references/agent-guidance.md
     keywords:
     - gpt-6.2-sol
+    - claude-opus-5-5
+    - claude opus 5.5
+    - opus 5.5
+    - anthropic
     - gpt-6.2
     - sol
     - gpt
@@ -305,8 +309,18 @@ subsystems:
     - prompt
     - tokens
     - new chat
+  implementation:
+    title: Verified current implementation commits
+    status: maintained
+    memory: state/implementation-commits.md
+    keywords: [retained implementation, current commit, feature commit, working feature, ancestor, source links]
+  historical_evidence:
+    title: Dated Alioth evidence by topic
+    status: maintained
+    memory: evidence/README.md
+    keywords: [dated evidence, historical evidence, artifact scope, previous results, evidence index]
   history:
-    title: Project history and working memory
+    title: Alioth development milestones and retained decisions
     status: maintained
     memory: memory/project-history.md
     keywords:
@@ -354,7 +368,7 @@ legacy_routes:
   continue-later/CAMERA.md: memory/miuicamera.md
   templates/chat-offload-template.md: templates/record.md
   templates/cross-model-handoff.md: templates/record.md
-  templates/model-compatibility-checks.md: references/openai-guidance.md
+  templates/model-compatibility-checks.md: references/agent-guidance.md
   memory/agent-memory-workflow.md: operations/maintenance.md
   memory/android-tooling.md: operations/android-tooling.md
   memory/workstation-recovery.md: operations/workstation-recovery.md

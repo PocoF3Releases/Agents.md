@@ -14,9 +14,10 @@ Done when: <behavior/artifact/checks>. Distinguish saved evidence from new check
 
 [Rules](AGENTS.md) → [Current state and topics](CURRENT_STATE.md) → relevant record.
 Fetch linked content when needed; links do not preload documents or grant access.
-For a local host, use the optional [AOSP skill setup](operations/first-chat.md).
-Claude Code: [WSL setup and locations](operations/claude-code.md), with a shared
-[CLAUDE.md](CLAUDE.md) entrypoint for Sonnet and Opus.
+Use the [shared workflow](references/agent-guidance.md) with GPT-6.2 Sol in
+Codex or Claude Opus 5.5 in Claude Code. For Claude, use the thin
+[CLAUDE.md](CLAUDE.md) entrypoint and [WSL setup](operations/claude-code.md).
+See [first-chat setup](operations/first-chat.md) for the optional AOSP skill.
 
 ## Where information lives
 
@@ -27,11 +28,12 @@ Claude Code: [WSL setup and locations](operations/claude-code.md), with a shared
 | [Validation](state/validation.md) | Checked implementation, results and limits |
 | [Releases](state/releases.md) | Published changes and next-build candidates |
 | [operations/](operations/) | Recovery, tools, indexing, artwork and maintenance |
-| [Evidence](evidence/README.md) | Sanitized decisive diagnostics |
+| [Evidence](evidence/README.md) | Dated, decisive diagnostics grouped by topic |
+| [Implementation commits](state/implementation-commits.md) | Verified current source anchors |
 | [Archive](archive/README.md) | Empty structure for future sanitized records |
 
-Project timeline: [working memory](memory/project-history.md). Final research
-conclusions: [investigations](memory/final-investigations.md).
+Read the [project timeline](memory/project-history.md) and
+[retained decisions](memory/final-investigations.md) for the history behind current behavior.
 
 Historical source and firmware: [ready indexes](operations/repoindex.md) and
 [stock HyperOS extraction](operations/stock-firmware.md).
@@ -54,5 +56,5 @@ python3 scripts/check.py
 
 Requires Python 3.10+ and PyYAML 6.x. Retrieval is local; no network/model/device
 calls. GitHub-only readers follow the links. See [maintenance](operations/maintenance.md),
-[OpenAI guidance](references/openai-guidance.md) and [retrieval checks](references/cold-start-checks.md).
+[shared agent guidance](references/agent-guidance.md) and [retrieval checks](references/cold-start-checks.md).
 The repo changes no client/model/account-memory settings and runs no GitHub Actions.

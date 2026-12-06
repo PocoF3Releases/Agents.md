@@ -26,6 +26,7 @@ OTA has its own source and artifact evidence. [Releases](state/releases.md) ·
 | Kernel, rootdir | [Platform](memory/kernel-frameworks.md) |
 | GPU, display, games | [Graphics](memory/gaming-graphics.md) |
 | Historical source and stock firmware | [Ready indexes](operations/repoindex.md) · [Stock extraction](operations/stock-firmware.md) |
+| Project history and agent guidance | [History](memory/project-history.md) · [Codex and Claude](references/agent-guidance.md) |
 | Resume, host setup, knowledge | [Continuity](operations/continuity.md) · [Host restore](operations/workstation-recovery.md) · [Maintenance](operations/maintenance.md) |
 
 Find additional topics in [INDEX.yaml](INDEX.yaml).

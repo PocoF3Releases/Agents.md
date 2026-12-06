@@ -15,7 +15,9 @@ separate tests in the intended client.
 | Proximity / touch / translations | Device UX | Actual supported controls and test scope, no general all-device claim |
 | Upstream ownership / branch status | Source workspaces | Effective checkout, observed refs, overlays, and separate flashed evidence |
 | Stock MiSound/TouchFeature in miui/out | Stock firmware | Exact OTA partition identity and binary comparison |
-| GPT-6.2 Sol / prompt / effort | Guidance | Codex session behavior and API settings have distinct sources |
+| GPT-6.2 Sol or Claude Opus 5.5 | Guidance | Shared task contract and client-specific startup/effort |
+| Dated evidence for a past decision | Evidence index | Past result scope and current technical owner |
+| Active source for a retained feature | Implementation commits | Verified ancestry and separate dated acceptance |
 
 `test_context.py` covers discovery, topic/source scoping, retained intro/nested
 sections, byte-limit rejection without truncation, unknown topics and containment.
