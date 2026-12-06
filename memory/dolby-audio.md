@@ -2,7 +2,9 @@
 
 ## Scope and ownership
 
-Alioth uses legacy Audio HAL 6.0 / DAX3-era components including `libhwdap.so`, `libswgamedap.so` and `libswvqe.so`. Blobs, UUIDs and control ACKs do not prove audible processing. Do not assume spatializer support or transplant Codec2 designs.
+![Audio stack](../.github/assets/audio-stack.svg)
+
+Alioth uses legacy Audio HAL 6.0/DAX3: `libhwdap.so`, `libswgamedap.so` and `libswvqe.so`. Audible processing needs a listening check. Spatializer and donor Codec2 support remain unverified.
 
 Owners: `hardware/xiaomi/dolby` app/UI/DMS policy; frameworks/av native lifecycle, flags and transport; device configuration platform opt-ins. [Source heads](../state/repositories.yaml).
 

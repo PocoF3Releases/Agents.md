@@ -1,5 +1,7 @@
 # Alioth and SM8250 subsystem map
 
+![Source workspace map](../.github/assets/source-workspaces.svg)
+
 **2026-10-25 — source/build-artifact checked; scoped read-only device observations.**
 The [105-entry inventory](../evidence/subsystems-20261025.csv) maps systems to
 current checkout paths. [Evidence and limits](../evidence/subsystem-inventory-20261025.md)

@@ -8,6 +8,8 @@ versions and interface details belong in [ready indexes](repoindex.md).
 
 ## Working sequence
 
+![Artifact comparison flow](../.github/assets/research-workflow.svg)
+
 1. Identify the actual input: source/extraction path, SHA-256, ELF build ID, ABI,
    dependencies/exports, or APK package/version/native libraries. Reuse existing
    private extracts. Confirm product selection, init service and runtime owner:

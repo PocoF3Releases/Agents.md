@@ -16,6 +16,8 @@ can use. [OpenAI Codex best practices](https://learn.chatgpt.com/guides/best-pra
 
 ## Instructions and retrieval
 
+![Codex and Claude workflow](../.github/assets/agent-workflow.svg)
+
 Start with [AGENTS.md](../AGENTS.md) and [CURRENT_STATE.md](../CURRENT_STATE.md)
 and follow the owner of the task. Codex discovers applicable AGENTS.md files
 from the working directory chain. Claude Code uses the thin

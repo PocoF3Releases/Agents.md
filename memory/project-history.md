@@ -7,6 +7,8 @@ Read the [source ledger](../state/repositories.yaml) for live revisions and the
 
 ## Milestones
 
+![Project history map](../.github/assets/history-map.svg)
+
 | Period | What changed | Where to continue reading |
 | --- | --- | --- |
 | September 2026 | Alioth and aliothin device integration established the product, camera, XiaomiParts, thermal/touch, Dolby/MiSound and platform behavior. September 23 is the historical Android 17 v12.2 publication baseline. | [Release record](../state/releases.md) · [Camera](miuicamera.md) · [Device UX](xiaomiparts-device-ux.md) |

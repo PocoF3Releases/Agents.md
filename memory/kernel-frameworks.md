@@ -2,11 +2,13 @@
 
 ## Ownership and source
 
-Target: POCO F3 / alioth, SM8250/Kona / Snapdragon 870-class hardware; Android 17. [The source map](../state/repositories.yaml) owns observed branches/heads; old uploaded-archive heads are not current checkout instructions.
+![Platform locations](../.github/assets/kernel-platform.svg)
+
+POCO F3 (alioth), SM8250/Kona (Snapdragon 870), Android 17. [Current branches and heads](../state/repositories.yaml).
 
 `device/xiaomi/alioth/BoardConfig.mk` includes common BoardConfigCommon.mk. Its device.mk inherits common kona.mk, includes camera/miuicamera.mk and inherits vendor/xiaomi/alioth. Common kona.mk packages XiaomiParts and inherits vendor/xiaomi/sm8250-common. Camera integration inherits vendor/xiaomi/camera. Both camera delivery trees remain mandatory. Alioth-specific configuration belongs in alioth; shared init/audio/media/SELinux and Parts belong in sm8250-common. Standalone hardware/xiaomi owns reusable Xiaomi/Dolby integration.
 
-For supplied Git ZIPs, inspect divergence and restore extraction-damaged modes/symlinks without discarding edits. The known common `.clang-format` target is `../../../build/soong/scripts/system-clang-format`. Do not commit extraction damage or reset to an old snapshot automatically. [Original workspace evidence](kernel-frameworks.md).
+Check supplied Git ZIPs for divergence and repair extracted modes and symlinks while preserving edits. Common `.clang-format` points to `../../../build/soong/scripts/system-clang-format`. [Workspace evidence](kernel-frameworks.md).
 
 ## Rootdir and compatibility lessons
 

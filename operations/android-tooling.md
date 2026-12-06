@@ -1,6 +1,8 @@
 # Android tools and reverse-engineering recovery
 
-Host additions verified 2026-10-23; see the current inventory below. Older examples remain historical unless explicitly rechecked. Use [workstation recovery](workstation-recovery.md) for backups and source setup. Commands below are templates: set paths explicitly and inspect existing destinations before replacing anything.
+![Windows and WSL tools](../.github/assets/tooling-map.svg)
+
+Host additions were checked October 23. Recheck older examples as needed. Use [workstation recovery](workstation-recovery.md) for backups and source setup. Set command paths explicitly and inspect existing destinations before replacing files.
 
 [Source/tool verification record](../evidence/source-tools-20261023.json).
 

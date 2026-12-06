@@ -13,6 +13,16 @@ from urllib.parse import unquote, urlsplit
 import yaml
 
 
+ACTIVE_FOLDERS = ('.agents', '.claude', '.github', 'evidence', 'memory', 'operations',
+                  'references', 'scripts', 'skills', 'state', 'templates')
+
+
+def active_files(root, pattern):
+    yield from root.glob(pattern)
+    for folder in ACTIVE_FOLDERS:
+        yield from (root / folder).rglob(pattern)
+
+
 class UniqueLoader(yaml.SafeLoader):
     """Do not silently discard a duplicated routing key."""
 
@@ -296,9 +306,7 @@ def validate(root: Path, inventory=None, extra=()):
             expected_archive.update(source_commit=manifest['source_commit'], source_tree=manifest['source_tree'])
         if idx.get('cold_archives') != [expected_archive]:
             raise ValueError('cold archive route must match preservation manifest')
-        md = {p.relative_to(root).as_posix() for p in root.glob('*.md')}
-        for folder in ('memory', 'operations', 'state', 'references', 'templates', 'evidence', 'skills'):
-            md.update(p.relative_to(root).as_posix() for p in (root / folder).rglob('*.md'))
+        md = {p.relative_to(root).as_posix() for p in active_files(root, '*.md')}
         md.update({'archive/README.md', 'archive/PRIVACY.md'})
         md.update(extra)
         paragraphs = {}
@@ -321,11 +329,13 @@ def validate(root: Path, inventory=None, extra=()):
             fail('startup byte budget exceeded')
         if len(read('AGENTS.md').encode()) > idx['budgets']['root_rules_bytes']:
             fail('root instruction byte budget exceeded')
-        for p in root.rglob('*.yaml'):
-            if not p.relative_to(root).as_posix().startswith('archive/'):
-                load_yaml(p.read_text(encoding='utf-8'))
-                for issue in privacy_errors(p.read_text(encoding='utf-8')):
-                    fail(f'{p.relative_to(root)}: {issue}')
+        for pattern in ('*.yaml', '*.yml'):
+            for p in active_files(root, pattern):
+                name = p.relative_to(root).as_posix()
+                text = read(name)
+                load_yaml(text)
+                for issue in privacy_errors(text):
+                    fail(f'{name}: {issue}')
         if 'source_heads' in idx['entrypoints']:
             sources = load_yaml(read(idx['entrypoints']['source_heads']))
             for issue in repository_errors(sources):

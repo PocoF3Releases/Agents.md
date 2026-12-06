@@ -8,6 +8,8 @@ a deep audit at chat startup. This snapshot is separate from active `~/evo`.
 
 ## Use the ready checkout
 
+![Historical source search map](../.github/assets/reference-indexes.svg)
+
 ```bash
 git clone --filter=blob:none --sparse --single-branch --branch main https://github.com/PocoF3Releases/references_code.git ~/references_code
 cd ~/references_code

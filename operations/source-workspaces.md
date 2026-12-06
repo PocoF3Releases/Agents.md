@@ -6,6 +6,8 @@ The [validation register](../state/validation.md) owns dated acceptance.
 
 ## Android 17 checkout
 
+![Android source layout](../.github/assets/source-workspaces.svg)
+
 The December 6 inventory found 17 clean build-source checkouts matching the
 ledger. The base EvoX manifest at `3d7d5f58cc7ed8c38784b71edb7d5b3f156b1d1d`
 declares 1,258 projects. The live checkout also has manually selected product,

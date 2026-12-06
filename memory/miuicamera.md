@@ -6,6 +6,8 @@ mode tuning or establish new camera-mode acceptance.
 
 ## Canonical delivery
 
+![Camera packaging](../.github/assets/camera-packaging.svg)
+
 Both `PocoF3Releases/device_xiaomi_camera:aosp-17` and GitLab `johnmart19/vendor_xiaomi_camera:aosp-17` are required. [The source map](../state/repositories.yaml) owns observed heads. Historical implementation heads remain in the dated evidence; use the source map for current identities.
 
 Use the vendor prebuilt `proprietary/system/priv-app/MiuiCamera/MiuiCamera.apk`, installed under `/system/priv-app/MiuiCamera/`. Accepted APK: **223517496 bytes**, SHA-256 `29609d236d1e78e6839aa5e699f6479b963262b9d1a81d289c7d667068053de4`. It is for ROM platform signing, not a newly signed ordinary user-install APK. MiuiCamera 5.x defines feature/ABI requirements; Alioth stock 4.x is a compatibility reference, not replacement delivery authority.

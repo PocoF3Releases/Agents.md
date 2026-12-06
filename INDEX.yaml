@@ -4,6 +4,7 @@ entrypoints:
   rules: AGENTS.md
   current_state: CURRENT_STATE.md
   overview: README.md
+  maps: MAPS.md
   router: INDEX.yaml
   source_heads: state/repositories.yaml
   validation: state/validation.md
@@ -205,8 +206,6 @@ subsystems:
     - sideload
     - high-speed flash
     - recovery_boot.img
-    source_paths:
-    - device/xiaomi/alioth
   recovery:
     title: Restore Windows and WSL
     status: maintained
@@ -242,6 +241,26 @@ subsystems:
     - apktool
     - adb
     - fastboot
+  host_tooling:
+    title: Windows and WSL host utilities
+    status: maintained
+    memory: operations/host-tooling.md
+    keywords: [host tooling, windows utilities, wsl path, platform-tools]
+  tooling_recovery:
+    title: Recover after a tool failure or interrupted operation
+    status: maintained
+    memory: operations/tooling-recovery.md
+    keywords: [timeout, failed compaction, tool failure, approval review, retry]
+  adreno_audit:
+    title: Adreno host and device test harnesses
+    status: maintained
+    memory: scripts/adreno-audit/README.md
+    keywords: [adreno audit, gpu harness, kgsl coverage, deqp, perfetto, graphics tests]
+  hardware_audit:
+    title: Alioth hardware diagnostic tools
+    status: maintained
+    memory: scripts/hardware-audit/README.md
+    keywords: [hardware audit, diagnostic apk, clipcheck, camera check, storage check]
   indexing:
     title: Ready reference indexes and fast source search
     status: maintained

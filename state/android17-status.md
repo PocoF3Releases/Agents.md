@@ -1,9 +1,9 @@
-# Android 17 implementation and verification status
+# Android 17 integration checkpoint
 
-**Source checkpoint: November 13, 2026.** The [source ledger](repositories.yaml)
-owns current public/local identities. [Current verification](../evidence/source-refresh-20261113.md)
-is Git/source/host work; build/device acceptance remains dated in
-[validation](validation.md), not transferred to a new base by a rebase.
+This checkpoint summarizes the [November 13, 2026 source and host verification](../evidence/source-refresh-20261113.md).
+Start with [current state](../CURRENT_STATE.md) for later changes. The
+[source ledger](repositories.yaml) lists selected refs and local overlays, and
+the [validation register](validation.md) binds acceptance to its tested input.
 
 ## Added and retained
 
@@ -33,7 +33,7 @@ The LZ4 OTA/snapshot experiment was withdrawn. It is not part of the current
 recovery workflow. Standalone PBRP and old repository snapshots are historical
 references, not active ROM dependencies.
 
-## Current source verification
+## November 13 source verification
 
 All 50 maintained repos/105 published heads were read back; all 41 configured
 upstream routes have zero missing commits. The resolved manifest binds 44 build
@@ -49,7 +49,7 @@ superseded fixup IDs, for current source navigation.
 
 Recorded Parts/audio/module/phone checks remain scoped to their stated artifacts.
 Native-recovery PIN/local-package acceptance does not establish password, Weaver,
-every image target or every storage scheme. The latest source refresh adds no new
+every image target or every storage scheme. The November 13 source refresh added no new
 ROM build, flash, CTS/VTS, acoustic/headset, car-projection or physical accessory
 certification. Source branch heads do not identify the installed build.
 

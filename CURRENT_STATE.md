@@ -29,4 +29,4 @@ OTA has its own source and artifact evidence. [Releases](state/releases.md) ·
 | Project history and agent guidance | [History](memory/project-history.md) · [Codex and Claude](references/agent-guidance.md) |
 | Resume, host setup, knowledge | [Continuity](operations/continuity.md) · [Host restore](operations/workstation-recovery.md) · [Maintenance](operations/maintenance.md) |
 
-Find additional topics in [INDEX.yaml](INDEX.yaml).
+Find additional topics in [INDEX.yaml](INDEX.yaml) and [visual maps](README.md#visual-maps).

@@ -1,5 +1,7 @@
 # Resume and task continuity
 
+![Shared agent workflow](../.github/assets/agent-workflow.svg)
+
 Normal startup is AGENTS.md + CURRENT_STATE.md, then the topic needed for the task.
 After resume, compaction, a handoff or uncertain state, use this protocol instead
 of loading all topics and old plans. Global host guidance still applies.

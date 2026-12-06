@@ -18,6 +18,9 @@ separate tests in the intended client.
 | GPT-6.2 Sol or Claude Opus 5.5 | Guidance | Shared task contract and client-specific startup/effort |
 | Dated evidence for a past decision | Evidence index | Past result scope and current technical owner |
 | Active source for a retained feature | Implementation commits | Verified ancestry and separate dated acceptance |
+| `operations/host-tooling.md` | Host tooling | Exact guide paths take precedence over keyword hits |
+| `vendor/xiaomi/camera/proprietary` | Camera | Descendant paths route to the recorded source owner |
+| Standalone PBRP source | PBRP | Historical device-tree and patch links, with no active ROM refs selected |
 
 `test_context.py` covers discovery, topic/source scoping, retained intro/nested
 sections, byte-limit rejection without truncation, unknown topics and containment.

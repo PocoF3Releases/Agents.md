@@ -7,6 +7,8 @@ for comparison and keep raw proprietary files in the private extraction.
 
 ## Stock provenance
 
+![Stock extraction map](../.github/assets/stock-firmware.svg)
+
 The input A/B OTA identifies Alioth Global HyperOS
 `OS1.0.5.0.TKHMIXM`, embedded build `V816.0.5.0.TKHMIXM` and SDK 33.
 The extracted framework partitions show Android 13 and the shared `missi`

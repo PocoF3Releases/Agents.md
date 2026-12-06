@@ -1,10 +1,11 @@
 # Alioth PitchBlack recovery
 
-Historical standalone Android 14 PBRP checkpoint: **2026-10-11** source/patch replay;
-runtime acceptance is older. `~/pbrp-alioth` is separate from native ROM
-[recovery](evox-recovery.md). Android 17 compatibility is not a userspace rebase.
-Dated refs/results remain in [historical evidence](../evidence/recovery-system-overlay-20261009.md)
-and [V-PBRP](../state/validation.md#v-pbrp), outside the current source ledger.
+![Recovery paths](../.github/assets/recovery-paths.svg)
+
+The October 11 replay used standalone Android 14 at `~/pbrp-alioth`, absent
+at that path on December 6. Use the [device-tree and patch links](#reproduce-and-update).
+Its acceptance is separate from [native recovery](evox-recovery.md).
+[Historical refs](../evidence/recovery-system-overlay-20261009.md) · [V-PBRP](../state/validation.md#v-pbrp).
 
 ## Implemented scope
 

@@ -1,5 +1,12 @@
 # Maintain the workhub
 
+![Topic edits and generated SVG previews converge on the local workhub check](../.github/assets/maintenance-flow.svg)
+
+Use the [folder directory](../MAPS.md#where-workhub-information-lives) to find a
+document or tool. The [Adreno audit](../scripts/adreno-audit/README.md) and
+[hardware audit](../scripts/hardware-audit/README.md) have their own checks and
+recorded scope. Run them when the corresponding Android investigation needs them.
+
 ## One owner per fact
 
 | Information | Owner |
@@ -21,6 +28,15 @@ its task records or raw chat histories to public Git.
 Track heads only for PocoF3Releases and maintainer-owned sources/tools. Do not add
 upstream dependencies or retired forks to the repository ledger. Keep necessary
 integration evidence in its topic owner without an ongoing upstream head inventory.
+
+## Maintain the visual maps
+
+Update lookup details in [MAPS.md](../MAPS.md) and graph relationships in
+[visual_map_graphs.py](../scripts/visual_map_graphs.py). Run
+`python3 scripts/render_visual_maps.py` to regenerate the SVGs in
+`.github/assets/`. Use plain relative previews in guides. At GitHub reading
+width, check that branches leave separate points and that captions sit clear
+of the connector strokes. The topic owner keeps the technical detail.
 
 ## Record a change
 
@@ -100,10 +116,9 @@ python3 scripts/check.py
 python3 scripts/validate_knowledge.py --json
 ```
 
-The full check runs structural validation, disposable fixtures and Git whitespace
-checks; no network/model/device calls or GitHub Actions. Fix relevant failures,
-rerun affected checks and avoid unrelated builds or repeating checks after a
-prose-only response.
+The full check covers public Markdown and YAML, including canonical skills and
+tool READMEs, as well as SVG and archive integrity, disposable fixtures, and
+Git whitespace. It runs locally. Fix failures and rerun the affected checks.
 
 Use UTF-8 without BOM, LF, plain headings, matched fences, relative links, unique
 YAML keys and quoted dates. Preserve stable anchors. Archive previous logs only when useful; the maintained

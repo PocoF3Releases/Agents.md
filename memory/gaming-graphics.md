@@ -1,11 +1,11 @@
 # Graphics, games and parked experiments
 
-**No general game-performance fix or frame-generation port is accepted.** The
-maintainer parked donor-driver, Turnip and game-setting experiments. This record
-preserves results and avoids repeating unsupported approaches; it is not an
-instruction to restart testing. Thermal protection stays enabled.
+**No general game-performance or frame-generation fix is accepted.** Donor-driver,
+Turnip and game-setting trials are parked. Keep thermal protection enabled.
 
 ## Alioth versus OnePlus 9R
+
+![Display stack](../.github/assets/display-graphics.svg)
 
 Local comparison: shipped SM8250 vendor libraries versus `~/oneplus9r/out/vendor`.
 Alioth GLES identifies V@0502.0 (2021-10-04), donor V@0502.46 (2025-06-17).

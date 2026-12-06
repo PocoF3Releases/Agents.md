@@ -53,9 +53,20 @@ class KnowledgeTests(unittest.TestCase):
             archive_tree=self.manifest['archive_tree'])]
         self.save_index()
 
-    def test_skill_links_are_validated(self):
-        self.put('skills/example/SKILL.md', '# Example\n[Missing](missing.md)\n')
-        self.assertTrue(any('missing.md' in error for error in self.errors()))
+    def test_skill_and_tooling_links_are_validated(self):
+        for folder in ('skills/example', '.agents/skills/example', 'scripts/example'):
+            self.put(f'{folder}/README.md', '# Example\n[Missing](missing.md)\n')
+        errors = self.errors()
+        for folder in ('skills/example', '.agents/skills/example', 'scripts/example'):
+            with self.subTest(folder=folder):
+                self.assertIn(f'{folder}/README.md: missing target: {folder}/missing.md', errors)
+
+    def test_private_yaml_is_outside_active_validation(self):
+        for folder in ('.codex/tasks', '.venv/example'):
+            self.put(f'{folder}/draft.yaml', 'draft: [')
+        self.assertEqual(self.errors(), [])
+        self.put('scripts/example/public.yml', 'a: 1\na: 2\n')
+        self.assertTrue(any('duplicate YAML key' in error for error in self.errors()))
 
     def test_sanitized_archive(self):
         self.make_sanitized()

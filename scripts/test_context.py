@@ -1,4 +1,5 @@
 """Representative cold-start retrieval and containment checks; no remote calls."""
+import json
 import tempfile
 import unittest
 from pathlib import Path
@@ -34,11 +35,24 @@ class ContextTests(unittest.TestCase):
                              index['budgets']['startup_bytes'])
 
     def test_sources_are_scoped(self):
-        import json
         result = bundle(ROOT, 'camera', sources=True)
         sources = json.loads(result['files'][-1]['text'])['repositories']
         self.assertEqual({p for r in sources for p in r['source_tree_paths']},
                          {'device/xiaomi/camera', 'vendor/xiaomi/camera'})
+
+    def test_discovery_accepts_document_paths_and_owned_source_paths(self):
+        index = catalog(ROOT)
+        for query, expected in [
+            ('./operations/host-tooling.md', 'host_tooling'),
+            ('scripts/hardware-audit/README.md', 'hardware_audit'),
+            ('vendor/xiaomi/camera/proprietary', 'camera'),
+        ]:
+            with self.subTest(query=query):
+                self.assertEqual(search_topics(index, query)[0][0], expected)
+
+    def test_standalone_pbrp_has_no_active_rom_source_owners(self):
+        result = bundle(ROOT, 'pbrp', sources=True)
+        self.assertEqual(json.loads(result['files'][-1]['text'])['repositories'], [])
 
     def test_unknown_topic_does_not_become_path(self):
         with self.assertRaises(ValueError):

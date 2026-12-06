@@ -1,5 +1,7 @@
 # Native Android 17 EvolutionX recovery
 
+![Native recovery map](../.github/assets/recovery-paths.svg)
+
 Source checkpoint: **2026-11-13**; runtime evidence below remains dated. Active work is `~/evo/bootable/recovery`, built
 with the ROM. Standalone PBRP is a separate project and is not the source or
 acceptance target for these changes. [Sources](../state/repositories.yaml),

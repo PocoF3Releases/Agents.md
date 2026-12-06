@@ -1,21 +1,22 @@
 # Validation register
 
+![Evidence flow](../.github/assets/validation-flow.svg)
+
 ## V-HAPTICS
 
-**2026-11-05 — installed HAL:** 15 VTS checks and 20 callback sequences pass,
-enforcing; eight artifacts match the build. Immediate tick fallback build-tested,
-not installed. Scale-zero/calibration/feel and RichTap/PWLE limits remain.
+**2026-11-05 — installed HAL:** 15 VTS and 20 callback sequences passed enforcing.
+Eight artifacts matched the build. Immediate tick fallback build-only.
+Scale-zero/calibration/feel and RichTap/PWLE limits remain.
 [Record](../evidence/haptics/2026-11-05.md) ·
 [Nov 2 temporary tests](../evidence/haptics/2026-11-02.md).
 
 ## V-AC4
 
 **2026-09-24 — device-tested and user-confirmed.** Non-root A17 user build;
-explicit `OMX.dolby.ac4.decoder`, official 32-second stereo/48 kHz sample:
+`OMX.dolby.ac4.decoder`, official 32 s stereo/48 kHz sample:
 800 inputs, 800 output buffers, **6144000 PCM bytes**, 5970795 nonzero,
-EOS/PASS, `audio/raw`, two channels, pcm-encoding=2. Diagnostic silent; user confirmed sound in an unidentified player.
-Opt-in/both-ABI syntax pass; other streams, multichannel/offload, apps and Dolby
-processing unverified.
+EOS/PASS, `audio/raw`, two channels, pcm-encoding=2. Silent diagnostic, sound user-confirmed in an unknown player.
+Opt-in/both-ABI syntax passed. Other streams, multichannel/offload, apps and Dolby unverified.
 [Diagnostic](../evidence/ac4/README.md) · [ABI history](../memory/dolby-audio.md).
 
 ## V-PARTS
@@ -27,16 +28,15 @@ adds scoped acceptance, not physical-headset/acoustic certification.
 
 ## V-UI
 
-**2026-11-12 — temporarily device checked.** Seven Parts screens and representative
-dialogs, RTL, font1.3 and landscape reviewed against current Settings. Title/Info
-separation and downward RTL expansion verified. [Source/artifact and limits](../evidence/parts-full-review-20261112.md).
-Earlier view-only revisions are historical; [current Compose guidance](../memory/xiaomiparts-device-ux.md).
+**2026-11-12 temporary device check:** seven Parts screens and dialogs, RTL,
+font 1.3, and landscape against Settings. Title/Info separation and downward RTL
+expansion verified. [Artifact and limits](../evidence/parts-full-review-20261112.md).
+[Compose guidance](../memory/xiaomiparts-device-ux.md).
 
 ## V-TOUCH
 
-**September 28 — recorded source/host checks.** Supported touch controls,
-translations, hardware-write/lifecycle guards and blob/kernel inspection passed
-scoped checks; not full A17 UI acceptance. [Scope](../memory/xiaomiparts-device-ux.md).
+**September 28 source/host:** touch, translations, write/lifecycle guards
+and blob/kernel checks passed. Full A17 UI unverified. [Scope](../memory/xiaomiparts-device-ux.md).
 
 ## V-PROXIMITY
 

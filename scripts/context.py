@@ -25,15 +25,21 @@ def catalog(root):
 
 
 def search_topics(index, query):
-    terms = set(re.findall(r'[\w-]+', query.casefold()))
+    folded = query.casefold()
+    terms = set(re.findall(r'[\w-]+', folded))
+    query_path = folded.strip().removeprefix('./').rstrip('/')
     results = []
     for key, record in index['subsystems'].items():
         words = set(re.findall(r'[\w-]+', ' '.join(
             [key, record.get('title', ''), *record.get('keywords', [])]).casefold()))
         score = len(terms & words)
-        if score:
-            results.append((score, key, record))
-    return [(key, record) for _, key, record in sorted(results, key=lambda x: (-x[0], x[1]))]
+        document_match = query_path == record['memory'].casefold()
+        source_match = any(query_path == path or query_path.startswith(path + '/')
+                           for path in (p.casefold() for p in record.get('source_paths', [])))
+        if document_match or source_match or score:
+            results.append((document_match, source_match, score, key, record))
+    ranked = sorted(results, key=lambda item: (-item[0], -item[1], -item[2], item[3]))
+    return [(key, record) for _, _, _, key, record in ranked]
 
 
 def headings(text):
@@ -99,7 +105,7 @@ def main():
     parser.add_argument('--root', type=Path, default=Path(__file__).resolve().parents[1])
     action = parser.add_mutually_exclusive_group()
     action.add_argument('--list', action='store_true')
-    action.add_argument('--search')
+    action.add_argument('--search', help='find topics by keywords, guide path or owned source path')
     parser.add_argument('--startup', action='store_true', help='include the two startup files')
     parser.add_argument('--sources', action='store_true', help='include only this topic source owners')
     parser.add_argument('--json', action='store_true', help='one JSON object; no wrapper text')

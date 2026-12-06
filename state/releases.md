@@ -2,16 +2,16 @@
 
 ## Authority
 
-Published baseline: **04.11.2026**, explicitly confirmed by the maintainer November 12. Exclude its features and all earlier announced equivalents from the next update.
+![Source to release evidence](../.github/assets/validation-flow.svg)
+
+**November 4 publication baseline**, confirmed November 12. Exclude features already announced through that build.
 
 Android 17 historical published baseline: **23.09.2026 / Evolution X v12.2**,
 from maintainer-supplied September 22/23 notes. Exact ZIP hashes/included-commit
 manifest unknown. October 9 local vendor source declares 12.3, which does not
 establish a published build. [V-RELEASE](validation.md#v-release).
 
-Removed posts led to cumulative initial-release copy. Later publication
-confirmations supersede that presentation, without changing implementation
-or acceptance history.
+Later publication confirmations supersede the cumulative copy created after posts were removed.
 
 ## October 14 installed update and drafts
 

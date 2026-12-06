@@ -1,5 +1,7 @@
 # Evidence by topic
 
+![Evidence workflow](../.github/assets/validation-flow.svg)
+
 Use the [project history](../memory/project-history.md) to find the milestone and
 the [validation register](../state/validation.md) to find the checks for an exact
 source or artifact. These records contain the shareable observations and their
@@ -38,10 +40,13 @@ scope. Raw logs, stock dumps, and private device material remain local.
 | [Battery thermistor](battery-thermistor-20261031.md) | Replacement-pack ~85 kΩ excess, JEITA consequence, fix constraints |
 | [Subsystem inventory](subsystem-inventory-20261025.md) | 105-entry map, source/build counts, SKU and hardware distinctions |
 | [Cancelled Turnip evaluation](turnip-evaluation-20261025.md) | Actual driver selection, tests, slowdown, uncertainty and stock restoration |
+| [Haptics, 2026-11-05](haptics/2026-11-05.md) | Device overlays, framework interpretation of duration patterns, and native regressions |
+| [Haptics, 2026-11-02](haptics/2026-11-02.md) | Scoped package and VTS checks, installed-asset differences, and temporary device checks |
 | [Haptics, 2026-11-01](haptics/2026-11-01.md) | Stock service/framework RE, .bin library map, HyperOS palette, new primitives |
 | [Haptics, 2026-10-04](haptics/2026-10-04.md) | Temporary final candidate, stock composition, PCM/AAC scope and restoration |
 | [Haptics, 2026-09-30](haptics/2026-09-30.md) | Installed baseline, corrected candidate, stock gains and user acceptance |
 | [AC-4 diagnostic](ac4/README.md) | Reusable decoder test and recorded PCM result |
+| [Sound enhancements screenshot, October 14](assets/evox-sound-enhancements-20261014.png) | Saved appearance of the audio settings |
 | [Parts and Dolby UI](device-20261010.md) | Final sizing, icons, phone checks and production history cleanup |
 | [MiSound worker and recovery](legacy-hardware-research-20261011.json) | Final source, APK identity, saved settings, tiles and audioserver recovery |
 | [Translations](production-final-translations-20261011.json) | Historical resource audit, placeholders and canonical names |

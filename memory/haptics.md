@@ -13,6 +13,8 @@ scales; Pixel drive values are not transferable. [V-HAPTICS](../state/validation
 
 ## Ownership and interfaces
 
+![Haptic signal path](../.github/assets/haptics-path.svg)
+
 Current heads: [source map](../state/repositories.yaml). Code:
 `hardware/xiaomi:cnb/vibrator/aw8697/`, Alioth's stock driver under
 `kernel/xiaomi/sm8250:aosp-17/drivers/input/misc/aw8697_haptic/`, and device/common

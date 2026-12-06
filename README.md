@@ -1,7 +1,6 @@
 # Alioth development workhub
 
-Portable context for **POCO F3 · Evolution X · Android 17**, shared
-by coding assistants through GitHub or a local checkout.
+![Live Alioth source, comparison inputs, and the shared workhub](.github/assets/workhub-hero.svg)
 
 ## Start a new chat
 
@@ -21,32 +20,27 @@ See [first-chat setup](operations/first-chat.md) for the optional AOSP skill.
 
 ## Where information lives
 
-| Location | Owns |
+![The topic index routes readers to guidance, technical decisions, and evidence owners](.github/assets/knowledge-map.svg)
+
+## Visual maps
+
+[Folder directory, editable tables, and standalone SVGs](MAPS.md)
+
+| Area | Guides with maps |
 | --- | --- |
-| [memory/](memory/) | Technical behavior, decisions, symbols and limitations |
-| [Source workspaces](operations/source-workspaces.md) · [Ref ledger](state/repositories.yaml) | Effective build inputs, ownership, public refs and local overlays |
-| [Validation](state/validation.md) | Checked implementation, results and limits |
-| [Releases](state/releases.md) | Published changes and next-build candidates |
-| [operations/](operations/) | Recovery, tools, indexing, artwork and maintenance |
-| [Evidence](evidence/README.md) | Dated, decisive diagnostics grouped by topic |
-| [Implementation commits](state/implementation-commits.md) | Verified current source anchors |
-| [Archive](archive/README.md) | Empty structure for future sanitized records |
-
-Read the [project timeline](memory/project-history.md) and
-[retained decisions](memory/final-investigations.md) for the history behind current behavior.
-
-Historical source and firmware: [ready indexes](operations/repoindex.md) and
-[stock HyperOS extraction](operations/stock-firmware.md).
-Custom recovery: [Alioth PBRP](memory/pbrp-recovery.md).
-Windows reinstall: [recover WSL/sources](operations/workstation-recovery.md),
-then [tools](operations/host-tooling.md). Private dumps, keys, edits and research
-outputs still need an offline backup.
+| Workspaces and references | [Android source](operations/source-workspaces.md) · [Reference indexes](operations/repoindex.md) · [Stock firmware](operations/stock-firmware.md) · [Artifact comparison](operations/alioth-reverse-engineering.md) |
+| Build and recovery | [Native recovery](operations/framework-manifest.md) · [Alioth PBRP](memory/pbrp-recovery.md) · [Validation](state/validation.md) |
+| Project history | [Timeline](memory/project-history.md) · [Retained decisions](memory/final-investigations.md) |
+| Device subsystems | [XiaomiParts](memory/xiaomiparts-device-ux.md) · [Audio](memory/dolby-audio.md) · [Haptics](memory/haptics.md) · [Camera](memory/miuicamera.md) · [Graphics](memory/gaming-graphics.md) · [Kernel and platform](memory/kernel-frameworks.md) |
+| Tools and handoff | [Android tools and host](operations/android-tooling.md) · [Windows reinstall](operations/workstation-recovery.md) · [Continuity](operations/continuity.md) |
+| Maintain the workhub | [Edit topics and verify changes](operations/maintenance.md) |
 
 ## Retrieve only the needed topic
 
 ```bash
 python3 scripts/context.py --list
 python3 scripts/context.py --search 'gesture vibration'
+python3 scripts/context.py --search operations/host-tooling.md
 python3 scripts/context.py haptics --list-sections
 python3 scripts/context.py guidance --section 'Task contract' --max-bytes 2200
 python3 scripts/context.py --search 'miui/out'

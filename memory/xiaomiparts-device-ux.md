@@ -2,9 +2,11 @@
 
 ## UI history
 
-The October 10 Compose screens supersede the old XML dialog-padding and MiSound toolbar work. Historical acceptance remains in [V-PARTS](../state/validation.md#v-parts) and [V-UI](../state/validation.md#v-ui); do not apply those retired view-specific fixes to Compose.
+October 10 Compose supersedes the old XML padding and MiSound toolbar fixes. Dated acceptance: [V-PARTS](../state/validation.md#v-parts) and [V-UI](../state/validation.md#v-ui).
 
 ## Preserve functionality
+
+![Parts controls](../.github/assets/device-controls.svg)
 
 Thermal profiles retain the vendor-backed model and clearer names, icons and details. Per-app assignment must survive lifecycle changes without writing global preferences or resetting silently. Preserve Benchmark/Gaming touch enable, response, sensitivity and edge resistance. Historical routing used `appName`/`packageName`; storage used `gameMode,response,sensitivity,resistant` consumed by ThermalUtils. Guard missing nodes rather than assuming every stock control exists.
 
@@ -55,7 +57,7 @@ Use checkout-provided AndroidX and Soong’s matching Compose compiler (inspecte
 
 ## Production Compose adaptation — October 10
 
-The historical implementation aligns Parts with the maintainer’s ROM Settings: platform surface tokens and variable fonts, compact font-aware toolbars, grouped outer/inner corners, 2 dp row gaps, pill primary switches and check/cross thumbs. Thermal rows separate profile selection from touch actions. Touch keeps presets, manual main/fine controls and independent edge protection. Reference lists use official Material Symbols Rounded on tonal circles and in choice dialogs; Mi Sound presets use matching rounded outlines and EQ spectra; details use padded text and separate CPU panels. Choice radio groups scroll and dismiss on selection or Back. [Verification](../evidence/device-20261010.md#settings-aligned-compose-revision).
+Parts follows the ROM Settings design: platform surface tokens and variable fonts, compact font-aware toolbars, grouped outer/inner corners, 2 dp row gaps, pill primary switches and check/cross thumbs. Thermal rows separate profile selection from touch actions. Touch keeps presets, manual main/fine controls and independent edge protection. Reference lists use official Material Symbols Rounded on tonal circles and in choice dialogs; Mi Sound presets use matching rounded outlines and EQ spectra; details use padded text and separate CPU panels. Choice radio groups scroll and dismiss on selection or Back. [Verification](../evidence/device-20261010.md#settings-aligned-compose-revision).
 
 Keep Material3 1.5.0-alpha16 and runtime/UI 1.12.0-alpha01. Runtime
 1.13.0-alpha01 APIs need a separately reviewed shared SDK update. This UI
