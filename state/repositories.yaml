@@ -18,7 +18,7 @@ repositories:
   commit_links:
     aosp-17: https://github.com/PocoF3Releases/device_xiaomi_sm8250-common/commit/594bcac9548f02cc24bc9b40c6c042e181bedf6a
   local_a17:
-    head: 7606dda7816388a01bbb3218f86339d293308706
+    head: 41c9bda484f0efd74821fccea7651bdbcd9df494
     kind: authored_recovery_overlay
   observation: The local checkout is aosp-17 plus the two recovery overlay commits that the android_bootable_recovery
     integration runner applied for the 2026-12-06 rebuild.
@@ -32,7 +32,7 @@ repositories:
   commit_links:
     aosp-17: https://github.com/PocoF3Releases/device_xiaomi_alioth/commit/f634fc85739c6c7f5e3e23cc2385e13873062724
   local_a17:
-    head: b2cd3a5cf505127f44c537d1a56f9be19015b979
+    head: 1715375da0dabfd63f6a2784eac2f3c1e92ea4d2
     kind: authored_recovery_overlay
 - repository: https://github.com/PocoF3Releases/vendor_xiaomi_alioth
   role: build_source
@@ -121,12 +121,13 @@ repositories:
   - frameworks/base
   selected_ref: cnb
   refs:
-    cnb: c15982774ec86c402a530ca6e4dd2036989a1f38
+    cnb: d3f09a69b49f9f5c281b83078c832c3d2c6b219a
   commit_links:
-    cnb: https://github.com/PocoF3Releases/frameworks_base/commit/c15982774ec86c402a530ca6e4dd2036989a1f38
+    cnb: https://github.com/PocoF3Releases/frameworks_base/commit/d3f09a69b49f9f5c281b83078c832c3d2c6b219a
   local_a17:
-    head: 130be5a958772c97e3f7f7fc525aaf9bf83fcf09
+    head: 42e4bb36ea9ea3194882d0a79d2543321ca1ab5a
     kind: authored_recovery_overlay
+  observation: Six Alioth commits replayed on Evolution X ae3e2da0cbce. The local checkout adds the Keystore2 recovery overlay.
 - repository: https://github.com/PocoF3Releases/hardware_qcom-caf_sm8250_display
   role: build_source
   source_tree_paths:
@@ -216,14 +217,14 @@ repositories:
   commit_links:
     cnb: https://github.com/PocoF3Releases/android_hardware_interfaces/commit/60016366a4f42a0528f8df65ec82861d87addfa6
   local_a17:
-    head: 871547a1fafb6b72db1fcaeae5336ff2efe583ea
+    head: 8ce904dea17f8495aa571fcdaf04acda08d5504b
     kind: authored_recovery_overlay
 workspace:
   android17_root: ~/evo
   recovery_workflow: operations/framework-manifest.md
   local_overlays: The December 6 checkout applies the optional recovery patch series over the published ROM sources.
 verification:
-  scope: Published source heads, enhanced recovery patch replay, and source inputs verified.
-  evidence: evidence/source-refresh-20261203.md
+  scope: Published source heads, local recovery replay, and the Alioth user build graph.
+  evidence: evidence/source-refresh-20261206.md
   maintained_repo_audit: evidence/maintained-repos-20261206.md
   historical_build_evidence: evidence/source-refresh-20261128.md

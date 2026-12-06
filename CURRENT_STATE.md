@@ -1,8 +1,8 @@
 # Current state
 
-**December 6, 2026.** The rebuilt Alioth checkout uses kernel `1a1114a`.
-The [maintainer audit](evidence/maintained-repos-20261206.md) records fork bases
-and available upstream changes. [Device evidence](evidence/daybreak-20261205.md#rom-device-check-december-6-rebuild)
+**December 6, 2026.** The [source refresh](evidence/source-refresh-20261206.md)
+published frameworks/base `d3f09a6` and verified the Alioth user build graph.
+[Device evidence](evidence/daybreak-20261205.md#rom-device-check-december-6-rebuild)
 scopes the checks on the installed ROM.
 
 The live checkout uses optional enhanced recovery patches. The published ROM

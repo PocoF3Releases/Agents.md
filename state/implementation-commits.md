@@ -23,7 +23,7 @@ available in the [superseded index](../evidence/implementation-links-superseded-
 | AW8697 Alioth integration | [1dad0bd](https://github.com/PocoF3Releases/device_xiaomi_alioth/commit/1dad0bd3c2f9cdac4d44ded9d8cd32e50f99ed16) | [Owner](../memory/haptics.md) |
 | Stock-backed vendor haptic data | [c16eb26](https://github.com/PocoF3Releases/vendor_xiaomi_alioth/commit/c16eb26291a69c271de2092978c491e7e18744ac) | [Owner](../operations/stock-firmware.md) |
 | FocalTech touch programming and display resume | [e85874a](https://github.com/PocoF3Releases/kernel_xiaomi_sm8250/commit/e85874aa8437b345548e0b68c624e692f66f76d6) · [1a1114a](https://github.com/PocoF3Releases/kernel_xiaomi_sm8250/commit/1a1114a3eccbe49528186a6b974e6534d0ba90ad) | [Owner](../memory/kernel-frameworks.md) |
-| USB gadget proxy recovery | [5f6a1bd](https://github.com/PocoF3Releases/frameworks_base/commit/5f6a1bd76f0181fa4a0247430860c8fcbd3d50e5) | [Owner](../memory/kernel-frameworks.md) |
+| USB gadget proxy recovery | [863c8d8](https://github.com/PocoF3Releases/frameworks_base/commit/863c8d8e964b33b7bcf6c18e91b96c9b2fa342c1) | [Owner](../memory/kernel-frameworks.md) |
 | USB service configfs recovery | [81b738a](https://github.com/PocoF3Releases/vendor_qcom_opensource_usb/commit/81b738a7fc5ddba0d63f7f882023f7c400b18f83) | [Owner](../memory/kernel-frameworks.md) |
 | Enhanced native recovery and integration series | [aff84f9](https://github.com/PocoF3Releases/android_bootable_recovery/commit/aff84f930d20fb0dd3e5aa776b07cae7ba6783a0) · [c294fa4](https://github.com/PocoF3Releases/android_bootable_recovery/commit/c294fa41769256d3c5172f10560094a12c67e13f) | [Owner](../operations/framework-manifest.md#recovery-overlay) |
 
