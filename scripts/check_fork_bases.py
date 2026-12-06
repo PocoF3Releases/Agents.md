@@ -6,11 +6,12 @@ manifest in ANDROID_ROOT/.repo/manifests (local_manifests are ignored, so each
 path resolves to the project our fork replaces). Paths outside that manifest use
 STANDALONE below. For each fork it fetches the upstream branch into the
 checkout as refs/remotes/upstream-check/<branch> (no working-tree change) and
-prints: commits upstream has that the fork lacks, the fork's own commits, and
-the upstream branch that currently contains the fork base.
+compares that branch with the published fork revision recorded in the ledger.
+Local overlays are outside the comparison.
 
   scripts/check_fork_bases.py [--android-root ~/evo] [--only PATH ...]
-Exit status 1 when any fork is behind. Rebase with scripts/rebase_fork.py.
+Exit status: 0 when all primary comparisons pass, 1 when a fork is behind,
+2 when a primary comparison could not be completed.
 """
 import argparse
 import os
@@ -35,9 +36,9 @@ STANDALONE = {
 NO_UPSTREAM = {"device/xiaomi/camera", "vendor/xiaomi/camera", ".repo/local_manifests"}
 
 
-def git(repo, *args, check=True):
+def git(repo, *args):
     r = subprocess.run(["git", "-C", repo, *args], capture_output=True, text=True)
-    if check and r.returncode:
+    if r.returncode:
         raise RuntimeError(r.stderr.strip() or f"git {' '.join(args)} failed")
     return r.stdout.strip()
 
@@ -72,6 +73,14 @@ def manifest_projects(root):
 
 def check(root, path, url, branches, fork_tip):
     repo = os.path.join(root, path)
+    try:
+        top = git(repo, "rev-parse", "--show-toplevel")
+        if os.path.realpath(top) != os.path.realpath(repo):
+            return {b: "path is not an independent checkout" for b in branches}
+        git(repo, "cat-file", "-e", fork_tip + "^{commit}")
+    except RuntimeError:
+        return {b: "checkout or recorded fork commit unavailable" for b in branches}
+
     res = {}
     for b in branches:
         src = b if b.startswith("refs/") else f"refs/heads/{b}"
@@ -81,50 +90,71 @@ def check(root, path, url, branches, fork_tip):
         except RuntimeError as e:
             res[b] = f"fetch failed: {e}".splitlines()[0]
             continue
-        mb = git(repo, "merge-base", fork_tip, ref, check=False)
-        if not mb:
-            res[b] = "no shared history"
-            continue
-        res[b] = (int(git(repo, "rev-list", "--count", f"{fork_tip}..{ref}")),
-                  int(git(repo, "rev-list", "--count", f"{ref}..{fork_tip}")), mb[:12])
+        try:
+            mb = git(repo, "merge-base", fork_tip, ref)
+            behind, ahead = git(repo, "rev-list", "--left-right", "--count",
+                                f"{ref}...{fork_tip}").split()
+            res[b] = (int(behind), int(ahead), mb[:12])
+        except (RuntimeError, ValueError):
+            res[b] = "shared ancestry or commit counts unavailable"
     return res
 
 
-def main():
+def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--android-root", default=os.path.expanduser("~/evo"))
-    ap.add_argument("--only", nargs="*")
-    a = ap.parse_args()
-    ledger = yaml.safe_load(open(os.path.join(HERE, "..", "state", "repositories.yaml")))
-    mani = manifest_projects(a.android_root)
-    behind = 0
-    for r in ledger["repositories"]:
-        if r.get("role") not in ("build_source", "required_camera_prebuilts"):
+    ap.add_argument("--only", nargs="+")
+    args = ap.parse_args(argv)
+    try:
+        with open(os.path.join(HERE, "..", "state", "repositories.yaml"), encoding="utf-8") as file:
+            ledger = yaml.safe_load(file)
+        sources = {path: record["refs"][record["selected_ref"]]
+                   for record in ledger["repositories"]
+                   if record.get("role") in ("build_source", "required_camera_prebuilts")
+                   for path in record["source_tree_paths"]}
+        paths = tuple(dict.fromkeys(args.only or sources))
+        unknown = set(paths) - sources.keys()
+        if unknown:
+            ap.error("unknown source path(s): " + ", ".join(sorted(unknown)))
+        if not paths:
+            ap.error("the source ledger has no build paths")
+
+        needs_manifest = any(path not in STANDALONE and path not in NO_UPSTREAM for path in paths)
+        manifest = manifest_projects(args.android_root) if needs_manifest else {}
+    except (OSError, RuntimeError, ET.ParseError, yaml.YAMLError, KeyError, TypeError) as exc:
+        print(f"Cannot load source routes: {exc}", file=sys.stderr)
+        return 2
+
+    verified, behind, incomplete, standalone = 0, 0, 0, 0
+    for path in paths:
+        if path in NO_UPSTREAM:
+            standalone += 1
+            print(f"{path}: standalone (no upstream base)")
             continue
-        for path in r.get("source_tree_paths") or []:
-            if a.only and path not in a.only:
+        route = STANDALONE.get(path) or manifest.get(path)
+        if not route:
+            incomplete += 1
+            print(f"{path}: no upstream mapping")
+            continue
+        url, branches = route
+        for branch, result in check(args.android_root, path, url, branches, sources[path]).items():
+            primary = branch == branches[0]
+            label = f"{path}: {url.removeprefix(GH)} {branch}"
+            if isinstance(result, str):
+                incomplete += int(primary)
+                print(f"{label}: {result}")
                 continue
-            tip = r["refs"][r["selected_ref"]]
-            if path in NO_UPSTREAM:
-                print(f"{path}: standalone (no upstream base)")
-                continue
-            url, branches = STANDALONE.get(path) or mani.get(path, (None, None))
-            if not url:
-                print(f"{path}: no upstream mapping")
-                continue
-            for b, v in check(a.android_root, path, url, branches, tip).items():
-                if isinstance(v, str):
-                    print(f"{path}: {url.replace(GH, '')} {b}: {v}")
-                    continue
-                n_behind, n_ahead, mb = v
-                tag = "BEHIND" if n_behind else "current"
-                print(f"{path}: {url.replace(GH, '')} {b}: {tag} behind={n_behind} "
-                      f"ours={n_ahead} base={mb}")
-                if b == branches[0] and n_behind:
-                    behind += 1
-    print(f"\n{behind} fork(s) behind their primary upstream branch")
-    return 1 if behind else 0
+            n_behind, n_ahead, base = result
+            verified += int(primary)
+            behind += int(primary and n_behind > 0)
+            tag = "BEHIND" if n_behind else "current"
+            print(f"{label}: {tag} behind={n_behind} ours={n_ahead} base={base}")
+    print(f"\nPrimary comparisons: {verified} verified, {behind} behind, "
+          f"{incomplete} incomplete. {standalone} standalone.")
+    if incomplete:
+        return 2
+    return int(bool(behind))
 
 
 if __name__ == "__main__":

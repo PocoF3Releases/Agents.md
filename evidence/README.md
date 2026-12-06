@@ -11,6 +11,7 @@ scope. Raw logs, stock dumps, and private device material remain local.
 
 | Record | Scope |
 | --- | --- |
+| [December 6 maintained-repository audit](maintained-repos-20261206.md) | Selected refs, fork changes, framework update candidate, and host checks |
 | [December 6 ROM device check](daybreak-20261205.md#rom-device-check-december-6-rebuild) | Installed rebuild and targeted Android checks |
 | [December 3 Alioth source refresh](source-refresh-20261203.md) | Effective manifest, maintained branches and recovery replay |
 | [November 28 Alioth refresh](source-refresh-20261128.md) | Verified upstream ancestry, recovery patches and release-signed user OTA |

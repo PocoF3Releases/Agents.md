@@ -64,7 +64,8 @@ repositories:
   commit_links:
     aosp-17: https://github.com/PocoF3Releases/kernel_xiaomi_sm8250/commit/1a1114a3eccbe49528186a6b974e6534d0ba90ad
   local_a17: matches_selected_ref
-  observation: 'Canonical base: LineageOS/android_kernel_qcom_sm8250 lineage-20; rebased 2026-11-22 onto 962c0fd.
+  observation: 'Canonical base: LineageOS/android_kernel_qcom_sm8250 lineage-20 at cc6eef7535ac
+    as verified December 6.
     Source identity is separate from dated device acceptance; the Dec 5 Daybreak rounds and the flashed e1066fe build
     are in evidence/daybreak-20261205.md. The two former local touch commits are
     published as 1a1114a (temp-boot touch test, not flashed); the live checkout matches aosp-17.'
@@ -224,4 +225,5 @@ workspace:
 verification:
   scope: Published source heads, enhanced recovery patch replay, and source inputs verified.
   evidence: evidence/source-refresh-20261203.md
+  maintained_repo_audit: evidence/maintained-repos-20261206.md
   historical_build_evidence: evidence/source-refresh-20261128.md

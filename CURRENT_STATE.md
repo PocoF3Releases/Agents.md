@@ -1,9 +1,9 @@
 # Current state
 
-**December 6, 2026.** The source ledger reflects the rebuilt Alioth checkout,
-including kernel `1a1114a`. The December 6 device check records the installed
-ROM and the specific checks it passed. [Source ledger](state/repositories.yaml) ·
-[Device evidence](evidence/daybreak-20261205.md#rom-device-check-december-6-rebuild).
+**December 6, 2026.** The rebuilt Alioth checkout uses kernel `1a1114a`.
+The [maintainer audit](evidence/maintained-repos-20261206.md) records fork bases
+and available upstream changes. [Device evidence](evidence/daybreak-20261205.md#rom-device-check-december-6-rebuild)
+scopes the checks on the installed ROM.
 
 The live checkout uses optional enhanced recovery patches. The published ROM
 branches support stock recovery. Enhanced recovery PIN and local ZIP checks are

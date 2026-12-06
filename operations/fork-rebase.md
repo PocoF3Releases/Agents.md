@@ -29,6 +29,13 @@ the last upstream commit directly under our commits.
 `scripts/check_fork_bases.py` shows this as large `behind` and `ours` counts.
 `git cherry <upstream> <fork>` then marks only our commits with `+`.
 
+The fork checker compares the published revisions recorded in the ledger with
+the current primary upstream heads. Its exit status is `0` for a complete,
+current check, `1` when a verified fork is behind, or `2` when a primary check
+is incomplete. The summary also reports standalone sources. Older compatibility
+branches are informational. Compare the ledger's fork heads with the remote
+before acting on its results.
+
 ## What the verification guarantees
 
 Replay project commits with the current Kyiv committer date. Preserve the author
