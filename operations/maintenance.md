@@ -45,10 +45,11 @@ for the task; copied notes do not synchronize account memory.
 ## Git and privacy
 
 Preserve unrelated work and upstream authorship. Use a component-scoped subject,
-factual body and actual validation. Use one `Assisted-by:` trailer for new assisted changes. Record the actual
-assistant. Use the user-selected model disclosure when the model and effort
-are verified. Use `Assisted-by: Codex` when the session only identifies Codex.
-Preserve existing historical disclosures when rewording commits.
+factual body and actual validation. Use one `Assisted-by:` trailer for new
+assisted changes. Record verified model and effort when requested. If the
+session only identifies its client, use `Assisted-by: Codex` or
+`Assisted-by: Claude Code` as applicable. Preserve verified historical
+attribution in its original history or recovery copy.
 
 Keep the disclosure in the final trailer block with no trailing spaces or blank
 paragraphs; one terminal LF is conventional. Preserve human authors, dates,
@@ -89,7 +90,7 @@ the selected model and effort unless the user or workflow sets a different
 requirement. Respect the active client's concurrency limit and the project
 ceiling of ten concurrent agents including the parent. Give each agent the
 task scope, source revisions, evidence, ownership and completion checks.
-[Model guidance](../references/openai-guidance.md).
+[Shared agent guidance](../references/agent-guidance.md).
 
 ## Local checks
 
@@ -112,4 +113,4 @@ Format C/C++ with its own clang-format config, not Markdown/YAML.
 Validation covers links/anchors, routing, archive integrity, repository identities,
 common sensitive patterns and context budgets; it cannot certify external URLs,
 technical truth, all secrets, runtime behavior or actual tokens. Optional:
-[model guidance](../references/openai-guidance.md), [retrieval checks](../references/cold-start-checks.md).
+[agent guidance](../references/agent-guidance.md), [retrieval checks](../references/cold-start-checks.md).

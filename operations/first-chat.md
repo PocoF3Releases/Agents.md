@@ -36,7 +36,7 @@ source review needs no phone. Missing tools/dumps are limits, not permission to 
 Discover filenames/symbols before reading; bound logs and JSON output. Pin
 base/head for reviews/backports and inspect cumulative diff/dependencies. Run
 affected checks, expanding for failures/concerns. Update existing fact owners,
-not transcripts in startup files. See [OpenAI guidance](../references/openai-guidance.md).
+not transcripts in startup files. See [Codex and Claude guidance](../references/agent-guidance.md).
 
 Retain selected model/effort and existing prompt/approval/sandbox settings.
 Skill installation changes no account memory and authorizes no builds, flashing,

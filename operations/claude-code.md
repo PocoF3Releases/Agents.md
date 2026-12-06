@@ -1,9 +1,10 @@
 # Claude Code on the Alioth workspace
 
-**2026-10-31 — configuration and host checks, not model/device acceptance.**
-Claude Code and Codex share AGENTS.md, CURRENT_STATE.md and topic records. The
-small [Claude entrypoint](../CLAUDE.md) imports the first two; no copied project
-history, automatic builds, permission bypass or credentials are needed.
+Claude Opus 5.5 in Claude Code and GPT-6.2 Sol in Codex share the same Alioth
+records. Follow the [shared agent guidance](../references/agent-guidance.md)
+and use the [Claude entrypoint](../CLAUDE.md) for imports. The host observations
+below are dated October 31, 2026. Verify the installed client and relevant tools
+in the active WSL environment.
 
 ## Start in WSL
 
@@ -17,14 +18,13 @@ claude --model claude-sonnet-5-5
 claude --model claude-opus-5-5
 ```
 
-Official model documentation lists minimum Claude Code versions 2.1.284 for
-Sonnet 5.5 and 2.1.280 for Opus 5.5. Check `claude --version` when a CLI is
-installed. Use `/model` or `/status` to confirm the actual model/provider; account
-entitlements and host-managed settings can override project preferences. These
-model-independent instructions work with either model. No account login or paid
-inference was performed during setup.
+Check `claude --version` when the CLI is installed. Use `/model` or
+`/status` to verify the actual model and provider. Claude Code settings,
+provider support and account entitlement determine availability. For Opus
+5.5 tasks, state the outcome, completion checks and authorization boundaries.
+[Anthropic Opus 5.5 prompting](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-5).
 
-The local root settings start standalone Claude Code on `claude-sonnet-5-5`;
+On the October 31 host, local root settings selected `claude-sonnet-5-5` by default.
 `/model claude-opus-5-5` switches a session. Do not impose a public model allowlist
 or overwrite user/global authentication, provider, proxy or permissions. On this
 host Claude Desktop's WSL remote service was present, but a standalone `claude`
@@ -64,8 +64,8 @@ heads, tests and releases belong in workhub owners. `~/Agents.md` and
 compare scoped revisions before crossing copies. Recovery never implies a pull.
 
 For earlier work search `INDEX.yaml`, V-* anchors and `evidence/`, then Git
-(`git log -S '<term>'`, `git show <rev>:<path>`). Removed dated logs exist only
-in Git history and stay historical.
+(`git log -S '<term>'`, `git show <rev>:<path>`). The public baseline keeps the curated records. Read older verified backups
+when a dated observation is missing from the maintained evidence.
 
 Recreate a relocated checkout using the [root template](../templates/android-root-CLAUDE.md)
 and [optional model settings](../templates/claude-settings.json), after confirming
@@ -75,44 +75,16 @@ Windows, enable Git symlink support or read the original skill files explicitly.
 
 ## Locations and ownership
 
-Paths below are local conventions, checked for existence on this host unless
-marked optional. They do not exist just because someone cloned this workhub.
+Open the intended WSL checkout. The [workspaces map](source-workspaces.md) is
+shared with Codex and owns active build paths, historical indexes, and stock
+inputs. `~/evo/.repo/research` is private research. `~/alioth-r-oss` and
+`~/mesa` are optional stock-kernel and graphics references. Check local
+artifacts and host tools before assuming availability.
+[Android tooling](android-tooling.md) · [Stock firmware](stock-firmware.md).
 
-| Location | Purpose |
-| --- | --- |
-| `~/evo` | Active Evolution X Android 17 Repo checkout; Linux source/build commands |
-| `~/evo/.workhub` | Primary shared knowledge checkout, PocoF3Releases/Agents.md |
-| `~/Agents.md` | Separate checkout of the same remote; verify task ownership/revisions before crossing copies |
-| `~/evo/device/xiaomi/alioth` | Product, display overlays, audio tuning, health and device policy |
-| `~/evo/device/xiaomi/sm8250-common` | Common init/fstab/SELinux, power hints, XiaomiParts |
-| `~/evo/hardware/xiaomi` | Dolby/Xiaomi HAL implementations and common hardware helpers |
-| `~/evo/kernel/xiaomi/sm8250` | Redline 4.19 kernel, drivers, DT/defconfig; use scripts/update_defconfig for requested config generation |
-| `~/evo/vendor/xiaomi/alioth`, `~/evo/vendor/xiaomi/sm8250-common` | Packaged vendor binaries/configuration; preserve exact provenance |
-| `~/evo/hardware/qcom-caf/sm8250/display`, `~/evo/hardware/qcom-caf/sm8250/audio` | Current Qualcomm display/audio integration; verify per-project remotes |
-| `~/evo/device/xiaomi/camera`, `~/evo/vendor/xiaomi/camera` | Finalized camera integration; do not reopen without task scope |
-| `~/evo/frameworks/base`, `~/evo/frameworks/av`, `~/evo/frameworks/native` | Current framework and media source; honor kernel-only task boundaries |
-| `~/evo/bootable/recovery`, `~/evo/system/vold`, `~/evo/system/sepolicy` | Native ROM recovery/storage integration, not a standalone PBRP tree |
-| `~/evo/out/target/product/alioth` | Existing build artifacts; obj/KERNEL_OBJ is kernel output, not source |
-| `~/evo/.repo/research` | Private research, tests and raw diagnostics; IQ-8275 work is iq8275-20261028 |
-| `~/references_code` | Ready historical Android/Qualcomm indexes; use its pinned tools/repoindex CLI |
-| `~/tools/repoindex` | Independent canonical index-tool development; not needed for consumer queries |
-| `~/miui/out` | Exact stock dump/prebuilts for reverse engineering; never publish raw proprietary files |
-| `~/alioth-r-oss` | Historical Xiaomi stock kernel comparison, not active build source |
-| `~/mesa` | Mesa research only; installed phone uses stock graphics; Turnip work was stopped |
-| `/mnt/d/platform-tools/adb.exe`, `/mnt/d/platform-tools/fastboot.exe` | Windows-owned USB tools from WSL; one ADB server owner |
-
-Old paths such as `~/pbrp-alioth-a17`, `~/kernel_devicetree_alioth-r-oss` and
-`~/miui/decompiled/jadx-frameworks` were absent here. Reuse actual private extracts
-under `.repo/research` after identifying inputs; do not silently create or replace
-missing reference trees. Optional JADX/Ghidra records are historical until their
-installed commands/paths are rechecked. See [tooling](android-tooling.md) and
-[RE workflow](alioth-reverse-engineering.md).
-
-Local `.claude/settings.local.json` lists only existing adjacent research folders
-as additionalDirectories. This grants file access, not authorization to edit them,
-and does not automatically import their CLAUDE.md. Read the relevant instructions
-when crossing into a repository. CLI `--add-dir PATH` is the per-session alternative.
-Keep personal paths/settings local; never grant the whole home or disable approvals.
+Set `additionalDirectories` or `--add-dir` only for inputs the task needs.
+Use the relevant repository's rules when crossing a boundary and keep machine
+paths and permissions in local settings.
 
 ## Build, search and evidence
 
