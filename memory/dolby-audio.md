@@ -10,7 +10,12 @@ Owners: `hardware/xiaomi/dolby` app/UI/DMS policy; frameworks/av native lifecycl
 
 The opted-in OMX path uses `media.dolby_ac4_21_entry_tables`: stock table A is 256 bytes; B/C each have 21 entries / 84 bytes. Private request size is 452 bytes with tables at `0x1c`, `0x11c`, `0x170`; legacy size remains 444 bytes. The opted-in index is `0x6f400009`, not default `0x6f400008`. Keep the default shared enum and Codec2 behavior unchanged.
 
-Common [0a1453c](https://github.com/PocoF3Releases/device_xiaomi_sm8250-common/commit/0a1453cbd0a3bc185b92c6981a185813c42f6e8a) enables the option; [a757117](https://github.com/PocoF3Releases/device_xiaomi_sm8250-common/commit/a757117e7cdd33b2f5e021175d371587e1ba1ad0) packages `libstagefright_omx.vendor` and restores `/vendor/lib/vndk/libstagefright_omx.so` -> `/vendor/lib/libstagefright_omx.so`. Wrong index caused UnsupportedIndex `0x8000101a` / configure -1010. After that correction, `Error 4 in dlb_ac4dec_input_stage_open` came from the obfuscated helper-library lookup / `function_a`, `function_b`, `function_c` resolution, not bad table contents. [V-AC4](../state/validation.md#v-ac4) owns decoding, audible acceptance and test limits.
+The common device tree enables the option in `BoardConfigCommon.mk`,
+packages `libstagefright_omx.vendor` from `kona.mk`, and declares its vendor
+VNDK compatibility path in `Android.bp`. The wrong index and the helper lookup
+failure were separate findings. After the index was corrected,
+`dlb_ac4dec_input_stage_open` error 4 came from helper-library resolution.
+[V-AC4](../state/validation.md#v-ac4) owns decoded and audible acceptance.
 
 Do not import a complete legacy VNDK, redirect current OMX foundation to v33, or add an unproven foundation compatibility link. Shipped Dolby already uses `libstagefright_foundation-v33.so`; current OMX uses current foundation. Stock/Shipped Alioth decoder code/rodata matched after dependency rewriting. Marble's 64-bit Codec2 component is not this ABI; its B/C dimensions were not established. Audio and OMX services remain 32-bit; no 64-bit-only migration was delivered.
 
@@ -129,3 +134,7 @@ enable-failure reporting and separate translations, host/APK verified.
 [Formats](../evidence/audio-formats-20261102.md): PCM matrix/limits.
 [Nov12](../evidence/dolby-voip-reentry-20261112.md) ·
 [Nov22 stock parity](../evidence/dolby-stack-audit-20261122.md), summary fix.
+
+For current factory headset tuning and game route changes, use the
+[verified implementation commits](../state/implementation-commits.md) and
+[stock comparison](../operations/stock-firmware.md).

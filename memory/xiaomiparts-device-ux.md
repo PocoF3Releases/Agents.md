@@ -76,5 +76,5 @@ retries, EQ drafts, strings; [Nov 1](../evidence/parts-review-20261101.md) resum
 
 ## November 12 review
 
-[Final contracts/checks](../evidence/parts-full-review-20261112.md): six fixes plus
-separate translations; module/phone checked, originals restored. Physical limits remain.
+[Final contracts/checks](../evidence/parts-full-review-20261112.md): six fixes and scoped module/phone checks.
+[December ROM check](../evidence/daybreak-20261205.md#rom-device-check-december-6-rebuild).

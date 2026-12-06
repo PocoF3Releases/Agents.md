@@ -115,13 +115,13 @@ For Virtual A/B clean installs, boot the installed OTA target successfully and c
 
 ## Current source replay
 
-The [November 13 source check](../evidence/source-refresh-20261113.md) verifies all
-four unchanged published mail patches against the current ROM branch heads.
-Temporary-index application reproduces the exact live trees for all three
-projects; runner preflight reports zero pending patches. No recovery build,
-flash, decryption or runtime acceptance was repeated in that check. Older kernel
-intake holds are dated evidence, not the current source-selection rule; parked
-investigations remain parked unless the user resumes them.
+Use the [current recovery workflow](../operations/framework-manifest.md#recovery-overlay).
+The December source selection uses the enhanced recovery repository's 31-patch
+series across 30 target projects. Its preflight reported zero pending. The
+[December source evidence](../evidence/source-refresh-20261203.md) records the
+replay and installer checksums. The [November 13 check](../evidence/source-refresh-20261113.md)
+records the earlier four-patch arrangement under its original scope. Keep
+credential and device acceptance tied to their tested images.
 
 The November 5 LZ4 snapshot/full-OTA experiment was withdrawn. Preserve the
 existing Virtual A/B/vendor-ramdisk selection and COW v2; do not enable that

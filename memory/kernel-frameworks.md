@@ -86,6 +86,5 @@ The maintainer reports on October 28 that shutdown hangs no longer occur.
 Earlier causal limits remain historical. Perf W=1/sparse and targeted enforcing
 phone checks pass. Exact human upstream replacements are now applied and retested;
 [replacement acceptance](../evidence/shutdown-upstream-review-20261025.md) owns
-source links and test limits. Earlier observer/live-policy setups were temporary,
-with no persistent autoload; they are not current-boot acceptance.
-[Dec 5 Daybreak](../evidence/daybreak-20261205.md): all merged.
+source links and test limits. Earlier live-policy setups were temporary and had no persistent autoload.
+[December 5–6 evidence](../evidence/daybreak-20261205.md): source and device scope.

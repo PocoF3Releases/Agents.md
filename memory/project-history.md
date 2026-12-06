@@ -1,57 +1,46 @@
-# Alioth project history and working memory
+# Alioth development history
 
-Reconciled **2026-10-09** from source audit, maintained topics, recorded evidence
-and this session's instructions. Portable repository memory; no account-memory
-synchronization. Current heads, artifacts and test scope stay in their owners.
+A living summary of how the Evolution X Android 17 integration reached its
+current form. Start with [current state](../CURRENT_STATE.md) for active work.
+Read the [source ledger](../state/repositories.yaml) for live revisions and the
+[validation register](../state/validation.md) for the scope of dated checks.
 
-## Project and working agreement
+## Milestones
 
-POCO F3 / Redmi K40 (alioth), Mi 11X identity aliothin; Evolution X Android 17
-is current in `~/evo`. Recovery
-uses Android 14 PBRP userspace in `~/pbrp-alioth` for A17 compatibility.
-Use user builds, preserve unrelated edits and keep hardware/xiaomi standalone.
-Camera is finalized unless explicitly reopened. Builds/flashing/history rewrites
-need scoped authorization. Old records are evidence, never assignments.
+| Period | What changed | Where to continue reading |
+| --- | --- | --- |
+| September 2026 | Alioth and aliothin device integration established the product, camera, XiaomiParts, thermal/touch, Dolby/MiSound and platform behavior. September 23 is the historical Android 17 v12.2 publication baseline. | [Release record](../state/releases.md) · [Camera](miuicamera.md) · [Device UX](xiaomiparts-device-ux.md) |
+| September 30–October 7 | The AW8697 driver and board configuration moved to the stock-backed arrangement. Standalone PBRP was published and tested against its recorded ROM. Later haptics work refined effects and primitives. | [Haptics](haptics.md) · [PBRP](pbrp-recovery.md) |
+| October 9–14 | The source audit grouped the cumulative Alioth features. Native EvoX recovery then passed a production user build, secure sideload and bounded device checks. Native recovery became a separate route from PBRP. | [Source audit](../state/changelog-audit.md) · [Native recovery evidence](../evidence/evox-native-recovery-20261014.md) |
+| October 20–November 4 | The v12.3 update series accumulated platform, device UX, audio and display work. Rejected graphics and display trials retained test conditions and limits. November 4 remains the maintainer-confirmed changelog baseline. | [Release history](../state/releases.md) · [Graphics decisions](gaming-graphics.md) · [Audio](dolby-audio.md) |
+| November 12–22 | Scoped Parts and Dolby checks documented communication re-entry, route selection and retained UI behavior. Source history was reorganized by topic and stock parity was checked again. Those checks apply to their recorded inputs. | [Parts review](../evidence/parts-full-review-20261112.md) · [Dolby re-entry](../evidence/dolby-voip-reentry-20261112.md) · [Source history audit](../evidence/history-rework-20261122.md) |
+| November 28–December 3 | The 12.4 release-signed user OTA was built and its signatures verified. The December 3 source refresh retained the Redline and framework changes and reapplied the optional enhanced recovery series. The December 3 check covered source inputs. | [Signed artifact](../evidence/source-refresh-20261128.md) · [December 3 source refresh](../evidence/source-refresh-20261203.md) |
+| December 4–6 | Kernel and Android fixes went through scoped review and testing. The December 6 installed rebuild used the newer touch/unblank kernel, common Parts base and Xiaomi hardware branch. Its device check lists what was exercised and what remains host/build-only. | [Daybreak review and ROM check](../evidence/daybreak-20261205.md) · [Retained implementation](../state/implementation-commits.md) |
 
-## How the current implementation emerged
+## Decisions that carry forward
 
-- September device integration: MIUI Camera native/JNI/cache work and 48MP,
-  macro/front video; XiaomiParts, thermal/touch/refresh and MiSound redesign;
-  Dolby routing/control recovery; charging/startup/kernel/display/NFC cleanup.
-- September 23 camera acceptance: main 4K30/60 and ultrawide 1080p; unsupported
-  ultrawide 4K guarded. True ultrawide 60fps unproven. Camera then closed.
-- September 24: Dolby AC-4 stereo diagnostic and listening acceptance, corrected
-  Thermal Profiles dialog. Dolby reset/localization and MiSound title source fixes.
-- Late September: supported firmware touch controls and safer Parts lifecycle;
-  temporary ultrasound correction accepted during a call.
-- September 30–October 4: stock AW8697 driver/DTS and corrected gains 48/80/128;
-  seven effects, three stock primitives, bounded PCM and isolated AAC/limited HE1
-  renderer. Generated effects retired. Full app-facing RichTap/PWLE absent.
-- October 5–7: PBRP release, FBE teardown/Format Data, shared-runtime sload fix,
-  secure Qualcomm library lookup, hardware labels and haptic writes. Infrastructure
-  now enforces; shared recovery remains permissive. Published assets and latest
-  source are separate identities.
-- October 7–8: atomic thermal maps, modem MCFG handling without optional metadata,
-  readable cache markers, preserving external refresh changes; fuel-gauge/touch/
-  fast-charge safeguards and kernel build maintenance. LOW_TICK uses a stock
-  light-tick approximation. Scoped commit-reported tests do not certify a ROM.
-- October 9: audited maintained organization sources and required camera input;
-  regenerated cumulative full/short initial Telegram notes. Removed retired forks
-  and upstream head inventories from ongoing tracking. No new build or flash.
+- Native recovery lives in the live EvoX tree. Its optional integration patches
+  have a separate source and acceptance trail from the historical PBRP release.
+  [Recovery workflow](../operations/framework-manifest.md).
+- Camera is finalized. Keep its accepted capabilities and guardrails in the
+  camera owner. Changes in downstream source or stock references alone leave
+  device acceptance scoped to its original test.
+- AC-4 uses the opted-in legacy 32-bit OMX path. Dolby and MiSound control work
+  keeps native ownership, stock transport and audible results distinguishable.
+  [Audio](dolby-audio.md).
+- The stock AW8697 bank and derived primitive handling live in the haptics owner.
+  GPU driver and frame-generation trials remain parked with their reasons and
+  evidence available. [Haptics](haptics.md) · [Graphics](gaming-graphics.md).
+- Rebased patch IDs, built or installed artifacts, and user-confirmed releases
+  are separate identities. A history rewrite may change the first while the
+  evidence for the other two stays tied to its original revision.
 
-## Decisions worth retaining
+## Keep this history current
 
-Do not restore unavailable forks or rebased patches by age/SHA alone. Compare
-semantic behavior and current upstream ownership. AC-4 is the opted-in legacy
-32-bit OMX path, not a donor Codec2/blanket VNDK migration. Root mounts are
-research; production fixes belong in source/packaging/policy. Parked GPU/Turnip/
-frame-generation work has no accepted general performance result. Keep thermal
-protection. PBRP uses update_engine; external high-speed installer was not imported.
-
-## Recover detail only when needed
-
-[Current topics](../CURRENT_STATE.md), [sources](../state/repositories.yaml),
-[validation](../state/validation.md), [releases](../state/releases.md),
-[portable evidence](../evidence/README.md), and [archive skeleton](../archive/README.md).
-Final topics retain useful rejected approaches and scoped acceptance. The empty
-archive skeleton stays out of startup. This summary creates no new test, release or pending task.
+Add a milestone when a decision, build, or validation result changes how the next
+developer should work. Give it a date, the outcome, and links to the technical
+owner and decisive evidence. Put exact branch tips in the [source ledger](../state/repositories.yaml),
+reproducible observations in [evidence](../evidence/README.md), and build/device
+acceptance in [validation](../state/validation.md). Update the affected topic
+with the latest behavior. Keep superseded observations and their limits at the
+date and revision where they were observed. See [maintenance](../operations/maintenance.md).

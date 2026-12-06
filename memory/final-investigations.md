@@ -1,8 +1,9 @@
 # Final investigations and retained conclusions
 
-Consolidated October 9 from dated project records. Findings below are recorded
-source/runtime evidence, not tests rerun by this summary. Current behavior lives
-in the linked subsystem topics; current heads/artifacts live in state records.
+The scope and reasoning behind retained decisions are collected here for future
+work. Each conclusion has the scope of its cited source, build, or device
+record. Use the linked subsystem owner for current behavior and the
+[project timeline](project-history.md) for how the decisions developed.
 
 ## Camera integration and rejected approaches
 
@@ -84,6 +85,28 @@ is still scoped. Exact source coverage belongs to the
 
 ## October 10 device/vendor service cleanup
 
-The maintained common vendor tree packages only wfdservice64. Device the historical implementation and vendor the historical implementation remove the absent 32-bit init service/actions, preserving the 64-bit service and pinning its reproducible extraction output. Device the historical implementation and vendor the historical implementation remove the unavailable MIUI Widevine migration helper/start action. The DRM HAL, directory creation and existing task-profile fix remain intact. Neither cleanup migrates or deletes device data.
+The maintained common vendor tree packages only wfdservice64. The paired device
+and vendor changes removed the absent 32-bit init service and pinned reproducible
+extraction of the 64-bit service. They also removed the unavailable MIUI Widevine
+migration helper and its start action. The DRM HAL, directory creation and task
+profiles were retained. The [October 10 audit](../state/validation.md#v-device-20261010)
+records this cleanup's scope.
 
 A missing normal-Android recovery health executable is expected: its module is recovery-only. Do not treat every absent optional sysfs node, stopped oneshot service, permissive vendor JSON extension, or opaque calibration file as a bug. The inspected DDR parsing selects LPDDR5 correctly and the configured bus zones match; no retune was justified. See [device audit evidence](../state/validation.md#v-device-20261010).
+
+## December source and device boundaries
+
+The stock HyperOS extraction confirms input identity for the TouchFeature prebuilts,
+AW8697 firmware and MiSound DSP resource. The patched EvoX MiSound effect has
+its own binary identity. The [stock firmware map](../operations/stock-firmware.md)
+owns those comparisons.
+
+The optional native recovery series was reapplied over the December source
+selection. A successful preflight supports source readiness. The
+[recovery owner](evox-recovery.md) records the separate credential and
+installation tests.
+
+The [December 6 ROM check](../evidence/daybreak-20261205.md#rom-device-check-december-6-rebuild)
+records targeted Android checks and explicitly scopes its per-app signer case
+to host/build evidence. Use the [implementation index](../state/implementation-commits.md)
+to find current source, and the validation register to find the exact test.
