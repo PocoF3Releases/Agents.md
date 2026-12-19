@@ -38,7 +38,7 @@ republished only for the attribution pass.
   `/system_ext/bin/wfdservice`. The maintainer chose to adopt it. Our
   `wfdservice.rc` fixup no longer strips the `wfdservice` entry, and the vendor
   tree ships the stock script (`907def85`):
-  [b113ea6](https://github.com/PocoF3Releases/device_xiaomi_sm8250-common/commit/b113ea68a2fd661676f86e5973ce7af1cbba9e3a) ·
+  [57996ee](https://github.com/PocoF3Releases/device_xiaomi_sm8250-common/commit/57996ee91cdfc7f9dc903e3fabafe153219ef698) ·
   [de9e7e7](https://github.com/PocoF3Releases/vendor_xiaomi_sm8250-common/commit/de9e7e71d2e9890349825cd9c8c4740ad1e7350e).
   WFD startup on Alioth is `unverified`.
 - hardware/xiaomi RemoteButtons: three fork commits that changed only the
@@ -59,6 +59,32 @@ plus the 31 recovery integration patches. Upstream commits, including
 LineageOS commits with a bare `Assisted-by: LLM`, were not touched. A
 per-commit check confirmed identical trees, authors and author dates, and
 message differences limited to `Assisted-by` lines.
+
+## Commit consolidation
+
+A survival audit blamed each fork-local commit's added lines at the tip. On the
+maintainer's request, groups of our own commits that implement one feature or
+only patch an earlier fork commit were squashed. Third-party and upstream
+imports keep their authorship even where later work overwrote them. Each group
+was replayed with `git rebase -i` in a direction that applied without conflicts.
+Members whose move conflicted in both directions stayed separate. Every
+published tip tree is byte-identical to its pre-consolidation tip. Commits
+outside the groups keep author, date, message and order. A merged commit keeps
+the kept commit's or the earliest member's author date and lists its members
+under `Combined changes` or `Also folds in`.
+
+| Fork | Commits above base | Groups |
+| --- | --- | --- |
+| device_xiaomi_sm8250-common | 192 → 156 | Java XiaomiParts QPR fixes, legacy parts fixes into the Kotlin rewrite, DC Dimming/HBM, Evolution X overlays, camera, Dolby wiring, MiSound device and Parts, per-app profiles, refresh rate, host tests, modem cache |
+| kernel_xiaomi_sm8250 | 383 → 369 | kgsl tracepoint reverts, ds28e16/fg-gen4 authentication, camera memory, camera sensor, goodix, USB PD, rmnet, DSP sizes, docs, battery data |
+| hardware_xiaomi | 80 → 61 | Dolby follow-ups and host tests into the DAP backend, sensors, fingerprint, DSPVolumeSynchronizer, app manifests |
+
+Members left separate because both moves conflicted: the overlay cleanup
+`Keep only effective framework configuration`, `camera: Defer MiSys and
+session metadata to the camera tree`, `audio: Complete the legacy Dolby DAP
+integration` and `parts: Implement SeekBarPreference`.
+No remote backup branch was kept. The pre-consolidation tips are local
+`refs/backup/20261219-consolidate/<branch>` refs.
 
 ## Recovery overlay
 

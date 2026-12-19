@@ -14,11 +14,11 @@ repositories:
   - device/xiaomi/sm8250-common
   selected_ref: aosp-17
   refs:
-    aosp-17: b113ea68a2fd661676f86e5973ce7af1cbba9e3a
+    aosp-17: 57996ee91cdfc7f9dc903e3fabafe153219ef698
   commit_links:
-    aosp-17: https://github.com/PocoF3Releases/device_xiaomi_sm8250-common/commit/b113ea68a2fd661676f86e5973ce7af1cbba9e3a
+    aosp-17: https://github.com/PocoF3Releases/device_xiaomi_sm8250-common/commit/57996ee91cdfc7f9dc903e3fabafe153219ef698
   local_a17:
-    head: b74c96f0d9146f9035bb20c73a2549e05ac57edf
+    head: 4c8f3d9b66d6997b47f81f65577a06d6d88ce3b8
     kind: authored_recovery_overlay
   observation: The local checkout is aosp-17 plus the two recovery overlay commits that the android_bootable_recovery
     integration runner applied after the 2026-12-19 resync.
@@ -60,9 +60,9 @@ repositories:
   - kernel/xiaomi/sm8250
   selected_ref: aosp-17
   refs:
-    aosp-17: 1c7d4f955782695a96f6032b0047e56a5f1ba2b5
+    aosp-17: dfe9fd0714bde31df8e3b203cfd768e3479649a6
   commit_links:
-    aosp-17: https://github.com/PocoF3Releases/kernel_xiaomi_sm8250/commit/1c7d4f955782695a96f6032b0047e56a5f1ba2b5
+    aosp-17: https://github.com/PocoF3Releases/kernel_xiaomi_sm8250/commit/dfe9fd0714bde31df8e3b203cfd768e3479649a6
   local_a17: matches_selected_ref
   observation: 'Canonical base: LineageOS/android_kernel_qcom_sm8250 lineage-20 at 09e2ef5ec889
     as verified December 19. Source identity is separate from dated device acceptance; the Dec 5 Daybreak
@@ -89,9 +89,9 @@ repositories:
   - hardware/xiaomi
   selected_ref: cnb
   refs:
-    cnb: 787ce4394f778eae92a40ac07c22cfa058d770a4
+    cnb: 64eec9da9ddf52580e98d224374653c6dfaebcb2
   commit_links:
-    cnb: https://github.com/PocoF3Releases/hardware_xiaomi/commit/787ce4394f778eae92a40ac07c22cfa058d770a4
+    cnb: https://github.com/PocoF3Releases/hardware_xiaomi/commit/64eec9da9ddf52580e98d224374653c6dfaebcb2
   local_a17: matches_selected_ref
 - repository: https://github.com/PocoF3Releases/device_xiaomi_camera
   role: build_source
