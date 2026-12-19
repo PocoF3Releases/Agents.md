@@ -59,7 +59,7 @@ scoped queries do not prove a feature is absent.
 Body search includes complete function bodies, comments and strings; it is not
 compiler/overload analysis. Identical prebuilt/VNDK copies print once as
 `(+N identical copies)`. Since repoindex 2.2.0 (2026-11-22) indexed modes replace
-whole-tree grep; `scopes` lists 24 topics. Indexed UTF-8/NUL and newline normalization is disclosed
+whole-tree grep; `scopes` lists 31 topics. Indexed UTF-8/NUL and newline normalization is disclosed
 in the tool's [format reference](https://github.com/johnmart19/repoindex/blob/main/docs/FORMAT.md).
 Live code remains untouched. Verify hits against live files when editing.
 
