@@ -22,6 +22,8 @@ python3 ~/evo/.workhub/scripts/rebase_fork.py --repo ~/evo/kernel/xiaomi/sm8250 
 - Review the "changed by both sides" files and any "patch adjusted" commits.
   Then rerun with `--resume --push`. The old tip is pushed to
   `aosp-17-pre-rebase-YYYYMMDD` before a leased force-push.
+- After the published tip is verified, keep the old tip as a local
+  `refs/backup/YYYYMMDD/<branch>` ref and delete the remote backup branch.
 
 If upstream rewrote its branch (Evolution X force-pushes `cnb`), the merge-base
 is too old and would replay rewritten upstream commits. Pass `--old-base` with
@@ -86,3 +88,10 @@ backup. Local recovery commits were reapplied afterwards with
 | frameworks/base `cnb` | Evolution X `aeb0a88` | `be4d559` | `--old-base e4f0493`: upstream rewrote `cnb`; 40 new commits by content, none touching our files |
 
 No build or device test of these tips yet.
+
+## 2026-12-19 resync
+
+Eight forks were rebased, every fork-local `Assisted-by` trailer was normalized,
+and the recovery series was refreshed. Evolution X rewrote `cnb` again for
+frameworks/base and recovery. The remote backup branches were deleted after
+verification. [December 19 record](../evidence/source-refresh-20261219.md).

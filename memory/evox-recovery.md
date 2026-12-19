@@ -10,7 +10,7 @@ acceptance target for these changes. [Sources](../state/repositories.yaml),
 
 ## Repository ownership
 
-The optional recovery code, Magisk/APatch installers and 31 integration patches
+The optional recovery code, Magisk/APatch installers and 32 integration patches
 live in [android_bootable_recovery](https://github.com/PocoF3Releases/android_bootable_recovery).
 Follow the [source and replay workflow](../operations/framework-manifest.md#recovery-overlay).
 The regular Alioth build selects EvoX stock recovery. The December 2 move preserved the
@@ -118,8 +118,9 @@ For Virtual A/B clean installs, boot the installed OTA target successfully and c
 ## Current source replay
 
 Use the [current recovery workflow](../operations/framework-manifest.md#recovery-overlay).
-The December source selection uses the enhanced recovery repository's 31-patch
-series across 30 target projects. Its preflight reported zero pending. The
+The December 19 source selection uses the enhanced recovery repository's 32-patch
+series across 31 target projects; `external/rust/crates/openssl` joined it because
+Evolution X Keystore2 now links `libopenssl`. Its preflight reported zero pending. The
 [December source evidence](../evidence/source-refresh-20261203.md) records the
 replay and installer checksums. The [November 13 check](../evidence/source-refresh-20261113.md)
 records the earlier four-patch arrangement under its original scope. Keep

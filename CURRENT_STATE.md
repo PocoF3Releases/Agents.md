@@ -1,9 +1,10 @@
 # Current state
 
-**December 6, 2026.** The [source refresh](evidence/source-refresh-20261206.md)
-published frameworks/base `d3f09a6` and verified the Alioth user build graph.
+**December 19, 2026.** The [source resync](evidence/source-refresh-20261219.md)
+rebased eight forks onto current LineageOS/Evolution X bases, normalized fork
+attribution and refreshed the recovery series. These tips have no device test yet.
 [Device evidence](evidence/daybreak-20261205.md#rom-device-check-december-6-rebuild)
-scopes the checks on the installed ROM.
+scopes the checks on the installed December 6 ROM.
 
 The live checkout uses optional enhanced recovery patches. The published ROM
 branches support stock recovery. Enhanced recovery PIN and local ZIP checks are

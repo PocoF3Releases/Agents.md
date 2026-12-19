@@ -61,10 +61,10 @@ for the task; copied notes do not synchronize account memory.
 ## Git and privacy
 
 Preserve unrelated work and upstream authorship. Use a component-scoped subject,
-factual body and actual validation. Use one `Assisted-by:` trailer for new
-assisted changes. Record verified model and effort when requested. If the
-session only identifies its client, use `Assisted-by: Codex` or
-`Assisted-by: Claude Code` as applicable. Preserve verified historical
+factual body and actual validation. Fork-local assisted commits use
+`Assisted-by: LLM - GPT-6.2 Sol` or `Assisted-by: LLM - Opus 5.5`, both when both
+assisted; the [December 19 pass](../evidence/source-refresh-20261219.md#attribution-pass)
+normalized earlier variants. Preserve verified historical
 attribution in its original history or recovery copy.
 
 Keep the disclosure in the final trailer block with no trailing spaces or blank

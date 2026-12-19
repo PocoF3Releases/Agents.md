@@ -32,7 +32,7 @@ The product begins in Alioth's `lineage_alioth.mk` and `device.mk`, inherits
 `device/xiaomi/sm8250-common/kona.mk`, and selects `alioth_defconfig`.
 The common board config places recovery resources in `vendor_boot`.
 The enhanced recovery preflight reported zero pending patches across
-30 target projects and 31 patches. The December 6 device record scopes the
+31 target projects and 32 patches on December 19. The December 6 device record scopes the
 installed rebuild separately. [Device evidence](../evidence/daybreak-20261205.md#rom-device-check-december-6-rebuild).
 
 ## Reference and extraction checkouts
