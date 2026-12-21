@@ -95,3 +95,9 @@ Eight forks were rebased, every fork-local `Assisted-by` trailer was normalized,
 and the recovery series was refreshed. Evolution X rewrote `cnb` again for
 frameworks/base and recovery. The remote backup branches were deleted after
 verification. [December 19 record](../evidence/source-refresh-20261219.md).
+
+## 2026-12-21 resync
+
+Four forks were behind and replayed without conflicts. Add review fixes as new
+commits after `--resume --push`; its verification expects the replayed commit
+count. [December 21 record](../evidence/source-refresh-20261221.md).

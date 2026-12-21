@@ -101,7 +101,7 @@ toolchain and authorized user-build target; source checks alone do not certify
 a new recovery image. Keep implementation, compatibility/policy and translation
 topics separate, preserving upstream authorship.
 
-Bundled Magisk v31.0 and checked Enable ADB were restored from preserved native
+Bundled Magisk (v31.1 since December 21) and checked Enable ADB were restored from preserved native
 recovery history as separate features. Magisk uses checksum-verified official
 tools in RAM with confirmation, isolated mounts and update/slot guards. It does
 not install the Android manager or create persistent stock-boot backups. ADB
@@ -109,7 +109,7 @@ remains secure until the explicit menu action; failures remain retryable.
 Host adapter/ownership/action and ADB checks pass; current-image rooting and
 post-boot persistence are unverified. Older PBRP acceptance stays historical.
 
-APatch is a separate checked boot installer, second after Magisk in Advanced. Offline real-tool patch/repack and failure guards pass. After user installation and Manager setup, APatch 11224 root access and Wi-Fi internet were verified across an Android reboot; Magisk rooting remains unverified. Rounded cards and reduced horizontal padding preserve the native UI. See the dated evidence for diagnostic screenshot and final build scopes.
+APatch (11307 since [December 21](../evidence/source-refresh-20261221.md#bundled-root-installers)) is a separate checked boot installer, second after Magisk in Advanced. Offline real-tool patch/repack and failure guards pass. After user installation and Manager setup, APatch 11224 root access and Wi-Fi internet were verified across an Android reboot; Magisk rooting remains unverified. Rounded cards and reduced horizontal padding preserve the native UI. See the dated evidence for diagnostic screenshot and final build scopes.
 
 Wi-Fi startup repairs stale labels by forcing restorecon of `/data/vendor/wifi` in common-device post-fs-data. An unlabeled cnss socket caused enforcing unlink/bind failures; relabelling restored Wi-Fi with APatch active. Existing vendor_init relabelfrom/relabelto permissions cover the repair; no broad allow rule or saved-network deletion is needed.
 

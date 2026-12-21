@@ -89,9 +89,9 @@ repositories:
   - hardware/xiaomi
   selected_ref: cnb
   refs:
-    cnb: 64eec9da9ddf52580e98d224374653c6dfaebcb2
+    cnb: 54cdabbd99f14b035803b9b445ab264aca759a29
   commit_links:
-    cnb: https://github.com/PocoF3Releases/hardware_xiaomi/commit/64eec9da9ddf52580e98d224374653c6dfaebcb2
+    cnb: https://github.com/PocoF3Releases/hardware_xiaomi/commit/54cdabbd99f14b035803b9b445ab264aca759a29
   local_a17: matches_selected_ref
 - repository: https://github.com/PocoF3Releases/device_xiaomi_camera
   role: build_source
@@ -109,9 +109,9 @@ repositories:
   - frameworks/av
   selected_ref: cnb
   refs:
-    cnb: fe662d8086226c4741282ea1a213e96265b7b333
+    cnb: d950d8b0c0be3af74bf9270d76fb8361073ed914
   commit_links:
-    cnb: https://github.com/PocoF3Releases/frameworks_av/commit/fe662d8086226c4741282ea1a213e96265b7b333
+    cnb: https://github.com/PocoF3Releases/frameworks_av/commit/d950d8b0c0be3af74bf9270d76fb8361073ed914
   local_a17: matches_selected_ref
 - repository: https://github.com/PocoF3Releases/frameworks_base
   role: build_source
@@ -119,13 +119,13 @@ repositories:
   - frameworks/base
   selected_ref: cnb
   refs:
-    cnb: 4d6499991acb14e4c8157a004a903e212f4a840c
+    cnb: c0b582da0d80b0d8f95f4d0a5a627e6eeead1ddb
   commit_links:
-    cnb: https://github.com/PocoF3Releases/frameworks_base/commit/4d6499991acb14e4c8157a004a903e212f4a840c
+    cnb: https://github.com/PocoF3Releases/frameworks_base/commit/c0b582da0d80b0d8f95f4d0a5a627e6eeead1ddb
   local_a17:
-    head: 5744407bef8984ef2b9b0e59bb51e69b8d63297e
+    head: 43f38595a4bdc12c286eae950dfd99af20efe291
     kind: authored_recovery_overlay
-  observation: Six Alioth commits replayed on Evolution X e3c83d55a0fd. The local checkout adds the recovery overlay.
+  observation: Six Alioth commits replayed on Evolution X a1ab658e4661, plus a torch lock-order fix. The local checkout adds the recovery overlay.
 - repository: https://github.com/PocoF3Releases/hardware_qcom-caf_sm8250_display
   role: build_source
   source_tree_paths:
@@ -201,9 +201,9 @@ repositories:
   - bootable/recovery
   selected_ref: cnb
   refs:
-    cnb: cfa42e643ae0ecab6ab00c81c9a510cbd8d53c28
+    cnb: 5ad0a1d93945740952dfaf13eada0e54de94f28e
   commit_links:
-    cnb: https://github.com/PocoF3Releases/android_bootable_recovery/commit/cfa42e643ae0ecab6ab00c81c9a510cbd8d53c28
+    cnb: https://github.com/PocoF3Releases/android_bootable_recovery/commit/5ad0a1d93945740952dfaf13eada0e54de94f28e
   local_a17: matches_selected_ref
 - repository: https://github.com/PocoF3Releases/android_hardware_interfaces
   role: build_source
@@ -211,18 +211,18 @@ repositories:
   - hardware/interfaces
   selected_ref: cnb
   refs:
-    cnb: 52d9e75629f70be73d063eb11268f4b48d265c3b
+    cnb: cde487d346c96c908565feb4dcaa850c9e2fc4c9
   commit_links:
-    cnb: https://github.com/PocoF3Releases/android_hardware_interfaces/commit/52d9e75629f70be73d063eb11268f4b48d265c3b
+    cnb: https://github.com/PocoF3Releases/android_hardware_interfaces/commit/cde487d346c96c908565feb4dcaa850c9e2fc4c9
   local_a17:
-    head: 5b61fde8070200be2eee67fd6e87fba2cb774f9c
+    head: 33dc463af93eb3e5a760eb8c60ff10cf269d005a
     kind: authored_recovery_overlay
 workspace:
   android17_root: ~/evo
   recovery_workflow: operations/framework-manifest.md
-  local_overlays: The December 19 checkout applies the optional recovery patch series over the published ROM sources.
+  local_overlays: The December 21 checkout applies the optional recovery patch series over the published ROM sources.
 verification:
   scope: Published source heads, local recovery replay, and the Alioth user build graph.
-  evidence: evidence/source-refresh-20261219.md
+  evidence: evidence/source-refresh-20261221.md
   maintained_repo_audit: evidence/maintained-repos-20261206.md
   historical_build_evidence: evidence/source-refresh-20261206.md
