@@ -1,8 +1,8 @@
 # Current state
 
-**December 19, 2026.** The [source resync](evidence/source-refresh-20261219.md)
-rebased eight forks onto current LineageOS/Evolution X bases, normalized fork
-attribution and refreshed the recovery series. These tips have no device test yet.
+**December 21, 2026.** The [resync](evidence/source-refresh-20261219.md) rebased
+eight forks. A December 19 ROM was built from those tips and has no device test
+yet. [Build, WFD fix and references](evidence/reference-review-20261221.md).
 [Device evidence](evidence/daybreak-20261205.md#rom-device-check-december-6-rebuild)
 scopes the checks on the installed December 6 ROM.
 

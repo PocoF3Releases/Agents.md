@@ -9,7 +9,9 @@ preserved before the attribution pass below. Each old tip was pushed as
 maintainer's request those backup branches were deleted after publication; the
 old tips remain as local `refs/backup/20261219/<branch>` refs in the
 maintainer's checkouts. Labels: `source-checked`; the build graph is
-`build-tested` (below). No device test or ROM build of these tips.
+`build-tested` (below). This record includes no device test or ROM build; a
+[later December 19 build](reference-review-20261221.md#organization-and-build-state)
+followed.
 
 ## Rebased forks
 
@@ -40,7 +42,9 @@ republished only for the attribution pass.
   tree ships the stock script (`907def85`):
   [57996ee](https://github.com/PocoF3Releases/device_xiaomi_sm8250-common/commit/57996ee91cdfc7f9dc903e3fabafe153219ef698) ·
   [de9e7e7](https://github.com/PocoF3Releases/vendor_xiaomi_sm8250-common/commit/de9e7e71d2e9890349825cd9c8c4740ad1e7350e).
-  WFD startup on Alioth is `unverified`.
+  WFD startup on Alioth is `unverified` on a device. The
+  [December 21 trace](reference-review-20261221.md#wi-fi-display-startup) shows
+  the rename is required on Kona.
 - hardware/xiaomi RemoteButtons: three fork commits that changed only the
   removed app core (resource status strings, slice TTL, slice intent mapping)
   were dropped. The lint relaxation moved to the new `XiaomiRemoteButtons`

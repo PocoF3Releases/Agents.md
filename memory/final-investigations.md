@@ -85,14 +85,25 @@ is still scoped. Exact source coverage belongs to the
 
 ## October 10 device/vendor service cleanup
 
-The maintained common vendor tree packages only wfdservice64. The paired device
-and vendor changes removed the absent 32-bit init service and pinned reproducible
-extraction of the 64-bit service. They also removed the unavailable MIUI Widevine
+WFD correction, December 21: the October cleanup kept only `wfdservice64` and
+removed the `wfdservice` init entry, but the shipped app starts `wfdservice` on
+Kona. The December 19 source installs the 64-bit binary as `wfdservice` with the
+stock script. Keep both, and keep the policy name `wfdservice64.policy`.
+[Trace and open sink test](../evidence/reference-review-20261221.md#wi-fi-display-startup).
+
+The same October cleanup removed the unavailable MIUI Widevine
 migration helper and its start action. The DRM HAL, directory creation and task
 profiles were retained. The [October 10 audit](../state/validation.md#v-device-20261010)
 records this cleanup's scope.
 
 A missing normal-Android recovery health executable is expected: its module is recovery-only. Do not treat every absent optional sysfs node, stopped oneshot service, permissive vendor JSON extension, or opaque calibration file as a bug. The inspected DDR parsing selects LPDDR5 correctly and the configured bus zones match; no retune was justified. See [device audit evidence](../state/validation.md#v-device-20261010).
+
+## Reference contracts checked December 21
+
+The reference `touchfeature_v2` HAL uses a different ioctl layout from Alioth's
+shipped HAL and kernel; [do not port it](../evidence/reference-review-20261221.md#touch-hal-contract).
+Speaker impedance is `cal_r * 5.85714 / 8192` ohms, from per-unit persist files.
+[Calibration path and limits](../evidence/reference-review-20261221.md#speaker-calibration).
 
 ## December source and device boundaries
 

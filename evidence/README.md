@@ -11,6 +11,7 @@ scope. Raw logs, stock dumps, and private device material remain local.
 
 | Record | Scope |
 | --- | --- |
+| [December 21 reference review and organization check](reference-review-20261221.md) | Fork heads, December 19 build identity, WFD startup trace, touch and speaker calibration contracts |
 | [December 19 Alioth source resync and publication](source-refresh-20261219.md) | Fork rebases, attribution normalization, recovery series refresh and replay |
 | [December 6 Alioth source refresh and publication](source-refresh-20261206.md) | Repo sync, framework branch publication, recovery replay, and user build-graph check |
 | [December 6 maintained-repository audit](maintained-repos-20261206.md) | Selected refs, fork changes, framework update candidate, and host checks |

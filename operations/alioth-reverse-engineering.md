@@ -17,10 +17,10 @@ versions and interface details belong in [ready indexes](repoindex.md).
 2. Extract distinctive demangled names, log strings, property keys, ioctl names,
    UUIDs, modules and configuration paths. Search both trees by default. Alioth
    often shares kona/sm8250 code; an alioth-only query misses shared implementations.
-3. Find candidate paths first. Use `impl` for stored C++ implementations and
-   `source` for bounded indexed ranges. Symbol queries are heuristic header
-   declarations. The pinned tool also stores broader literal text. Use scoped
-   live searches for regex, other languages, and current source edits.
+3. Find candidate paths first. Use `impl` for literal text in every
+   [indexed language](repoindex.md#choose-a-mode) and `source` for bounded ranges.
+   Narrow with `--ext` or `--exclude-prefix`. Symbol queries are heuristic. Use
+   scoped live searches for regex, unindexed suffixes and current source edits.
 4. Read callers, configuration gates and error handling, not only declarations.
    Confirm ABI/struct sizes, command IDs, return semantics, sample formats, actual
    board/sensor/amplifier and required tuning. A shared SoC name or transport ACK
@@ -66,11 +66,14 @@ the snapshot; compare live content before editing. Source JSON includes its hash
 | Camera | CamX/CHI, device tree and tuning; actual sensor/usecase, not any sm8250 preset |
 | Display/GPU | Qualcomm display/devicetree and framework native; current panel/kernel/userspace ABI |
 | Thermal/power | thermal-engine/android-perf/configuration; private mi_thermald still needs its exact prebuilt |
+| Xiaomi touch, DisplayFeature, speaker calibration | `--scope xiaomi`, then `vendor/xiaomi/proprietary/`; [check the shipped ABI first](../evidence/reference-review-20261221.md#touch-hal-contract) |
+| Wi-Fi Display | `--scope wfd`; the shipped app is newer than the reference |
 | Sensors, haptics, charging | Locate hardware/vendor/prebuilt paths; actual service, node and board |
 | Firmware/calibration | Paths and matching loaders; opaque tuning is not ordinary ARM code |
 
-Scopes are filters, not complete subsystem inventories. The current audio scope
-omits some hardware HAL and mm-audio-auto-cal paths. If a scoped query is empty,
+Scopes are filters, not complete subsystem inventories. The audio scope
+includes mm-audio-auto-cal and Xiaomi spkcal but omits `hardware/libhardware`.
+The sepolicy scope covers only platform policy. If a scoped query is empty,
 try bounded files across both trees, then --path-prefix for the discovered
 component. Check the selected scope and indexed file types before broadening a query.
 A scope or language mismatch needs a different lookup, not a rebuild. Private MiSound/FCSAM functions need not appear in either
@@ -81,7 +84,8 @@ snapshot. Other-device calibration is not an Alioth replacement.
 Do not index, implement, optimize, benchmark, deep-verify or clone all source just
 to start reverse engineering. Cold caches restore from committed bundles. Indexed
 files/impl/source work in an index-only checkout; materialize only the component
-needed for live C/Java/XML searches. These are partial historical snapshots, not
+needed for regex or unindexed suffixes. Legacy branches are not indexed;
+[what they contain](../evidence/reference-review-20261221.md#reference-provenance). These are partial historical snapshots, not
 a complete Alioth ROM source tree or proof of current hardware acceptance.
 
 The packaged tool's implementation/refactor and fresh-clone acceptance are already

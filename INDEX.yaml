@@ -1,5 +1,5 @@
 schema_version: 1
-last_refreshed: '2026-12-06'
+last_refreshed: '2026-12-21'
 entrypoints:
   rules: AGENTS.md
   current_state: CURRENT_STATE.md
@@ -41,7 +41,7 @@ subsystems:
     title: Correlate shipped artifacts with historical and active source
     status: maintained
     memory: operations/alioth-reverse-engineering.md
-    keywords: [binary, reverse engineering, elf, build-id, artifact hash, decompile, caller, ABI, correlation]
+    keywords: [binary, reverse engineering, elf, build-id, artifact hash, decompile, caller, ABI, correlation, touchfeature, spkcal]
   continuity:
     title: Instruction discovery and private task continuation
     status: maintained

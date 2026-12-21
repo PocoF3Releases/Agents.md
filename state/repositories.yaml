@@ -1,5 +1,5 @@
 schema_version: 4
-observed: '2026-12-19'
+observed: '2026-12-21'
 history_rework: evidence/history-rework-20261122.md
 scope: Current ROM/recovery repositories and maintained tools. Historical PBRP snapshots stay in their
   topic/evidence, not this active source ledger.
@@ -80,9 +80,9 @@ repositories:
   source_tree_paths: []
   selected_ref: main
   refs:
-    main: 2732cb809dc996830676923b45bf5b59acfa3df5
+    main: fc440596619007b9f818a2039d0ea496910f01b8
   commit_links:
-    main: https://github.com/PocoF3Releases/references_code/commit/2732cb809dc996830676923b45bf5b59acfa3df5
+    main: https://github.com/PocoF3Releases/references_code/commit/fc440596619007b9f818a2039d0ea496910f01b8
 - repository: https://github.com/PocoF3Releases/hardware_xiaomi
   role: build_source
   source_tree_paths:

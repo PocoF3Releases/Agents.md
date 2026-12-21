@@ -62,8 +62,8 @@ for the task; copied notes do not synchronize account memory.
 
 Preserve unrelated work and upstream authorship. Use a component-scoped subject,
 factual body and actual validation. Fork-local assisted commits use
-`Assisted-by: LLM - GPT-6.2 Sol` or `Assisted-by: LLM - Opus 5.5`, both when both
-assisted; the [December 19 pass](../evidence/source-refresh-20261219.md#attribution-pass)
+`Assisted-by: LLM - GPT-6.2 Sol` or `Assisted-by: LLM - Opus 5.6`, both when both
+assisted. Existing `Opus 5.5` trailers stay on the commits it assisted. The [December 19 pass](../evidence/source-refresh-20261219.md#attribution-pass)
 normalized earlier variants. Preserve verified historical
 attribution in its original history or recovery copy.
 
