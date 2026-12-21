@@ -14,11 +14,11 @@ repositories:
   - device/xiaomi/sm8250-common
   selected_ref: aosp-17
   refs:
-    aosp-17: 57996ee91cdfc7f9dc903e3fabafe153219ef698
+    aosp-17: 716559afef04b987b6c71080d9fdde01e3978992
   commit_links:
-    aosp-17: https://github.com/PocoF3Releases/device_xiaomi_sm8250-common/commit/57996ee91cdfc7f9dc903e3fabafe153219ef698
+    aosp-17: https://github.com/PocoF3Releases/device_xiaomi_sm8250-common/commit/716559afef04b987b6c71080d9fdde01e3978992
   local_a17:
-    head: 4c8f3d9b66d6997b47f81f65577a06d6d88ce3b8
+    head: 5b5cfebb169173a9fece647ab874276a068f6821
     kind: authored_recovery_overlay
   observation: The local checkout is aosp-17 plus the two recovery overlay commits that the android_bootable_recovery
     integration runner applied after the 2026-12-19 resync.
@@ -211,11 +211,11 @@ repositories:
   - hardware/interfaces
   selected_ref: cnb
   refs:
-    cnb: cde487d346c96c908565feb4dcaa850c9e2fc4c9
+    cnb: 01a9ac32bfc817d9196eb326e483a40889d78e96
   commit_links:
-    cnb: https://github.com/PocoF3Releases/android_hardware_interfaces/commit/cde487d346c96c908565feb4dcaa850c9e2fc4c9
+    cnb: https://github.com/PocoF3Releases/android_hardware_interfaces/commit/01a9ac32bfc817d9196eb326e483a40889d78e96
   local_a17:
-    head: 33dc463af93eb3e5a760eb8c60ff10cf269d005a
+    head: 3ce2e27dd19698417cfd15303ed8f9572960ac90
     kind: authored_recovery_overlay
 workspace:
   android17_root: ~/evo
