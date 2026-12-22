@@ -14,11 +14,11 @@ repositories:
   - device/xiaomi/sm8250-common
   selected_ref: aosp-17
   refs:
-    aosp-17: 6af6f7fa7a09836bed8c38ff5d2077feb00b176c
+    aosp-17: d381bc74a339d342bd495040f4f29cf017495884
   commit_links:
-    aosp-17: https://github.com/PocoF3Releases/device_xiaomi_sm8250-common/commit/6af6f7fa7a09836bed8c38ff5d2077feb00b176c
+    aosp-17: https://github.com/PocoF3Releases/device_xiaomi_sm8250-common/commit/d381bc74a339d342bd495040f4f29cf017495884
   local_a17:
-    head: 3d87c6529932b83a33bd8f1d34da37e95843e036
+    head: 09552d9021426fb4f64232a8e7601cd7d168c88b
     kind: authored_recovery_overlay
   observation: The local checkout is aosp-17 plus the two recovery overlay commits that the android_bootable_recovery
     integration runner applied after the 2026-12-19 resync.
@@ -28,11 +28,11 @@ repositories:
   - device/xiaomi/alioth
   selected_ref: aosp-17
   refs:
-    aosp-17: 847c0b88e688aefd84c51c7a49c0302f6c4fa507
+    aosp-17: 17ae792d5347b529ceae46d877acc9151de61044
   commit_links:
-    aosp-17: https://github.com/PocoF3Releases/device_xiaomi_alioth/commit/847c0b88e688aefd84c51c7a49c0302f6c4fa507
+    aosp-17: https://github.com/PocoF3Releases/device_xiaomi_alioth/commit/17ae792d5347b529ceae46d877acc9151de61044
   local_a17:
-    head: a5b0fc76298cc422b46828474cac3e5dab722281
+    head: 37518982bc74034568bec8835cf11a8e3ef26c3a
     kind: authored_recovery_overlay
 - repository: https://github.com/PocoF3Releases/vendor_xiaomi_alioth
   role: build_source
@@ -89,9 +89,9 @@ repositories:
   - hardware/xiaomi
   selected_ref: cnb
   refs:
-    cnb: d01191b6ddf39546012970bad3295db3ae6f9ef7
+    cnb: 76110ddf1aa30e7989a25be326a1aff4131ba53d
   commit_links:
-    cnb: https://github.com/PocoF3Releases/hardware_xiaomi/commit/d01191b6ddf39546012970bad3295db3ae6f9ef7
+    cnb: https://github.com/PocoF3Releases/hardware_xiaomi/commit/76110ddf1aa30e7989a25be326a1aff4131ba53d
   local_a17: matches_selected_ref
 - repository: https://github.com/PocoF3Releases/device_xiaomi_camera
   role: build_source
@@ -119,11 +119,11 @@ repositories:
   - frameworks/base
   selected_ref: cnb
   refs:
-    cnb: f484bb9da79f507d042259b2b073094c20382c15
+    cnb: 2bec4fd3fdefd07b4489abe17ac1f8c06b4cea44
   commit_links:
-    cnb: https://github.com/PocoF3Releases/frameworks_base/commit/f484bb9da79f507d042259b2b073094c20382c15
+    cnb: https://github.com/PocoF3Releases/frameworks_base/commit/2bec4fd3fdefd07b4489abe17ac1f8c06b4cea44
   local_a17:
-    head: 5ffd9c1adcc7766d9af8978c0c1a739dc2198a42
+    head: 48f2cf0c84c5a0745a6f560a38cd4741e260bfbc
     kind: authored_recovery_overlay
   observation: Six Alioth commits replayed on Evolution X a1ab658e4661, plus a torch lock-order fix, the recorder options and procfs compaction. The local checkout adds the recovery overlay.
 - repository: https://github.com/PocoF3Releases/frameworks_native
@@ -192,9 +192,9 @@ repositories:
   - vendor/qcom/opensource/usb
   selected_ref: aosp-17
   refs:
-    aosp-17: 0fccf8c19fbedc597a079de76b21b75425ed9f52
+    aosp-17: f0ec93677f56716ce838dd28565774b9bbfb457e
   commit_links:
-    aosp-17: https://github.com/PocoF3Releases/vendor_qcom_opensource_usb/commit/0fccf8c19fbedc597a079de76b21b75425ed9f52
+    aosp-17: https://github.com/PocoF3Releases/vendor_qcom_opensource_usb/commit/f0ec93677f56716ce838dd28565774b9bbfb457e
   local_a17: matches_selected_ref
 - repository: https://gitlab.com/johnmart19/vendor_xiaomi_camera
   role: required_camera_prebuilts

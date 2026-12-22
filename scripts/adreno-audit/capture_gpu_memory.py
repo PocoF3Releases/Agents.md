@@ -1,6 +1,5 @@
 import os
 import re
-import os
 from pathlib import Path
 import subprocess,time,sys
 P=Path(__file__).parent;A=os.environ.get('ADB','/mnt/d/platform-tools/adb.exe');name=sys.argv[1]

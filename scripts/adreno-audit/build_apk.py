@@ -1,6 +1,6 @@
 import os
 from pathlib import Path
-import os,subprocess,zipfile,tempfile
+import subprocess,zipfile,tempfile
 R=Path(os.environ.get('ANDROID_BUILD_TOP',str(Path.home()/'evo')));P=Path(__file__).parent
 J=R/'prebuilts/jdk/jdk21/linux-x86';T=R/'prebuilts/sdk/tools/linux';jar=R/'prebuilts/sdk/current/public/android.jar'
 env=os.environ.copy();env['JAVA_HOME']=str(J);env['PATH']=str(J/'bin')+':'+env['PATH']

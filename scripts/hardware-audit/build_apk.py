@@ -1,6 +1,6 @@
 import os
 from pathlib import Path
-import os,subprocess,zipfile,tempfile,sys
+import subprocess,zipfile,tempfile,sys
 R=Path(os.environ.get('ANDROID_BUILD_TOP',str(Path.home()/'evo')));P=Path(__file__).parent
 J=R/'prebuilts/jdk/jdk21/linux-x86';T=R/'prebuilts/sdk/tools/linux';jar=R/'prebuilts/sdk/current/public/android.jar'
 package='org.lineageos.aperture.dev' if '--aux' in sys.argv else 'org.pocof3.hardwareaudit'

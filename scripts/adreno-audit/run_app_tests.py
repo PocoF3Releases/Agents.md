@@ -1,6 +1,6 @@
 import os
 from pathlib import Path
-import subprocess,time,json,hashlib
+import subprocess,time,hashlib
 P=Path(__file__).parent;A=os.environ.get('ADB','/mnt/d/platform-tools/adb.exe')
 serial_args=['-s',os.environ['ANDROID_SERIAL']] if os.environ.get('ANDROID_SERIAL') else []
 import os

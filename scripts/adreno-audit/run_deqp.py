@@ -1,8 +1,7 @@
 import os
 import re
-import os
 from pathlib import Path
-import subprocess,time,re,json,sys
+import subprocess,time,json,sys
 from collections import Counter
 P=Path(__file__).parent;A=os.environ.get('ADB','/mnt/d/platform-tools/adb.exe');label=sys.argv[1]
 serial_args=['-s',os.environ['ANDROID_SERIAL']] if os.environ.get('ANDROID_SERIAL') else []
