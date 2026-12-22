@@ -14,11 +14,11 @@ repositories:
   - device/xiaomi/sm8250-common
   selected_ref: aosp-17
   refs:
-    aosp-17: d381bc74a339d342bd495040f4f29cf017495884
+    aosp-17: d391fbf566897d8a3df55506625c405bef0d4f11
   commit_links:
-    aosp-17: https://github.com/PocoF3Releases/device_xiaomi_sm8250-common/commit/d381bc74a339d342bd495040f4f29cf017495884
+    aosp-17: https://github.com/PocoF3Releases/device_xiaomi_sm8250-common/commit/d391fbf566897d8a3df55506625c405bef0d4f11
   local_a17:
-    head: 09552d9021426fb4f64232a8e7601cd7d168c88b
+    head: 6d05be753116e6fe5f44c307661917e4dca12874
     kind: authored_recovery_overlay
   observation: The local checkout is aosp-17 plus the two recovery overlay commits that the android_bootable_recovery
     integration runner applied after the 2026-12-19 resync.
@@ -126,6 +126,16 @@ repositories:
     head: 48f2cf0c84c5a0745a6f560a38cd4741e260bfbc
     kind: authored_recovery_overlay
   observation: Six Alioth commits replayed on Evolution X a1ab658e4661, plus a torch lock-order fix, the recorder options and procfs compaction. The local checkout adds the recovery overlay.
+- repository: https://github.com/PocoF3Releases/bionic
+  role: build_source
+  source_tree_paths:
+  - bionic
+  selected_ref: cnb
+  refs:
+    cnb: 3c5f218504e99c624a13b6dbac7bae9fdc4626d2
+  commit_links:
+    cnb: https://github.com/PocoF3Releases/bionic/commit/3c5f218504e99c624a13b6dbac7bae9fdc4626d2
+  local_a17: matches_selected_ref
 - repository: https://github.com/PocoF3Releases/frameworks_native
   role: build_source
   source_tree_paths:

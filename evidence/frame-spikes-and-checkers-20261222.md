@@ -28,6 +28,37 @@ were compiled.
 `input swipe` does not reach kernel input handlers such as `cpu_boost`. Write to the event node
 instead. The first run after restarting the framework is slower, so repeat it.
 
+## News feed and launcher swipes
+
+Traced with 1500 ms timers, touches through the event node, 120 Hz. simpleperf ran on the launcher
+during swipes between the home screen and the feed.
+
+| Cause | Share | Result |
+|---|---|---|
+| `debug.hwui.profile=visual_bars` (Profile HWUI rendering) | 26% of the launcher RenderThread | Turn it off except when reading the bars |
+| The covered launcher is in the `foreground` schedtune group without boost | RenderThread 35 to 40% on little cores | sm8250-common `d391fbf5`: boost 10 while INTERACTION is held |
+| ROM hiding in `__system_property_serial()`: three `getuid()` calls and all tables per ATRACE check | 16% of the launcher main thread, 10% of RenderThread | bionic `3c5f2185`: 458 to 15 ns per call in apps |
+
+Milliseconds per app frame. "After" has the bars off and the boost loaded, without the bionic fix:
+
+| Case | Median before | Median after | 90th percentile before | 90th percentile after |
+|---|---|---|---|---|
+| Swipe between feed and launcher | 5.8 | 3.5 | 9.6 | 7.5 |
+| Feed scrolling | 5.6 | 4.5 | 8.8 | 6.6 |
+| Pull to refresh, one run each | 5.4 | 4.9 | 8.0 | 7.7 |
+
+Feed frames that the app delivered late went from 1.6% to 0.9%. Locking the big cores at full speed
+did not remove them: they are view inflation and video preview start and stop in the Google app.
+
+The bionic fix was checked on the phone by loading the new library into test programs only: name,
+value, serial and visibility of about 1,680 properties match the old library for root, system, app and
+secondary user uids, with and without the DroidGuard process name. It has not run in a full ROM.
+
+**Launcher:** each swipe frame moves and fades the whole DragLayer and also redraws the `Taskbar`
+window, which holds the gesture handle. `enable_taskbar_on_phones` is on in the Android 17 release
+configuration and compiled into the prebuilt Pixel Launcher. It has no switch for this. Do not turn
+the flag off in SystemUI alone, or no process may draw the handle.
+
 ## Checkers
 
 ruff, ShellCheck, cppcheck, clang-tidy (with the real compile flags), detekt and an XML, JSON and
