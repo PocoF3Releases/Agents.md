@@ -1,0 +1,25 @@
+Supplied by the maintainer on December 22 as a finished image, 1672x941 and enlarged to 7680x4320; its prompt
+was not recorded. Retouched by script (Pillow, OpenCV) at 7680x4320 and saved here at 2560x1440, because
+Telegram does not accept the large file as a photo.
+
+Retouched: the garbled camera lettering now reads "48MP AI TRIPLE CAMERA"; the six cards were redrawn with one
+text size and aligned headings; title edges cleaned; both eyes repaired with the maintainer's local
+RuinedFooocus (FLUX.2 Klein 9B edit in its editor, on an 800 px face crop with the pupils roughly drawn in first; only
+the eyes and lashes were taken over, with the skin tone matched). Scene, character, pose and phones are otherwise unchanged.
+
+Content: W (Wis'adel) in a red jacket on the left, black POCO F3 back and front in the middle, title and six
+topics on the right, industrial platform and rain-wet floor behind. The front screen shows an Android home screen.
+
+Text:
+EVOLUTION X / POCO F3 / ANDROID 17 • v12.5 / 22 DEC 2026
+SMOOTHNESS: Steady 120 Hz, smoother typing
+CAMERA: Portrait, 960 fps, Pro macro
+THERMAL: Automatic profiles, faster gaming
+AUDIO: New Dolby pages, HyperOS volume
+DEVICE: USB webcam, Max FPS recording
+UPSTREAM: New Game Space, blur colors
+alioth / Redmi K40 / Mi 11X
+
+Edit prompt: Repaint the two eyes so they blend naturally into this anime painting: soft painterly red-orange irises
+with a round dark pupil, gentle shading under the thick dark upper lashes, one small soft highlight. Keep the eyes
+half-closed with the same shape, size, gaze and smug expression. Do not change anything else.

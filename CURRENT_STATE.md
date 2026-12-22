@@ -1,10 +1,9 @@
 # Current state
 
-**December 22, 2026.** An [Android 17 interface audit](evidence/android17-interface-audit-20261222.md)
-fixed kernel, HAL and config gaps and added three forks. Builds pass; no ROM has
-these tips. The December 19 ROM boots.
-[Device evidence](evidence/daybreak-20261205.md#rom-device-check-december-6-rebuild)
-scopes the checks on the installed December 6 ROM.
+**December 22, 2026.** The [release candidate](evidence/release-smoke-20261222.md) is
+installed on the test phone and holds every published tip, including the
+[Android 17 interface fixes](evidence/android17-interface-audit-20261222.md). It is not
+published yet; December 11 is the latest public build.
 
 The live checkout uses optional enhanced recovery patches. The published ROM
 branches support stock recovery. Enhanced recovery PIN and local ZIP checks are

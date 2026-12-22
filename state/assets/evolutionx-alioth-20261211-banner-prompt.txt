@@ -1,0 +1,24 @@
+Built-in ImageGen. Initial generation used the November 12 banner as a reference.
+
+Create a new 16:9 Telegram launch banner for the unofficial Evolution X Android 17 release for POCO F3, inspired by industrial dystopian tactical design, in black, steel grey, restrained crimson and white. Use the attached November banner as series style and exact phone geometry reference only. New scene: brutalist city, rain, red beacons and a low concrete platform. Left third: overlapping black rear/front POCO F3, camera island fully visible. Match reference arrangement exactly: three glass optics (large top, smaller middle-left, large bottom); separate round dark matte textured microphone with rim at middle-right immediately beside the small lens and similar apparent radius; narrow elongated flash on the outer right strip of the rounded black island; centered front punch hole; no mirroring. Screen shows matching city wallpaper. Right side: generous margins, highly legible bold white sans, red X accent, four dark angular panels. Use only this exact text, keeping each bullet on one line if possible:
+EVOLUTION X
+POCO F3
+ANDROID 17
+REDLINE
+• Kernel hardening
+• Touch response fixes
+XIAOMIPARTS
+• Safer per-app profiles
+• Clearer app identification
+ENHANCED RECOVERY
+• Touch and menu refinements
+• Bundled installer updates
+UPSTREAM EVOLUTION X
+• SystemUI and Settings
+• December security patch
+alioth • Redmi K40 • Mi 11X
+No date, version, URLs or footer disclaimer. Ensure readability at small Telegram size.
+
+Final edit of the generated draft:
+
+Edit this 16:9 release banner. Preserve the handset placement and exact hardware geometry: three glass lenses, separate round matte microphone beside the smaller middle lens, elongated flash and centered front punch-hole. Preserve the four right-hand panels, dark industrial red/black release style, typography, footer and all text except for these explicit edits. Change ANDROID 17 to ANDROID 17 • v12.5. Change the red REDLINE date ribbon below that subtitle to 11 DEC 2026. In the REDLINE card, use “Kernel hardening” and “Touch tuning after resume”. In ENHANCED RECOVERY, use “Touch and menu refinements” and “Leaner keypad redraws”. For a distinctly new scene, replace only the industrial city background and matching screen wallpaper with a rain-slick brutalist rail terminal at night, elevated track geometry, distant towers and restrained red warning lights. Keep the text and phone shapes as sharp as the input. No extra text.

@@ -4,14 +4,11 @@
 
 ![Source to release evidence](../.github/assets/validation-flow.svg)
 
-**November 4 publication baseline**, confirmed November 12. Exclude features already announced through that build.
+**December 11 publication baseline**, confirmed December 22. Exclude features already announced through that build.
 
 Android 17 historical published baseline: **23.09.2026 / Evolution X v12.2**,
 from maintainer-supplied September 22/23 notes. Exact ZIP hashes/included-commit
-manifest unknown. October 9 local vendor source declares 12.3, which does not
-establish a published build. [V-RELEASE](validation.md#v-release).
-
-Later publication confirmations supersede the cumulative copy created after posts were removed.
+manifest unknown. October 9 vendor source declares 12.3. [V-RELEASE](validation.md#v-release).
 
 ## October 14 installed update and drafts
 
@@ -22,13 +19,11 @@ The maintainer later identified October14 as the previous build.
 
 [Full](telegram-20261014-full.md), [short](telegram-20261014-short.md) and
 [banner](assets/evolutionx-alioth-20261014-banner.png) cover native recovery/PIN/
-installers, Parts/Dolby refinements and Wi-Fi startup repair. Older camera, AC-4,
-haptics and WireGuard announcements are excluded. At drafting time the initial
-post remained the latest confirmed publication; no Telegram message was sent.
+installers, Parts/Dolby refinements and Wi-Fi startup repair.
 
 ## October 20 published update
 
-[Full post](telegram-20261020-full.md) and [caption post](telegram-20261020-short.md) compare current sources with the October 14 release manifest. The October 20 ZIP identifies Android 17 / SDK 37, v12.3, Alioth and the October 1 security patch. The copy focuses on upstream Settings/Evolver/SystemUI changes, flashlight behavior, pattern input, thumbnails and translations. Kernel content and recovery features are not re-announced. On October 25 the maintainer confirmed publication of the October 20 build; that confirmation adds no new runtime acceptance.
+[Full post](telegram-20261020-full.md) and [caption post](telegram-20261020-short.md) compare current sources with the October 14 release manifest. The October 20 ZIP identifies Android 17 / SDK 37, v12.3, Alioth and the October 1 security patch. The copy focuses on upstream Settings/Evolver/SystemUI changes, flashlight behavior, pattern input, thumbnails and translations. Kernel content and recovery features are not re-announced. On October 25 the maintainer confirmed publication of the October 20 build.
 
 [Generated update banner](assets/evolutionx-alioth-20261020-banner.png).
 
@@ -101,10 +96,7 @@ establish its public publication date or certify all ROM components. Recovery
 installation modes, policy boundary and validation limits live in
 [Recovery](../memory/pbrp-recovery.md) and [V-PBRP](validation.md#v-pbrp).
 
-## October 9 source audit and latest draft
-
-Current presentation uses the cumulative initial-release posts above. The
-October 9 audit does not establish a new ROM publication.
+## October 7 PBRP release
 
 **2026-10-07 — newer published PBRP release, rechecked October 9.**
 Historical PBRP release (former repository deleted; original download link unavailable).
@@ -121,11 +113,9 @@ with the October 7 artifacts. October 5 asset identities remain historical.
 
 ## Final initial-build source review
 
-[Audit](changelog-audit.md):19 organization repositories/16 custom ROM inputs,
-including GitLab camera and tinycompress. Initial copy includes recording,
-media/display and capture-read changes once; source completion is not rebuilt-ROM
-acceptance. The October11 [standalone recovery source](https://github.com/pbrp-alioth/device_xiaomi_alioth-pbrp)
-had no published assets; retained older hashes identify historical releases.
+[Audit](changelog-audit.md) of 19 organization repositories and 16 custom ROM inputs. Source
+completion is not rebuilt-ROM acceptance. The October 11
+[standalone recovery source](https://github.com/pbrp-alioth/device_xiaomi_alioth-pbrp) had no published assets.
 
 ## Next-update history preparation
 
@@ -169,4 +159,22 @@ v12.4 / Android17 / SDK37: [artifact identity and phone scope](../evidence/relea
 pass. New changes since November4: [long](telegram-20261112-full.md),
 [short](telegram-20261112-short.md), [banner](assets/evolutionx-alioth-20261112-banner.png)
 and [built-in imagegen prompt](assets/evolutionx-alioth-20261112-banner-prompt.txt).
-Drafts only; no download URL or publication. November4 remains the baseline.
+Publication confirmed by the maintainer on December 11.
+
+## December 11 published update
+
+Publication confirmed by the maintainer on December 22.
+
+[Short](telegram-20261211-short.md) · [Full](telegram-20261211-full.md) ·
+[Banner](assets/evolutionx-alioth-20261211-banner.png) ·
+[Prompts](assets/evolutionx-alioth-20261211-banner-prompt.txt).
+
+## December 22 release candidate
+
+v12.5 / Android17 / SDK37: [artifact identity and phone scope](../evidence/release-smoke-20261222.md).
+Changes since December 11: [full](telegram-20261222-full.md), [short](telegram-20261222-short.md),
+[banner](assets/evolutionx-alioth-20261222-banner.png) and
+[how it was made](assets/evolutionx-alioth-20261222-banner-prompt.txt).
+Not published yet; no download link. December 11 remains the baseline.
+
+Left out: burn-in protection (off on alioth), integrity spoofing, topics announced on December 11.

@@ -5,6 +5,8 @@ PocoF3Releases fork with its upstream base. Eleven of fifteen were current. The
 four below were replayed with `scripts/rebase_fork.py` without conflicts, and
 its commit count, metadata and patch checks passed. Old tips are on GitHub as
 `cnb-pre-rebase-20261221` and in local `refs/backup/20261221/pre-sync` refs.
+The pushed branches were deleted on December 22 at the maintainer's request; local
+`refs/backup/20261221/published-pre-rebase` refs keep them.
 Labels: `source-checked`, plus the builds and phone checks listed below. No ROM
 was built from these tips.
 
