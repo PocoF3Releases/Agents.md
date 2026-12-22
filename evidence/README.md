@@ -11,6 +11,9 @@ scope. Raw logs, stock dumps, and private device material remain local.
 
 | Record | Scope |
 | --- | --- |
+| [December 22 Android 17 interface audit](android17-interface-audit-20261222.md) | What Android 17 asks of the kernel and HALs, fixes, forks and open tests |
+| [December 22 thermal screens, overlays and recorder](thermal-ui-overlay-recorder-20261222.md) | Thermal policy facts, overlay and prop check, restored recorder options |
+| [December 21 audio, camera and boost review](audio-camera-boost-review-20261221.md) | Volume curves, camera boosts, power hints and cpusets against stock |
 | [December 21 reference review and organization check](reference-review-20261221.md) | Fork heads, December 19 build identity, WFD startup trace, touch and speaker calibration contracts |
 | [December 21 Alioth source resync](source-refresh-20261221.md) | Four fork rebases, torch and Dolby fixes, recovery replay and builds |
 | [December 19 Alioth source resync and publication](source-refresh-20261219.md) | Fork rebases, attribution normalization, recovery series refresh and replay |
