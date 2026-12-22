@@ -11,6 +11,7 @@ scope. Raw logs, stock dumps, and private device material remain local.
 
 | Record | Scope |
 | --- | --- |
+| [December 22 camera, thermal and USB](camera-thermal-usb-20261222.md) | Camera options against the HAL, portrait memory leak, sustained gaming limits, USB source loop |
 | [December 22 frame spikes and checkers](frame-spikes-and-checkers-20261222.md) | Refresh rate switching as the cause of lag, measurements, checker results |
 | [December 22 settings UI review](settings-ui-review-20261222.md) | XiaomiParts and Dolby pages, control checks on a phone, dropped theme |
 | [December 22 Android 17 interface audit](android17-interface-audit-20261222.md) | What Android 17 asks of the kernel and HALs, fixes, forks and open tests |
