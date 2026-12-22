@@ -11,6 +11,7 @@ scope. Raw logs, stock dumps, and private device material remain local.
 
 | Record | Scope |
 | --- | --- |
+| [December 22 settings UI review](settings-ui-review-20261222.md) | XiaomiParts and Dolby pages, control checks on a phone, dropped theme |
 | [December 22 Android 17 interface audit](android17-interface-audit-20261222.md) | What Android 17 asks of the kernel and HALs, fixes, forks and open tests |
 | [December 22 thermal screens, overlays and recorder](thermal-ui-overlay-recorder-20261222.md) | Thermal policy facts, overlay and prop check, restored recorder options |
 | [December 21 audio, camera and boost review](audio-camera-boost-review-20261221.md) | Volume curves, camera boosts, power hints and cpusets against stock |
