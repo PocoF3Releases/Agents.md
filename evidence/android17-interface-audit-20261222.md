@@ -2,7 +2,8 @@
 
 Compared what Android 17 calls with what the kernel, HALs and configuration of Alioth answer, using
 the December 19 ROM on a phone, stock OS1.0.5.0.TKHMIXM and the Qualcomm sources. Everything below
-builds. Only the GPU event has run on a phone, on a kernel started once with `fastboot boot`.
+builds. The GPU event, the webcam mode and the procfs reclaim interface have run on a phone; see the
+review below. The rest needs a ROM with these changes.
 
 ## Fixed
 
@@ -11,7 +12,7 @@ builds. Only the GPU event has run on a phone, on a kernel started once with `fa
 | GPU time per app unavailable | KGSL emits `power/gpu_work_period`; within 6% of the GPU busy counter | kernel `fbc267bac` |
 | Battery usage without CPU power | `timeInState` uses the classic tracepoint again, CO-RE needs BTF | frameworks_native `7b322312b1`, system_bpfprogs `03e18e2` |
 | Cached app compaction freed nothing | Use `/proc/<pid>/reclaim` when `process_madvise` is missing | frameworks_base `8fab1cc0a6` |
-| No thermal HAL | Read-only skin sensor from `board_sensor_temp`, 43/45/48/52/55 °C, no shutdown level | sm8250-common `94d746b5` |
+| No thermal HAL | Read-only skin sensor from `board_sensor_temp`, 43/45/50/52/55 °C, no shutdown level | sm8250-common `94d746b5`, `df47a25b` |
 | Ghost fingerprints after removing all | One callback with all removed IDs | hardware_xiaomi `76c97b1` |
 | Carrier entries that never match | 74 MNCs padded, 52 lists split; restrictive keys and metered APN types left out | sm8250-common `a751ae96` |
 | Mobile data power zero | Values of Qualcomm's kona overlay | alioth `847c0b8` |
@@ -22,6 +23,28 @@ builds. Only the GPU event has run on a phone, on a kernel started once with `fa
 
 frameworks_native, frameworks_opt_telephony and system_bpfprogs are new forks and need upstream
 syncs. frameworks_native and system_bpfprogs only work together.
+
+## Review of these changes
+
+Two independent reviews and phone tests found defects in the first version. All are fixed:
+
+| Defect | Evidence | Fix |
+|---|---|---|
+| Leaving webcam mode reset the phone | Three resets on kernel `dfe9fd0`; the function was freed while DeviceAsWebcam had it open | kernel `f60692c23` |
+| Webcam intervals overflowed 32 bits in the webcam service | 333333/10000000 became 232558 fps | kernel `ea141cbff` |
+| Procfs compaction could not be cancelled | Single writes of 114 to 230 ms; 4 MB steps take 11 ms at most | frameworks_base `f484bb9da7` |
+| SEVERE at 48 °C was below the gaming policy's 50 °C | Consumers of `IThermal` | sm8250-common `df47a25b` |
+| Wi-Fi calling mode 10 is unknown to Android | `ImsMmTelManager` has 0 to 2 | sm8250-common `8d5cf6d6` |
+
+The fixed kernel, started with `fastboot boot`, survived seven switches in and out of webcam mode.
+Windows recorded 3.8 s of 720p at 30 fps from it. 1080p, 60 fps and long sessions are untested.
+
+Known and left: CRITICAL at 52 °C limits the display to 60 Hz with every profile, maximum FPS
+recording is on by default and fills the 5 GB limit in about 11 minutes, and choosing a hot profile
+for the whole system does not warn.
+
+A tool that opens the webcam node a second time triggers a warning in `usb_function_activate`.
+`adb` on Windows can lose the phone after a USB mode change; restart its server before assuming a crash.
 
 ## Graphics
 
@@ -41,7 +64,7 @@ emulated kernel properties; the cause was not found and the attempt was dropped.
 ## Test next
 
 Battery usage shows CPU, apps stay cached, heat during long games, 2G off with calls and data,
-webcam on a PC, removing the lock with several fingerprints, Wi-Fi calling handover, 5 GHz hotspot.
+removing the lock with several fingerprints, Wi-Fi calling handover, 5 GHz hotspot.
 
 `fastboot boot` waits in the background if Windows has no driver, and runs once the phone appears.
 Never pipe `dumpsys media.camera` into a reader that can exit early.

@@ -14,11 +14,11 @@ repositories:
   - device/xiaomi/sm8250-common
   selected_ref: aosp-17
   refs:
-    aosp-17: 039a0265bcd8ab15601d28c73cee0b15b74b243f
+    aosp-17: f4f1087e2998c06171b55a4a84c735eb9b3c7e9d
   commit_links:
-    aosp-17: https://github.com/PocoF3Releases/device_xiaomi_sm8250-common/commit/039a0265bcd8ab15601d28c73cee0b15b74b243f
+    aosp-17: https://github.com/PocoF3Releases/device_xiaomi_sm8250-common/commit/f4f1087e2998c06171b55a4a84c735eb9b3c7e9d
   local_a17:
-    head: 88a3469a6edc386b49a9cd3223fa8296562b4325
+    head: c111f11c5c3c9d910e10ed99483e22a226eac851
     kind: authored_recovery_overlay
   observation: The local checkout is aosp-17 plus the two recovery overlay commits that the android_bootable_recovery
     integration runner applied after the 2026-12-19 resync.
@@ -60,9 +60,9 @@ repositories:
   - kernel/xiaomi/sm8250
   selected_ref: aosp-17
   refs:
-    aosp-17: e4bf3813aaef142566b7525ef8be2400e4fa6930
+    aosp-17: ea141cbff2aa033f511396fd7ad380998d494df2
   commit_links:
-    aosp-17: https://github.com/PocoF3Releases/kernel_xiaomi_sm8250/commit/e4bf3813aaef142566b7525ef8be2400e4fa6930
+    aosp-17: https://github.com/PocoF3Releases/kernel_xiaomi_sm8250/commit/ea141cbff2aa033f511396fd7ad380998d494df2
   local_a17: matches_selected_ref
   observation: 'Canonical base: LineageOS/android_kernel_qcom_sm8250 lineage-20 at 09e2ef5ec889
     as verified December 19. Source identity is separate from dated device acceptance; the Dec 5 Daybreak
@@ -119,11 +119,11 @@ repositories:
   - frameworks/base
   selected_ref: cnb
   refs:
-    cnb: 8fab1cc0a6fda214cb4d776aaec5031534e841c1
+    cnb: f484bb9da79f507d042259b2b073094c20382c15
   commit_links:
-    cnb: https://github.com/PocoF3Releases/frameworks_base/commit/8fab1cc0a6fda214cb4d776aaec5031534e841c1
+    cnb: https://github.com/PocoF3Releases/frameworks_base/commit/f484bb9da79f507d042259b2b073094c20382c15
   local_a17:
-    head: aca7c33174da2a631da1c43e6922438454e68214
+    head: 5ffd9c1adcc7766d9af8978c0c1a739dc2198a42
     kind: authored_recovery_overlay
   observation: Six Alioth commits replayed on Evolution X a1ab658e4661, plus a torch lock-order fix, the recorder options and procfs compaction. The local checkout adds the recovery overlay.
 - repository: https://github.com/PocoF3Releases/frameworks_native
