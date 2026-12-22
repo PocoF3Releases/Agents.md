@@ -212,9 +212,9 @@ repositories:
   - vendor/xiaomi/camera
   selected_ref: aosp-17
   refs:
-    aosp-17: c28080f52e13d60cdd1c84ab4096b5053e199255
+    aosp-17: f73a7308df0063ba4121e5aaadad8e52aca5a37c
   commit_links:
-    aosp-17: https://gitlab.com/johnmart19/vendor_xiaomi_camera/-/commit/c28080f52e13d60cdd1c84ab4096b5053e199255
+    aosp-17: https://gitlab.com/johnmart19/vendor_xiaomi_camera/-/commit/f73a7308df0063ba4121e5aaadad8e52aca5a37c
   local_a17: matches_selected_ref
 - repository: https://github.com/johnmart19/repoindex
   role: tool
