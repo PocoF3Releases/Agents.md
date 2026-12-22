@@ -14,9 +14,9 @@ repositories:
   - device/xiaomi/sm8250-common
   selected_ref: aosp-17
   refs:
-    aosp-17: dcab9895f8fd626e32af809b45a4c05b34e673f7
+    aosp-17: 0e9fd29041e7abc009782986dc9b63873624eb41
   commit_links:
-    aosp-17: https://github.com/PocoF3Releases/device_xiaomi_sm8250-common/commit/dcab9895f8fd626e32af809b45a4c05b34e673f7
+    aosp-17: https://github.com/PocoF3Releases/device_xiaomi_sm8250-common/commit/0e9fd29041e7abc009782986dc9b63873624eb41
   local_a17:
     head: f0c27b86f72d146684a1b414667436cd3c3fce8f
     kind: authored_recovery_overlay
@@ -99,9 +99,9 @@ repositories:
   - device/xiaomi/camera
   selected_ref: aosp-17
   refs:
-    aosp-17: 603386556d3c80286560a6a02b1e561349020dcd
+    aosp-17: 609ba97f19aab31f437f97a072637c5af8453aac
   commit_links:
-    aosp-17: https://github.com/PocoF3Releases/device_xiaomi_camera/commit/603386556d3c80286560a6a02b1e561349020dcd
+    aosp-17: https://github.com/PocoF3Releases/device_xiaomi_camera/commit/609ba97f19aab31f437f97a072637c5af8453aac
   local_a17: matches_selected_ref
 - repository: https://github.com/PocoF3Releases/frameworks_av
   role: build_source

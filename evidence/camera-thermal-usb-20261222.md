@@ -30,6 +30,17 @@ option off. Memory then stays near 0.5 GB and the studio lights work.
 
 The HAL has no optical stabilization, telephoto lens, 60 fps stabilization or HDR video mode.
 
+### Macro in Professional mode
+
+Requested in [device_xiaomi_camera issue 3](https://github.com/PocoF3Releases/device_xiaomi_camera/issues/3).
+The app supports macro there but `ZoomRatioToggleView` drops its button. `alioth-pro-macro.patch`
+(`609ba97`) shows it as M. On the ROM's own camera HAL, M, UW and W open cameras 3, 2 and 0 and save
+2592x1944, 3280x2464 and 4000x3000 photos. Manual ISO reaches the photo, RAW saves a 10 MB DNG and the
+48 MP option hides itself with M; those three ran on the stock HAL. Professional video keeps UW and W.
+
+With macro selected, the lens change must not also set `pref_camera_macro_scene_mode_key_167`. It
+persists and hides the whole lens row, also in an unpatched app.
+
 ## Sustained gaming
 
 `mi_thermald` rules of type `ss` are regulators: above the trigger the limit falls about one frequency
@@ -46,7 +57,9 @@ steady 70 in the same warm test. Stock `tgame` needs no change. A minimum CPU sp
 An unencrypted profile makes the daemon remove every limit.
 
 XiaomiParts `dcab9895` picks sustained gaming for games, the camera profile for the default camera
-and the calls profile for the call screen, as stock PowerKeeper does. It has not run on a phone yet.
+and the calls profile for the call screen, as stock PowerKeeper does. Checked on the phone: camera 12,
+a test app marked as a game 20, home and screen off 0. A choice of your own wins, and the switch turns
+it off. The call screen was not tested.
 
 ## USB power loop
 
@@ -57,3 +70,10 @@ every 0.7 s: about 9,800 wakeups, battery 100% to 91%. No charging or temperatur
 kernel `70b2e2c8` waits as a sink only after five short source attachments, for 15 to 120 s. A
 userspace run of the same functions needs 145 attachments for that power cut. Charging and data were
 checked on the phone. The loop itself was not reproduced with the new kernel.
+
+## Test method notes
+
+- A file that a root script gave to root cannot be replaced by `adb push`. The push fails and the old
+  test app keeps running. Compare checksums on the phone after every copy.
+- `update_engine` leaves the new slot's boot partition read-only. Run `blockdev --setrw` before
+  writing the Magisk image, and compare the partition with the image before restarting.
