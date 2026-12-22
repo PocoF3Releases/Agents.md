@@ -41,6 +41,17 @@ The app supports macro there but `ZoomRatioToggleView` drops its button. `alioth
 With macro selected, the lens change must not also set `pref_camera_macro_scene_mode_key_167`. It
 persists and hides the whole lens row, also in an unpatched app.
 
+### 960 fps slow motion
+
+The slow motion check above covered 120 and 240 fps only. 960 fps never left recording: with Google
+Photos as the gallery the 240 fps source is written slowed down eight times, `MediaRecorder` counts the
+2 s limit in that time and stops after 0.25 s, and the app rejects a stop within its first second.
+Clips shorter than 1.9 s are also dropped as incomplete, so accepting the stop alone is not enough.
+
+`alioth-slow-motion-960.patch` (`3f89175`) scales the limit. 1080p 960 fps then gives a 300 frame, 10 s
+clip in about 8 s, repeatedly and when stopped early, with the same picture as 240 fps. The extra
+frames are generated from 240 fps. In a dark room the clip is black; use the light.
+
 ## Sustained gaming
 
 `mi_thermald` rules of type `ss` are regulators: above the trigger the limit falls about one frequency
