@@ -52,12 +52,41 @@ did not remove them: they are view inflation and video preview start and stop in
 
 The bionic fix was checked on the phone by loading the new library into test programs only: name,
 value, serial and visibility of about 1,680 properties match the old library for root, system, app and
-secondary user uids, with and without the DroidGuard process name. It has not run in a full ROM.
+secondary user uids, with and without the DroidGuard process name. It then ran in the full ROM below.
 
 **Launcher:** each swipe frame moves and fades the whole DragLayer and also redraws the `Taskbar`
 window, which holds the gesture handle. `enable_taskbar_on_phones` is on in the Android 17 release
 configuration and compiled into the prebuilt Pixel Launcher. It has no switch for this. Do not turn
 the flag off in SystemUI alone, or no process may draw the handle.
+
+## Full ROM check
+
+Two user builds of December 22 were installed over the December 19 build through `update_engine`,
+with data and Magisk kept. Build `1797917413` adds the thumbnail fix and is the one left on the phone.
+
+| Check | December 19 | December 22 |
+|---|---|---|
+| Typing, mode switches | 20 | 2 to 3 |
+| Typing, slowest composition | 41 ms | 13 to 14 ms |
+| Swipe between feed and launcher, median and 90th percentile | 5.8 and 9.6 ms, bars on | 3.4 and 7.5 ms |
+| Feed scrolling, median and 90th percentile | 5.6 and 8.8 ms, bars on | 4.9 and 8.2 ms, other stories and a video with sound |
+| `dumpsys gpu --gpuwork`, battery CPU use | not available, zero | reported |
+
+Also passed: webcam mode on and off three times, 5 GHz hotspot, Wi-Fi, NFC, screen recording at
+121 fps, rear and front photos, video, the eight settings pages, heat warning, Dolby switch, cleaning
+tone, and process compaction without crashes.
+
+**Found and fixed:** `mediaserver` crashed in `FrameDecoder::handleOutputBufferAsync()` after each
+camera video and screen recording. The C2 decoder returns UBWC frames that the block model thumbnail
+path cannot wrap. sm8250-common `2d5f4564` sets `target_disable_thumbnail_block_model`. One video on
+the final build and two with only the library replaced did not crash.
+
+**Not checked:** calls, mobile data, fingerprint, headphones, Play Store, Play Integrity, battery life
+and the touch meter with a finger.
+
+**Installing over adb:** user builds have no `update_engine_client`; build it and run it from
+`/data/local/tmp`. `out/.../boot.img` differs from the signed image in the OTA. Patch Magisk from the
+inactive slot's boot partition after checking it against the payload hash.
 
 ## Checkers
 

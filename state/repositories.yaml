@@ -14,11 +14,11 @@ repositories:
   - device/xiaomi/sm8250-common
   selected_ref: aosp-17
   refs:
-    aosp-17: d391fbf566897d8a3df55506625c405bef0d4f11
+    aosp-17: 2d5f4564d86364e815b339372645d4e26b83a3fc
   commit_links:
-    aosp-17: https://github.com/PocoF3Releases/device_xiaomi_sm8250-common/commit/d391fbf566897d8a3df55506625c405bef0d4f11
+    aosp-17: https://github.com/PocoF3Releases/device_xiaomi_sm8250-common/commit/2d5f4564d86364e815b339372645d4e26b83a3fc
   local_a17:
-    head: 6d05be753116e6fe5f44c307661917e4dca12874
+    head: 719d8265eb021aad8aad293061443d691f63c6f7
     kind: authored_recovery_overlay
   observation: The local checkout is aosp-17 plus the two recovery overlay commits that the android_bootable_recovery
     integration runner applied after the 2026-12-19 resync.
