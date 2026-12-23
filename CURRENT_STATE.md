@@ -1,8 +1,8 @@
 # Current state
 
 **December 23, 2026.** The [release candidate](evidence/release-smoke-20261223.md), build
-`1798033575`, is installed and tested on the test phone. It is not published yet; December 11
-is the latest public build.
+`1798033575`, is installed and tested on the test phone, but not published. December 22 is the latest
+public build.
 
 The live checkout uses optional enhanced recovery patches. The published ROM
 branches support stock recovery. Enhanced recovery PIN and local ZIP checks are

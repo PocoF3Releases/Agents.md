@@ -8,7 +8,7 @@ build, security patch 2026-12-01, same signing certificate as the December 19 bu
 `4.19.325-Redline-70b2e2c-cip137`, build #1 from removed kernel objects.
 
 It replaces build `1797960466` of the same name and differs only in the USB fix below and the kernel
-build time. Do not publish the older file (SHA-256 starting `a11fd146`).
+build time. The older file (SHA-256 starting `a11fd146`) is the one published on December 22.
 
 The pinned manifest of the checkout was saved right after the build, before any sync, for 1,258
 projects. All device repositories were clean and published.

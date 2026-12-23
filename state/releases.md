@@ -4,7 +4,7 @@
 
 ![Source to release evidence](../.github/assets/validation-flow.svg)
 
-**December 11 publication baseline**, confirmed December 22. Exclude features already announced through that build.
+**December 22 publication baseline**, confirmed December 23. Exclude features already announced through that build.
 
 Android 17 historical published baseline: **23.09.2026 / Evolution X v12.2**,
 from maintainer-supplied September 22/23 notes. Exact ZIP hashes/included-commit
@@ -169,12 +169,12 @@ Publication confirmed by the maintainer on December 22.
 [Banner](assets/evolutionx-alioth-20261211-banner.png) ·
 [Prompts](assets/evolutionx-alioth-20261211-banner-prompt.txt).
 
-## December 23 release candidate
+## December 22 published update
 
-v12.5 / Android17 / SDK37: [artifact identity and phone scope](../evidence/release-smoke-20261223.md).
-Changes since December 11: [full](telegram-20261223-full.md), [short](telegram-20261223-short.md),
-[banner](assets/evolutionx-alioth-20261223-banner.png) and
-[how it was made](assets/evolutionx-alioth-20261223-banner-prompt.txt).
-Not published yet; no download link. December 11 remains the baseline.
+Build `1797960466`, without the USB fix of the [later one](../evidence/release-smoke-20261222.md).
+Changes since December 11: [full](telegram-20261222-full.md), [short](telegram-20261222-short.md),
+[banner](assets/evolutionx-alioth-20261222-banner.png) and
+[how it was made](assets/evolutionx-alioth-20261222-banner-prompt.txt).
+For the next post: that fix, Material 3 motion, APatch updates in recovery, Twelve's 30-second count.
 
-Left out: burn-in protection (off on alioth), integrity spoofing, topics announced on December 11.
+Left out: burn-in protection (off on alioth), integrity spoofing.
