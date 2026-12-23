@@ -59,12 +59,14 @@ Our device tree drops only the stock WSA speaker routes. Alioth has no WSA ampli
 
 | Part | Reset / clock | Supply | Status |
 | --- | --- | --- | --- |
-| Main IMX582, Sunny or O-Film | 93 / 94 | PM8008 and PMIC | In use, camera 0 |
-| Ultra-wide IMX355 | 92 / 95 | PM8008 | In use |
-| Macro S5K5E9, or HI556 | 78 / 96 | PM8008 | In use |
-| Front S5K3T2 | 109 / 97 | PM8008 | In use, camera 1 |
+| Main IMX582, Sunny or O-Film | 93 / 94 | PM8008 L7 2.9, L6 1.8, L2 1.1 V; PM8150A L5 1.8, L7 focus | In use, camera 0 |
+| Ultra-wide IMX355 | 92 / 95 | PM8008 L3 2.7 V; PM8150A L3 1.2, L5 1.8 V | In use |
+| Macro S5K5E9, or HI556 | 78 / 96 | PM8008 L4 2.8 V; PM8150A L2 1.2, L5 1.8 V, L7 focus | In use |
+| Front S5K3T2 | 109 / 97 | PM8008 L5 2.8, L1 1.05 V; PM8150A L5 1.8 V | In use, camera 1 |
 | Rear flash | PM8150A `FLASH_LED1` | - | In use. One wired output; `flash_0/1` and `torch_0/1` nodes do not mean two LEDs |
 | IR transmitter IR12-206C | SPI data 116 | Lineage IR HAL through `ir-spi-led` | In use |
+
+The camera nodes use these same regulators. Focus is set to 2.856 V on a rail the drawing names 2.8 V.
 
 All use CCI buses on GPIO 101-108. Lens and sensor suppliers mix within one
 phone, so test by module name. Private camera IDs and limits: [MiuiCamera](miuicamera.md).
