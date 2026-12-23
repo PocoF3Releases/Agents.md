@@ -94,7 +94,7 @@ hardware. Descriptors with such names do not add it.
 | QCA6391 Wi-Fi | PCIe0 79-81, enable 20 | CLD3 `qca6390`, AIDL Wi-Fi; Wi-Fi 6, Aware, RTT | In use; 6 GHz is off, as on stock; see finding 6 |
 | QCA6391 Bluetooth | UART 16-19, enable 21 | HCI HAL 1.0, offload for SBC, AAC, aptX, aptX HD, LDAC | In use |
 | SN100T NFC and eSE | I2C 4/5 address 0x28; enable 83, interrupt 111, download 110, clock 7; eSE SPI 28-31 | NXP AIDL NFC HAL, Secure Element 1.2 `eSE1`, `SIM1` | In use on NFC variants; see finding 3 |
-| GNSS | Modem, L1 and L5 front ends | GNSS HAL 2.1 | Registered; no L5 fix recorded indoors |
+| GNSS | SDR865: L1 on antenna 7 through U2301, L5 on antenna 6 through U2300 | GNSS HAL 2.1, stock blobs and settings | L1 receives five systems; no fix or L5 signal recorded yet, see [GNSS check](../evidence/gnss-20261223.md) |
 
 ## Temperature sensors
 

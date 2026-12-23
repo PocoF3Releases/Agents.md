@@ -56,7 +56,7 @@ Bluetooth, NFC, Wi-Fi and LTE on; battery ID chip verified.
 
 ## Not checked
 
-GNSS (no satellite status arrived in 40 s indoors), infrared, USB-C headset, calls, NFC tag,
+A GNSS fix (see [GNSS check](gnss-20261223.md)), infrared, USB-C headset, calls, NFC tag,
 fingerprint, neural network backends.
 
 ## Traps
