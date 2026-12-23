@@ -8,7 +8,7 @@ Alioth kernels. No limit was changed on a phone. Topic owner:
 | Source | Voltage | Current |
 | --- | --- | --- |
 | Our kernel and LineageOS 21, 22.2, 23.0 | 4.46 V, normal charging 4.45 V | 6 A |
-| Ten more public Alioth kernels and one device-tree repository | 4.44 to 4.46 V | 4.6 to 6 A |
+| Nine more public Alioth kernels and two device-tree repositories | 4.44 to 4.46 V | 4.6 to 6 A |
 | Original BM4Y label | 4.45 V charge limit | - |
 | HyperOS `V816.0.5.0` | 4.35 V | 4.92 A |
 
