@@ -19,6 +19,7 @@ OTA has its own source and artifact evidence. [Releases](state/releases.md) ·
 | Effective build sources and publication | [Workspace map](operations/source-workspaces.md) · [Refs](state/repositories.yaml) |
 | Build and device acceptance | [Validation](state/validation.md) |
 | Native recovery | [Recovery](memory/evox-recovery.md) |
+| Hardware parts, wiring, unused hardware | [Hardware reference](memory/hardware-reference.md) |
 | XiaomiParts, touch, thermal, sensors | [Device UX](memory/xiaomiparts-device-ux.md) |
 | Dolby, MiSound, codecs | [Audio](memory/dolby-audio.md) |
 | Haptics | [Vibrator](memory/haptics.md) |

@@ -58,6 +58,12 @@ subsystems:
     memory: memory/alioth-subsystems.md
     keywords: [inventory, subsystem, hardware, hal, component, sensor, sku]
     source_paths: [device/xiaomi/alioth, device/xiaomi/sm8250-common]
+  hardware_reference:
+    title: Alioth hardware reference and Android 17 configuration check
+    status: maintained
+    memory: memory/hardware-reference.md
+    keywords: [schematic, gpio, i2c address, regulator, battery limit, charging, microphone, camera sensor, unused hardware]
+    source_paths: [kernel/xiaomi/sm8250, device/xiaomi/alioth, device/xiaomi/sm8250-common]
   evox_recovery:
     title: Native Android 17 recovery
     status: maintained

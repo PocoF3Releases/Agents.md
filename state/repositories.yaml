@@ -14,9 +14,9 @@ repositories:
   - device/xiaomi/sm8250-common
   selected_ref: aosp-17
   refs:
-    aosp-17: 0e9fd29041e7abc009782986dc9b63873624eb41
+    aosp-17: 1aaa8e4173f5573eaaf2d58ae635e399de282529
   commit_links:
-    aosp-17: https://github.com/PocoF3Releases/device_xiaomi_sm8250-common/commit/0e9fd29041e7abc009782986dc9b63873624eb41
+    aosp-17: https://github.com/PocoF3Releases/device_xiaomi_sm8250-common/commit/1aaa8e4173f5573eaaf2d58ae635e399de282529
   local_a17:
     head: f0c27b86f72d146684a1b414667436cd3c3fce8f
     kind: authored_recovery_overlay
@@ -89,9 +89,9 @@ repositories:
   - hardware/xiaomi
   selected_ref: cnb
   refs:
-    cnb: 76110ddf1aa30e7989a25be326a1aff4131ba53d
+    cnb: 08f969675ba4f020b4222e2f8d54cfb76605266b
   commit_links:
-    cnb: https://github.com/PocoF3Releases/hardware_xiaomi/commit/76110ddf1aa30e7989a25be326a1aff4131ba53d
+    cnb: https://github.com/PocoF3Releases/hardware_xiaomi/commit/08f969675ba4f020b4222e2f8d54cfb76605266b
   local_a17: matches_selected_ref
 - repository: https://github.com/PocoF3Releases/device_xiaomi_camera
   role: build_source
@@ -241,9 +241,9 @@ repositories:
   - bootable/recovery
   selected_ref: cnb
   refs:
-    cnb: 5ad0a1d93945740952dfaf13eada0e54de94f28e
+    cnb: 028587488dae624666f7841fa8126ba4247adc2a
   commit_links:
-    cnb: https://github.com/PocoF3Releases/android_bootable_recovery/commit/5ad0a1d93945740952dfaf13eada0e54de94f28e
+    cnb: https://github.com/PocoF3Releases/android_bootable_recovery/commit/028587488dae624666f7841fa8126ba4247adc2a
   local_a17: matches_selected_ref
 - repository: https://github.com/PocoF3Releases/android_hardware_interfaces
   role: build_source

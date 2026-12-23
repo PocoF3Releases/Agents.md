@@ -50,9 +50,10 @@ This is discovery guidance, not permission to build, flash or alter a device.
 - Unidentified replacement packs (`K11A_custom`) can read far below real
   temperature; the kernel floors reported temperature with board thermistors.
   [Measurement and fix](../evidence/battery-thermistor-20261031.md).
-- No Android Thermal HAL is shipped by design: stock Kona HAL has no SKIN entry,
-  so headroom/status reporting was absent on stock too; mi_thermald remains the
-  authority. [Decision and stock RE](../evidence/thermal-hal-decision-20261031.md).
+- An AIDL Thermal HAL (`android.hardware.thermal-service.xiaomi_sm8250`) now ships
+  and reports skin temperature. It replaces the October choice to ship none;
+  mi_thermald remains the authority. [Earlier decision and stock RE](../evidence/thermal-hal-decision-20261031.md).
+- Part-by-part wiring, drivers and unused hardware: [hardware reference](hardware-reference.md).
 
 ## Evidence boundaries
 
