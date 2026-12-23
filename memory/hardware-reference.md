@@ -115,21 +115,9 @@ An AIDL Thermal HAL serves two skin readings; `mi_thermald` remains the authorit
 1. **Charge limits are higher than current stock.** Both original-battery
    profiles allow 4.46 V and 6 A, from Xiaomi's published kernel source. HyperOS
    `V816.0.5.0` lowered them to 4.35 V and 4.92 A, with fewer charging steps.
-   - *The board is not the reason.* One BQ25968 feeds the battery (schematic page
-     51); TI recommends at most 6 A, so 6 A has no spare margin. The BM25 battery
-     socket (page 52) is rated 10 A by Hirose. Stock kept the same charge-pump
-     protection: 4.525 V battery and 3.75 A input.
-   - *Battery current protection is software only.* The pump's `SRP`/`SRN` sense pins
-     are grounded, so its battery over-current check stays disabled, as on stock.
-     The fuel gauge measures current through the 2 mOhm `R5405`.
-   - *Only Alioth was lowered.* The other Xiaomi overlays in that firmware that set
-     board limits keep 4.45 V or more and 6 A or more. This points to the BM4Y
-     battery, but Xiaomi's reason is not documented.
-   - *Label:* 4.45 V. Our fast-charge limit is 10 mV above it.
-   - *Recommendation, not applied:* use stock limits for the two `K11A_GY`/`K11A_FMT`
-     profiles. Board limits in `qcom,qpnp-smb5`, `usbpd_pm` and `cp_qc30` are shared
-     with `K11A_custom`, so check that every charging mode, including QC3, obeys the
-     profile limit. A phone with an original battery must validate it.
+   The board supports our values, but stock lowered only Alioth, which points to its
+   battery. Recommended, not applied: stock limits for the two original profiles.
+   [Ratings, sensing and conditions](../evidence/charge-limits-20261223.md).
 2. **Leftover nodes.** The unfitted parts above cost no measured power. Removing
    them is cleanup, and must keep GPIO and regulator users intact.
 3. **NFC write errors.** `nfc_write: failed to write` with I2C error -107 appeared
