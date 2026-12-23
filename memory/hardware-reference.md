@@ -37,7 +37,7 @@ label (`L13A` 3.304 V against 3.0 V, `L3A` 0.928 V against 0.9 V, main camera
 
 | Part | Connection | Android side | Status |
 | --- | --- | --- | --- |
-| E4 AMOLED `k11a_38_08_0a`, DSC command mode | DSI0; reset 12, TE 66, error 51, detect 37 | SDE, 1080x2400 at 60 and 120 Hz, HDR types 2/3/4 | In use; stock also has 90 Hz, removed on purpose |
+| E4 AMOLED `k11a_38_08_0a`, DSC command mode | DSI0; reset 12, TE 66, error 51, detect 37 | SDE, 1080x2400 at 60 and 120 Hz, HDR types 2/3/4 | In use; stock also has 90 Hz, removed on purpose. Colours differ between the rates, see [the measurement](../evidence/display-refresh-20261224.md) |
 | SM3010B panel supply | From the display connector side of the main board | Panel power, with a separate VCI rail | In use |
 | FocalTech touch | SPI 8-11, reset 33, interrupt 39 | `fts_ts`, touchfeature | In use |
 | Side fingerprint, FPC or Goodix | SPI 40-43, interrupt 23, reset 24 | AIDL fingerprint HAL selects the vendor | In use; FPC observed, Goodix not tested |
