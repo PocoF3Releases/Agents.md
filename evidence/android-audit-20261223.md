@@ -59,4 +59,16 @@ Calls, wired and Bluetooth headphones, NFC tag and payment, fingerprint (none en
 
 ## Build with the changes
 
-Build `1798058934`, kernel `a2bb18c`, was built and its package verified. It has not been installed.
+Build `1798058934`, kernel `4.19.325-Redline-a2bb18c-cip137`, 3,217,415,841 bytes, SHA-256
+`d4bd5c73d47e3d8567ca992f6a3ab46b553152439edecf5191799ce47f2cd8ef`. Installed over `1798033575`
+with `update_engine`, data and Magisk kept, and tested silently. Not published.
+
+| Check | Result |
+|---|---|
+| Start | Complete within 46 s of the restart command; no crash, no GPU fault |
+| Wi-Fi, near servers, ACK spacing off and on | 1 connection 485 and 661 Mbit/s, 4 connections 505 and 611; five pairs each, no overlap |
+| Sensors HAL and `/dev/diag` | No denial logged |
+| Speaker amplifiers | Both calibrated, both DSPs running, protection feature off |
+| Sensors, codecs, cameras, neural networks | 62 register; 8 encoder round trips; photos from 0 and 1; all supported runs correct |
+| Xiaomi Parts, Dolby | 1.5 and 1.3 % late frames; options unfold, selected icons change shape |
+| Cleaning sound | Starts at volume 0. The full 30 s were tested on the build before |

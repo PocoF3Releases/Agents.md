@@ -1,7 +1,8 @@
 # Wi-Fi download speed, 23 December 2026
 
 Alioth on Wi-Fi 6, 5 GHz, link 1200 Mbit/s (the highest the driver lists), 1000 Mbit/s internet line,
-wired PC as reference. No ROM contains the fix yet.
+wired PC as reference. Build `1798058934` contains the fix and confirms it, see the
+[Android check](android-audit-20261223.md#build-with-the-changes).
 
 ## Cause
 
@@ -31,7 +32,7 @@ overlap, so neither a gain nor a small loss is shown. The PC got 43 to 107 from 
 at that time.
 
 Measured on a test kernel started over USB, with the time set at run time. The committed code differs
-in the default and lacks a driver experiment that was switched off; it was compiled, not started.
+in the default and lacks a driver experiment that was switched off. It was later confirmed in a ROM.
 Local transfers, uploads and small requests were checked with 500 us and did not get slower.
 
 ## Did not help
