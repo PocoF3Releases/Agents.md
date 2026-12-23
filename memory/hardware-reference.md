@@ -112,12 +112,10 @@ An AIDL Thermal HAL serves two skin readings; `mi_thermald` remains the authorit
 
 ## Open findings
 
-1. **Charge limits are higher than current stock.** Both original-battery
-   profiles allow 4.46 V and 6 A, from Xiaomi's published kernel source. HyperOS
-   `V816.0.5.0` lowered them to 4.35 V and 4.92 A, with fewer charging steps.
-   The board supports our values, but stock lowered only Alioth, which points to its
-   battery. Recommended, not applied: stock limits for the two original profiles.
-   [Ratings, sensing and conditions](../evidence/charge-limits-20261223.md).
+1. **Charge limits follow stock in a local kernel commit, not yet tested.** 4.35 V and
+   4.92 A replace 4.46 V and 6 A for every battery. The battery ID resistor is on the
+   main board, so it never identifies a pack; stock also gives unknown packs these limits.
+   [Ratings, replacement packs and tests](../evidence/charge-limits-20261223.md).
 2. **Leftover nodes.** The unfitted parts above cost no measured power. Removing
    them is cleanup, and must keep GPIO and regulator users intact.
 3. **NFC write errors.** `nfc_write: failed to write` with I2C error -107 appeared
