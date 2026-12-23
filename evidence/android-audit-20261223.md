@@ -8,7 +8,7 @@ system process or from the shell, so they show the platform, not every app.
 | Commit, `device_xiaomi_sm8250-common` | Reason |
 |---|---|
 | Leave speaker protection to the Cirrus amplifiers | Qualcomm's WSA feature was on, stock has it off. It only loaded a library and disabled itself. With it off, both speakers keep their calibration |
-| Do not log the sensors HAL's diag attempts | The most frequent denial in the log. All sensors work without the access |
+| Do not log the sensors HAL's diag attempts | The most frequent denial in the log. All sensors work without the access. With the rule loaded live, a restarted HAL logged none |
 
 ## Results
 
@@ -16,6 +16,7 @@ system process or from the shell, so they show the platform, not every app.
 |---|---|
 | Start, services | Exit codes only from optional scripts; 320 services registered |
 | Audio routes | Every control the phone's own routes use exists. 84 names and 4 values in the Qualcomm template do not, and are skipped; stock carries them too. Remaining differences from stock are deliberate or name controls our kernel does not have |
+| Headphone route | All controls accepted; digital silence played to the end without a driver error. No headphones attached, so sound is not proven |
 | Microphones | All five recording sources deliver sound from both selectable microphones |
 | Display, graphics | 60 and 120 Hz, HDR types 2/3/4, P3; no driver load failure |
 | Video | Hardware decoders start. H.264, HEVC and VP8 encoders, OMX and Codec2: 30 of 30 frames back, PSNR 41 to 60 dB |
@@ -27,6 +28,7 @@ system process or from the shell, so they show the platform, not every app.
 | Mobile | LTE registered. IMS is ready but not registered: the network reports voice over LTE as not supported for this SIM or cell |
 | Wi-Fi | Client and 5 GHz Wi-Fi 6 hotspot at the same time; offload HAL present |
 | Bluetooth | LE scan finds devices; the controller has no LE Audio |
+| Fingerprint, NFC | The FPC service runs; the NFC firmware on the chip matches the one in the ROM |
 | Infrared, USB | Transmit call returns; file transfer appears on a PC |
 | Sleep | With the USB port off, 134 of 160 s in suspend; only the test's own alarm woke it |
 | Idle | About 99 % idle; skin 33 to 35 C |
@@ -53,3 +55,8 @@ Calls, wired and Bluetooth headphones, NFC tag and payment, fingerprint (none en
   `peripheral` afterwards.
 - An open LE scan returns nothing while the screen is off.
 - Setting the ring volume to 0 leaves vibrate mode; restore the ringer mode as well.
+- Restarting the sensors HAL restarts Android. That is the framework's design for HAL 1.0.
+
+## Build with the changes
+
+Build `1798058934`, kernel `a2bb18c`, was built and its package verified. It has not been installed.
