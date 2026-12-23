@@ -1,9 +1,8 @@
 # Current state
 
-**December 22, 2026.** The [release candidate](evidence/release-smoke-20261222.md) is
-installed on the test phone and holds every published tip, including the
-[Android 17 interface fixes](evidence/android17-interface-audit-20261222.md). It is not
-published yet; December 11 is the latest public build.
+**December 23, 2026.** The [release candidate](evidence/release-smoke-20261223.md), build
+`1798033575`, is installed and tested on the test phone. It is not published yet; December 11
+is the latest public build.
 
 The live checkout uses optional enhanced recovery patches. The published ROM
 branches support stock recovery. Enhanced recovery PIN and local ZIP checks are

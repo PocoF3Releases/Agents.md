@@ -1,0 +1,34 @@
+# Release candidate check, 23 December 2026
+
+## Identity
+
+`EvolutionX-17.0-20261223-alioth-12.5-Unofficial.zip`, 3,217,288,621 bytes, SHA-256
+`c5e6d065f7737f386a26bf1894bbb15499a04e73a0a57cdfbb446f0f68939c7e`. Incremental `1798033575`, user
+build, security patch 2026-12-01, same signing certificate as the builds before it. Kernel
+`4.19.325-Redline-70b2e2c-cip137`, build #1 from removed kernel objects.
+
+It follows build `1797983549` and adds: the APatch installer that can update an existing APatch
+(`02858748`), Material 3 Expressive motion in Xiaomi Parts and Dolby, and Evolution X and LineageOS
+sources of December 23. Our own copies of the six merged requests are gone; see
+[changes merged by Evolution X](upstream-prs-20261222.md). The source heads were saved with the file.
+
+## Checked on the phone
+
+Installed over `1797983549` with `update_engine`, data and Magisk kept. SELinux enforcing.
+
+| Check | Result |
+|---|---|
+| Start, services, crashes | About 87 s to start; no crash and no new tombstone |
+| Wi-Fi, LTE, NFC, sensors, cameras | On or connected; 62 sensors, 8 cameras |
+| Xiaomi Parts and Dolby | 520 and 431 frames, 1.5 and 0.9 % late |
+| Photo and 1080p video | Saved |
+| USB gadget service crashed three times, then kept from starting | Android kept running; USB returned |
+| 3D page in Chrome, twice | 60 fps, no GPU fault |
+
+The recovery in this build contains the corrected APatch script. The menu entry itself was tested
+earlier in a recovery started over USB, not from this build.
+
+## Not checked
+
+Calls, games, headphones, fingerprint, Bluetooth audio, Play Integrity, battery life, and an update
+from the December 11 build.
