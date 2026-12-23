@@ -11,12 +11,17 @@ problem, and a normal ROM update without a wipe. Only alioth was tested.
 | [bionic 6](https://github.com/Evolution-X/bionic/pull/6): cheap property serial checks | All devices | Any | `com.android.runtime` APEX in the ROM |
 | [frameworks_base 126](https://github.com/Evolution-X/frameworks_base/pull/126): compaction through procfs | Only without `process_madvise` and with `/proc/<pid>/reclaim` | Mostly up to 4.19 | system |
 | [frameworks_base 127](https://github.com/Evolution-X/frameworks_base/pull/127): headroom listeners without a HAL | Devices without a Thermal HAL | Any | system |
+| [frameworks_base 128](https://github.com/Evolution-X/frameworks_base/pull/128): reconnect to the USB gadget HAL | AIDL gadget HAL | Any | system |
 | [hardware_interfaces 7](https://github.com/Evolution-X/hardware_interfaces/pull/7): SIGPIPE in the 2.4 camera provider | HIDL 2.4 provider built from source | Any | vendor |
 | [hardware_interfaces 8](https://github.com/Evolution-X/hardware_interfaces/pull/8): bounded effect replies | HIDL audio effect HAL built from source | Any | vendor |
 
-The five changes equal the files in ROM `1797960466`. New phone checks: `am compact full` freed 40 MB
+The first five changes equal the files in ROM `1797960466`. New phone checks: `am compact full` freed 40 MB
 in Settings and 88 MB in Chrome; the camera provider kept its pid over five interrupted dumps. The
 `process_madvise` check stays off on a 6.18 kernel. The adjusted thermal unit test was not run.
+
+The USB request came later, after our first version had caused a watchdog in a test. It runs in build
+`1797983549`. A [comment](https://github.com/Evolution-X/frameworks_base/pull/126#issuecomment-7973670394)
+lists all six for joeyhuab, who merges there.
 
 Branches `pr/*` in the forks can be deleted after a merge. Drop our copy at the next resync then.
 
@@ -24,7 +29,6 @@ Branches `pr/*` in the forks can be deleted after a merge. Drop our copy at the 
 
 | Change | Reason |
 |---|---|
-| USB gadget proxy recovery | **Flaw in our tree too:** it waits for the service while holding the proxy lock. A HAL that never returns can block the USB handler until the watchdog restarts Android. Use service notifications instead |
 | `timeInState` classic tracepoint (native and bpfprogs) | Upstream moved newer kernels to the raw tracepoint on purpose |
 | "Allow 2G" on radio HAL 1.5 | CDMA capable modems lack some network modes; only a GSM modem was tested |
 | Audio stream callbacks guard | Could hide working callbacks of vendor HALs that report a version below 3.2 |
