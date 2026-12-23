@@ -58,7 +58,7 @@ The maintainer prefers real product photos over generated phones (December 22). 
 back and front views and leave the hardware untouched; only light, shadow, reflection and the screen
 content may change. Xiaomi's page serves more views under
 `https://i01.appmifile.com/webfile/globalimg/products/pc/poco-f3/`. The
-[December 22 banner](../state/assets/evolutionx-alioth-20261222-banner.png) is the current reference,
+[December 23 banner](../state/assets/evolutionx-alioth-20261223-banner.png) is the current reference,
 chosen by the maintainer: an Arknights character standing beside the phones, an industrial scene, a large
 title and six short topics in bordered cards. The front screen shows a matching Android home screen.
 Post it at 2560x1440; Telegram rejects 8K photos. Zoom in on generated art before release: small lettering

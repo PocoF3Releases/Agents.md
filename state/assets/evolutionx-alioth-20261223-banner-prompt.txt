@@ -6,12 +6,13 @@ Retouched: the garbled camera lettering now reads "48MP AI TRIPLE CAMERA"; the s
 text size and aligned headings; title edges cleaned; both eyes repaired with the maintainer's local
 RuinedFooocus (FLUX.2 Klein 9B edit in its editor, on an 800 px face crop with the pupils roughly drawn in first; only
 the eyes and lashes were taken over, with the skin tone matched). Scene, character, pose and phones are otherwise unchanged.
+On December 23 only the two dates were redrawn, in the ribbon and on the phone's clock.
 
 Content: W (Wis'adel) in a red jacket on the left, black POCO F3 back and front in the middle, title and six
 topics on the right, industrial platform and rain-wet floor behind. The front screen shows an Android home screen.
 
 Text:
-EVOLUTION X / POCO F3 / ANDROID 17 • v12.5 / 22 DEC 2026
+EVOLUTION X / POCO F3 / ANDROID 17 • v12.5 / 23 DEC 2026
 SMOOTHNESS: Steady 120 Hz, smoother typing
 CAMERA: Portrait, 960 fps, Pro macro
 THERMAL: Automatic profiles, faster gaming

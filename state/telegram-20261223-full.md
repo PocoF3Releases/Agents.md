@@ -1,5 +1,5 @@
 📱 **Evolution X 12.5 · POCO F3 / Redmi K40 / Mi 11X (alioth)**\
-**Android 17 · Unofficial · 22.12.2026**\
+**Android 17 · Unofficial · 23.12.2026**\
 Changes since the 11.12.2026 release\
 \
 🔧 **Alioth device changes**\
@@ -23,16 +23,19 @@ Changes since the 11.12.2026 release\
 🔊 **Dolby and sound**\
 • Redesigned Dolby pages with clearer texts, and virtual bass is kept when you switch bass off and on.\
 • Media volume steps and game audio follow stock HyperOS.\
+• Dolby and thermal profiles move with Material 3 Expressive motion.\
 \
 🔌 **USB, network and system**\
 • The phone can be used as a USB webcam.\
 • Backs off when plugged into a computer that is switched off, instead of reconnecting non-stop.\
+• Android no longer restarts when its USB service fails.\
 • Maximum FPS screen recording is back.\
 • Battery usage counts CPU time per app again, and the "Allow 2G" switch is available.\
 • Corrected Wi-Fi calling and carrier settings for many networks.\
 \
 🛠 **Enhanced recovery**\
 • Bundled Magisk 31.1 and APatch 11307.\
+• The APatch installer can now update an APatch you already have. You set a new SuperKey afterwards.\
 \
 🌐 **Upstream Evolution X changes**\
 • Game Space is redesigned: crosshair, music controls, network latency, FPS graph, heat warning and a summary after each session.\
@@ -40,5 +43,6 @@ Changes since the 11.12.2026 release\
 • Dynamic Island shows the live charging power.\
 • Evolver adds shortcuts to signal, Wi-Fi, battery and charging themes.\
 • Volume panel and screen recording fixes.\
+• The Twelve music player counts a song as played after 30 seconds.\
 \
 #EvolutionX #POCOF3 #Alioth #Android17 #Redline

@@ -169,12 +169,12 @@ Publication confirmed by the maintainer on December 22.
 [Banner](assets/evolutionx-alioth-20261211-banner.png) ·
 [Prompts](assets/evolutionx-alioth-20261211-banner-prompt.txt).
 
-## December 22 release candidate
+## December 23 release candidate
 
-v12.5 / Android17 / SDK37: [artifact identity and phone scope](../evidence/release-smoke-20261222.md).
-Changes since December 11: [full](telegram-20261222-full.md), [short](telegram-20261222-short.md),
-[banner](assets/evolutionx-alioth-20261222-banner.png) and
-[how it was made](assets/evolutionx-alioth-20261222-banner-prompt.txt).
+v12.5 / Android17 / SDK37: [artifact identity and phone scope](../evidence/release-smoke-20261223.md).
+Changes since December 11: [full](telegram-20261223-full.md), [short](telegram-20261223-short.md),
+[banner](assets/evolutionx-alioth-20261223-banner.png) and
+[how it was made](assets/evolutionx-alioth-20261223-banner-prompt.txt).
 Not published yet; no download link. December 11 remains the baseline.
 
 Left out: burn-in protection (off on alioth), integrity spoofing, topics announced on December 11.
