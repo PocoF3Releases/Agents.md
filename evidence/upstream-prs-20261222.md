@@ -26,9 +26,9 @@ The USB request came later, after our first version had caused a watchdog in a t
 `1797983549`. A [comment](https://github.com/Evolution-X/frameworks_base/pull/126#issuecomment-7973670394)
 lists all six.
 
-The next resync drops our copies: five commits in `frameworks/base` (`ff3a16a`, `41f9400`, `aca7c33`,
-`5ffd9c1`, `c3af33e`), one in `bionic` (`3c5f218`) and two in `hardware/interfaces` (`3ce2e27`, `cde487d`).
-Keeping them makes the USB file conflict. The `pr/*` branches in the forks are no longer needed.
+The December 23 resync dropped our copies: five commits in `frameworks/base`, one in `bionic` and two in
+`hardware/interfaces`. The old branch tips are kept as `cnb-pre-rebase-20261223`, and the `pr/*` branches
+are gone. Nothing of ours is left in `bionic`, so builds use the Evolution X repository.
 
 ## Not offered
 
