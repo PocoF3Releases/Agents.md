@@ -45,3 +45,9 @@ cancelling the back gesture returned the page and the lists kept their scroll po
 speaker cleaning 0.2 %, Dolby 1.8 %; from the build before the last background fix, Thermal pages
 3.2 % and app search 4.3 %. The wave uses about half a core while the tone plays. The loading
 indicator was never seen, because the list loaded too fast. The commits were not built one by one.
+
+Pushed later the same day: `device_xiaomi_sm8250-common` `9fbcda2f` and `hardware_xiaomi` `c5405ee`
+(three commits each). Switch icons blend, options unfold with their switch, and the selected icon has
+its own shape. Tested the same way, no crash. Late frames: touch controls 5.8 %, Dolby 1.6 %.
+
+Kernel `a2bb18c10` makes Wi-Fi downloads faster; see [Wi-Fi speed](wifi-speed-20261223.md).
