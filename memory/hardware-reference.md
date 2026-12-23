@@ -14,7 +14,7 @@ Start with [open findings](#open-findings). The
 | --- | --- | --- | --- |
 | SoC | SM8250-AC v2.1 (Snapdragon 870), 1.80 / 2.42 / 3.19 GHz | schedutil, libperfmgr power HAL | In use |
 | GPU | Adreno 650, 305-670 MHz | KGSL, stock Vulkan/GLES | In use; see [gaming](gaming-graphics.md) |
-| NPU, CDSP | Hexagon and HTA | NN HAL 1.3: `qti-default`, `dsp`, `gpu`, `hta` | Registered; no model run in this check |
+| NPU, CDSP | Hexagon and HTA | NN HAL 1.3: `qti-default`, `dsp`, `gpu`, `hta` | In use; each ran a convolution correctly, see the [Android check](../evidence/android-audit-20261223.md) |
 | CVP | Video/vision block | `/dev/cvp` | Present; no user checked |
 | Secure processor | SPSS, QSEE | Keymaster 4.0, Gatekeeper 1.0, `/dev/spcom` | Keymaster/Gatekeeper in use; no StrongBox instance registered |
 | Storage | UFS 3.1, 6 LUNs, supplier varies (Samsung on the schematic, Micron observed) | UFSHCD with ICE and Write Booster | In use; Write Booster on |
@@ -125,7 +125,7 @@ An AIDL Thermal HAL serves two skin readings; `mi_thermald` remains the authorit
    failed for good. A tag read and a payment are still untested.
 4. **Closed: `PDN failed`.** Once per amplifier while the audio HAL starts, not when playback stops.
 5. **Not exercised here:** L5 positioning outdoors, a USB-C analog headset, Goodix
-   fingerprint, NN backends and Bluetooth LE Audio.
+   fingerprint. The Bluetooth controller reports no LE Audio.
 6. **6 GHz Wi-Fi is half declared.** One antenna is labelled `WIFI_6E` and the driver
    is built with 6 GHz, but client support (`config_wifi6ghzSupport`) is false while
    the hotspot flag (`config_wifiSoftap6ghzSupported`) is true. Stock overlays do the

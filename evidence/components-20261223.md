@@ -32,8 +32,8 @@ Nothing below about 130 Hz reaches either speaker. Close to resonance the protec
 stroke, so a louder file does not move the cone further.
 
 Raw level while the loudspeaker plays, against silence: MIC1 -23 and -65 dB. MIC4 and MIC5 also
-record. Through the audio HAL, MIC1 with the voice recognition source gave a far weaker steady tone
-than MIC5. Noise suppression may be the reason; this is not verified.
+record. MIC1 looked weak through the audio HAL while the phone itself played. Without playback it
+records at a normal level in all five recording sources; see the [Android check](android-audit-20261223.md).
 
 ## Speaker cleaning sound
 
@@ -52,7 +52,8 @@ In Xiaomi Parts the new file played for its 30 s and stopped, tested at volume 0
 ## Also working
 
 Storage 491 MB/s write and 854 MB/s read with `dd`; accelerometer, light and proximity values;
-Bluetooth, NFC, Wi-Fi and LTE on; battery ID chip verified.
+Bluetooth, NFC, Wi-Fi and LTE on; battery ID chip verified. The
+[Android check](android-audit-20261223.md) of the same evening covers the rest of the system.
 
 ## Not checked
 
