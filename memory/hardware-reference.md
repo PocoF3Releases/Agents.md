@@ -50,7 +50,7 @@ label (`L13A` 3.304 V against 3.0 V, `L3A` 0.928 V against 0.9 V, main camera
 | --- | --- | --- | --- |
 | Two CS35L41 amplifiers | I2C 119/120; 0x40 earpiece, 0x41 loudspeaker; reset 114, interrupts 113 and 112; I2S 133-137 | Audio HAL 6.0, speaker protection firmware | In use; the 1.0 uH boost inductor matches the device tree |
 | WCD9380 codec | SoundWire 146-151, reset 32 | `wcd938x`, bolero macros | In use |
-| Three analog microphones | `CDC_MIC1`, `CDC_MIC4`, `CDC_MIC5` | Alioth overlay paths use `ADC0` and `ADC3` (`INP5` for speaker mode) | Routing agrees with the schematic. Generic `dmic*` paths in `mixer_paths.xml` are overridden; no digital microphone exists |
+| Three analog microphones | MIC1 bottom, `ADC0`; MIC4 camera block, `ADC2` `INP4`; MIC5 top, `ADC3` `INP5` | "Built-In Mic" is MIC1, "Built-In Back Mic" is MIC5; no overlay path uses MIC4 | All three record; see [speakers and microphones](../evidence/components-20261223.md). No digital microphone exists |
 | FSA4480 analog USB-C audio | I2C 44/45, address 0x42, interrupt 63 | `fsa4480` | Bound; no headset plugged in here |
 
 Our device tree drops only the stock WSA speaker routes. Alioth has no WSA amplifier.
@@ -121,10 +121,9 @@ An AIDL Thermal HAL serves two skin readings; `mi_thermald` remains the authorit
    [Ratings, sources and replacement packs](../evidence/charge-limits-20261223.md).
 2. **Leftover nodes.** The unfitted parts above cost no measured power. Removing
    them is cleanup, and must keep GPIO and regulator users intact.
-3. **NFC write errors.** `nfc_write: failed to write` with I2C error -107 appeared
-   20 times since boot while NFC stayed on. This fits a sleeping chip that needs a
-   retry, but that cause is unverified. Check a tag read and payment before editing.
-4. **Amplifier message.** Each CS35L41 logs `PDN failed` once at boot. Cause unverified.
+3. **Closed: NFC write errors.** The chip sleeps and the driver's retry wakes it. No write
+   failed for good. A tag read and a payment are still untested.
+4. **Closed: `PDN failed`.** Once per amplifier while the audio HAL starts, not when playback stops.
 5. **Not exercised here:** L5 positioning outdoors, a USB-C analog headset, Goodix
    fingerprint, NN backends and Bluetooth LE Audio.
 6. **6 GHz Wi-Fi is half declared.** One antenna is labelled `WIFI_6E` and the driver
