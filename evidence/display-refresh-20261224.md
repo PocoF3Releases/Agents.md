@@ -33,6 +33,7 @@ so `mRefreshRateChangeable` was false. The October test set the values by hand a
 | 50 | not measured | 0 |
 | 140, above the cutoff | 5 | 5, as intended |
 
+With the [new brightness range](device-recheck-20261224.md#brightness-range) the cutoff is 28 instead of 55.
 Above the cutoff the panel still changes its rate, as on stock. 90 Hz stays removed: stock has the timing
 but offers only 60 and 120 Hz.
 
