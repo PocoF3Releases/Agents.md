@@ -32,3 +32,16 @@ earlier in a recovery started over USB, not from this build.
 
 Calls, games, headphones, fingerprint, Bluetooth audio, Play Integrity, battery life, and an update
 from the December 11 build.
+
+## After this build: app motion
+
+Pushed, but not in this build: `device_xiaomi_sm8250-common` `dd623886` (four commits) and
+`hardware_xiaomi` `4de58ab` (three). Pages slide and follow the back gesture, pressed buttons change
+shape, speaker cleaning has a wavy progress bar, app lists show loading and move their rows, and the
+equalizer view buttons are joined.
+
+Both apps were built together and tested over the installed ones on build `1798033575`. No crash;
+cancelling the back gesture returned the page and the lists kept their scroll position. Late frames:
+speaker cleaning 0.2 %, Dolby 1.8 %; from the build before the last background fix, Thermal pages
+3.2 % and app search 4.3 %. The wave uses about half a core while the tone plays. The loading
+indicator was never seen, because the list loaded too fast. The commits were not built one by one.
