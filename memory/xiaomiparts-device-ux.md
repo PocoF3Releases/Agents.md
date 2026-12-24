@@ -1,83 +1,114 @@
-# XiaomiParts, device UX and localization
+# XiaomiParts, device controls and sensors
 
-## UI history
-
-October 10 Compose supersedes the old XML padding and MiSound toolbar fixes. Dated acceptance: [V-PARTS](../state/validation.md#v-parts) and [V-UI](../state/validation.md#v-ui).
-
-## Preserve functionality
+**Checked against source and phone on December 24, 2026.** The app is Kotlin and Compose in
+`device/xiaomi/sm8250-common/parts`, runs as `org.lineageos.settings` with the system UID and ships as
+`/system_ext/priv-app/XiaomiParts`. Dolby is a separate app, see [audio](dolby-audio.md).
 
 ![Parts controls](../.github/assets/device-controls.svg)
 
-Protections need a [switch without root](../evidence/user-controls-20261224.md).
-Thermal profiles retain the vendor-backed model and clearer names, icons and details. Per-app assignment must survive lifecycle changes without writing global preferences or resetting silently. Preserve Benchmark/Gaming touch enable, response, sensitivity and edge resistance. Historical routing used `appName`/`packageName`; storage used `gameMode,response,sensitivity,resistant` consumed by ThermalUtils. Guard missing nodes rather than assuming every stock control exists.
+## Where to change what
 
-Preserve per-app refresh, Smooth Display, charging control, KGSL/GPU information, ZRAM/power controls and lifecycle-safe Clear Speaker. Smooth Display remains Alioth Settings overlay-owned. Compose owns edge-to-edge insets through its scaffold; do not add legacy toolbar insets. Presentation changes must not trade away working behavior.
+Paths are below `parts/src/org/lineageos/settings`.
 
-MiSound headphone profiles do not establish a speaker mode. Historical `ro.vendor.audio.soundfx.type=mi` / `isSupportSpeaker` references were insufficient; explicit speaker switches were guarded for `thyme`, not Alioth. Do not port them blindly. [Detailed touch/MiSound lessons](dolby-audio.md).
+| Feature | Code | What it writes |
+| --- | --- | --- |
+| Shared pages, lists, motion, vibration | `compose/` | - |
+| Anti-flicker, high brightness, heat dimming, sunlight boost | `display/` | `hbm`, `msm_fb_ea_enable`, `auto_hbm`, `thermal_dimming`, `thermal_hbm_limit` below `/sys/devices/platform/soc/soc:qcom,dsi-display-primary/` |
+| Thermal profiles, per-app and automatic choice | `thermal/ThermalProfiles.kt`, `ThermalService.kt`, `AutomaticProfiles.kt` | `/sys/class/thermal/thermal_message/sconfig` |
+| Touch tuning per app | `thermal/TouchControls.kt`, `AliothTouchProfile.kt` | TouchFeature HAL modes 2 to 7 |
+| Touch responsiveness and rate meter | `touchsampling/` | `/sys/devices/virtual/touch/touch_dev/bump_sample_rate` |
+| Refresh rate per app and tile | `refreshrate/` | Android refresh settings |
+| MiSound | `misound/` | the MiSound audio effect |
+| Speaker cleaning | `speaker/` | plays `res/raw/clear_speaker_sound` |
+| Power-off alarm | `alarm/` | the next alarm, sent to Qualcomm's PowerOffAlarm app |
 
-## Translation workflow
+A new sysfs node also needs a label in `sepolicy/vendor/genfs_contexts` and, for writes, an owner in the
+init files. Restore user choices in `BootCompletedReceiver.kt`: the kernel starts with its own defaults.
 
-Read target-local `parts/AGENTS.md`, AGENTS.md or TRANSLATING.md; resolve the current branch before changing strings. Compare base values/strings.xml with the locale and translate every missing user-visible key within the requested scope. Preserve resource/package identifiers, `%1$s`/`%d` placeholders, escaping, apostrophes and markup. Validate XML, missing/duplicate keys and placeholder equivalence. Keep translation commits resource-only unless code/UI work is requested. Honor manual/local translation requests; do not silently substitute an API workflow. Older notes record completed locale sets, not proof no strings were added later.
+## Rules
 
-## Touch and lifecycle foundations
+- Anything the device does on its own to protect itself needs a switch that works without root, unless it
+  prevents damage. [Controls and exceptions](../evidence/user-controls-20261224.md).
+- Do not describe an effect that was not measured. "Touch responsiveness" was said to raise the touch rate
+  for months; [it never did](../evidence/touch-rate-20261224.md).
+- Store a choice only after the driver accepted it. If a node is missing, hide the control.
+- Per-app choices belong to the package and its signer (`PerAppProfiles.kt`). They never change the global one.
+- Smooth Display belongs to Android Settings and the Alioth overlay, not to this app.
 
-Keep the existing per-app service and four-value profile contract. Alioth aim/stability/expert settings use separate keys; expert presets apply last because individual writes disable expert mode. Global polling takes priority and replays the foreground profile when disabled. Other SM8250 devices retain legacy dispatch. Sysfs persistence follows successful writes including close. Clear Speaker is visible-screen scoped, requests transient focus, rejects communication mode and stops on focus/routing/error loss. Historical Java/stub tests do not certify Android 17.
+## Thermal profiles
+
+Five choices: Cool, Balanced (default), Performance, Gaming and No limits. Calls and Camera are only chosen
+automatically. [Files, speeds, temperatures and the formula](../evidence/user-controls-20261224.md#thermal-profiles).
+
+All temperatures are one value: `VIRTUAL-SENSOR0` of `mi_thermald`, readable as `board_sensor_temp`. It
+estimates the surface, not the processor. `ProfileMigration.kt` moves choices from older builds once. The
+India or global set follows `ro.boot.hwversion`. The profile files are encrypted; edit them in
+`vendor/xiaomi/alioth` through `device/xiaomi/alioth/thermal_game_fixup.py`, which keeps the encryption.
+Warning: `mi_thermald` drops every limit when it cannot decrypt a profile.
+
+## Touch
+
+| HAL mode | Control | Range |
+| --- | --- | --- |
+| 2, 3 | Response, sensitivity | 1 to 5, firmware default 3 |
+| 4, 5 | Aim, stability | 1 to 5 |
+| 6 | Firmware preset | 1 to 3 |
+| 7 | Edge protection | 0 to 3, 0 turns it off |
+
+- Zero means "reset to the firmware default". Apply mode 6 last: a manual value turns the preset off.
+- Storage: `response` and its three neighbours as four comma-separated numbers under the package name; the
+  newer modes under `alioth_touch:<package>:<name>`.
+- Touch responsiveness is global and has priority; per-app tuning waits until it is off. It makes the chip
+  more sensitive and turns the edge filter off.
+- The chip scans at about 366 Hz, and at about 160 Hz while a cable is connected, with the switch on or off.
+  The kernel drops a scan that finds the finger in the same place, so counting events gives too low a rate.
+  Use the usual gap between events, or count interrupts.
+
+## Display
+
+The kernel follows stock's range of 0 to 8191. Half is 500 nits, the end of the slider; the upper half is high
+brightness mode, which automatic brightness uses in sunlight. Anti-flicker (DC dimming) holds the panel at a
+fixed level and darkens the picture instead. [Measurements](../evidence/device-recheck-20261224.md). For the
+refresh rate see [graphics](gaming-graphics.md#refresh-rate-and-colour).
 
 ## Alioth ultrasound proximity
 
-The guarded stock MIUS fix retries its eight-second idle timeout after the flush
-check and mutex unlock, preserving real errors/events. Extraction accepts only
-known stock/patched hashes and is idempotent; inspect extract-files before a new
-dump. Temporary mount tests delivered near/far events (0/5 cm), and the maintainer
-confirmed one call. This does not certify every app/device or require a root mount.
+The F3 has no proximity chip. Xiaomi's MIUS library plays ultrasound through the speaker amplifiers, and the DSP
+answers near or far (0 or 5 cm). TCS3701 is only the light sensor.
 
-[November 2 audit](../evidence/proximity-contract-20261102.md): kernel callback
-lifetime fixed and phone-tested; the separate stock MIUS flush delay remains.
+- Our copy carries one fix: the eight-second idle timeout is retried instead of reported as an error.
+  `device/xiaomi/alioth/mius_poll_fixup.py` accepts only the known stock or patched hash, so check it before
+  using a new dump.
+- One call was confirmed by the maintainer. With the phone flat on a table a hand
+  [never gave near](../evidence/device-recheck-20261224.md#proximity). Do not rely on pocket mode or the check
+  on wake for a phone that lies still.
 
-## HBM brightness recovery — October 9 maintenance
+## Texts and translations
 
-The historical implementation preserves successful MIN/PEAK writes and independent Smooth Display changes across refresh-service recreation. the historical candidate validates/stages regional thermal maps, atomically publishes then restarts mi_thermald; preparation failure retains the active map/daemon. Stock limits remain unchanged. HBM disable keeps a brightness backup on settings failure, reports failure and retries during boot; failed sysfs disable retains enabled state. An off state without a backup never changes brightness. [Source evidence](../state/validation.md#v-source-20261009), [HBM tests](../state/validation.md#v-hbm-recovery).
+English is in `parts/res/values`, translations in `parts/Translations/values-*`. Keep names, placeholders
+(`%1$s`, `%d`) and escaping. When the meaning of an English text changes, remove or replace every
+translation of it: an old translation keeps the false statement alive. Keep translation-only work in its own
+commit. "Gaming" and "No limits" still have their older names in other languages.
 
-## October 10 touch controls
+## Compose
 
-Common The historical implementation routes zero response/sensitivity through the existing Alioth reset helper. FocalTech modes 2/3 accept 1–5, clamp raw zero to 1, and use firmware default 3. Explicit tuning and other-device dispatch are preserved.
+- Use Material 3 `1.5.0-alpha16` from the checkout, no Gradle and no newer runtime.
+- Match Android Settings: its surface colours, grouped rows with 2 dp gaps, pinned toolbar. The page scaffold
+  handles system bars; do not add insets again.
+- Dragging a slider gives a 14 ms double pulse at most every 40 ms (`PartsHaptics.kt`) and respects the
+  system's touch feedback setting.
+- `MediaPlayer` needs its data source before a preferred device or a listener, otherwise it returns `NO_INIT`.
 
-The historical implementation replaces the expert slider with a tuning-mode selector, groups main/fine manual adjustments, and keeps edge protection independent. Off/preset/global-override states hide controls that do not apply. The page queries Alioth HAL ranges, reads the edge default, preserves old integer presets and manual values, and offers per-app reset without changing enable state. Help replaces the unrelated thermal information/search actions on this page. Firmware presets are alternatives to manual tuning, not quality rankings; maximum values are not universally better.
+## Build and test
 
-The global responsiveness setting takes priority; saved per-app tuning is paused until it is disabled. Manual zero restores firmware defaults. Edge zero explicitly disables filtering; a new/reset Alioth profile uses the HAL default (2 in the inspected kernel). The global option changes neither display refresh nor [touch scan rate](../evidence/touch-rate-20261224.md). Host tests do not verify translated/rendered UI.
+```bash
+m XiaomiParts XiaomiPartsUnitTests
+```
 
-[Validation and deployment limits](../state/validation.md#v-device-20261010).
+The unit tests in `parts/tests` compile the real sources with small fakes. To try the app without a new ROM,
+[mount it over the installed one](../operations/device-testing.md#try-one-app-or-overlay). An app installed as an
+update hides the one in the ROM: check `pm path org.lineageos.settings` first.
 
-## Kotlin and Compose migration — October 10
-
-The historical implementation finishes eight feature-scoped commits: shared Compose/utilities, display, global touch polling, speaker, MiSound, refresh modes, thermal/touch/reference, and entry-point/resource cleanup. All source folders are Kotlin; old layouts/preference XML/custom preference views and unused drawables are removed. Keep translated strings/arrays, launcher/tile/profile icons and the cleaning tone. Default DP preferences, package keys, boot/manifest entry points, sysfs/HAL protocols and regional policy tables remain compatible.
-
-Use checkout-provided AndroidX and Soong’s matching Compose compiler (inspected UI 1.12.0-alpha01, Material3 1.5.0-alpha16, Kotlin/Compose compiler 2.2.0); do not introduce Gradle or replace platform modules. Screens refresh hardware-owned state on resume. Row switches and sliders carry accessible semantics. Profile detail formatting uses the non-formatting resource overload when no arguments exist, preserving literal percent text.
-
-[Validation and integration limits](../evidence/device-20261010.md#compose-migration). The initial renamed test app did not establish system-UID/HAL behavior. The subsequent production-app rework is recorded separately below. [Build guard](../operations/android-tooling.md#build-environment) preserves incremental output; a module dry run is not proof of bounded execution.
-
-## Production Compose adaptation — October 10
-
-Parts follows the ROM Settings design: platform surface tokens and variable fonts, compact font-aware toolbars, grouped outer/inner corners, 2 dp row gaps, pill primary switches and check/cross thumbs. Thermal rows separate profile selection from touch actions. Touch keeps presets, manual main/fine controls and independent edge protection. Reference lists use official Material Symbols Rounded on tonal circles and in choice dialogs; Mi Sound presets use matching rounded outlines and EQ spectra; details use padded text and separate CPU panels. Choice radio groups scroll and dismiss on selection or Back. [Verification](../evidence/device-20261010.md#settings-aligned-compose-revision).
-
-Keep Material3 1.5.0-alpha16 and runtime/UI 1.12.0-alpha01. Runtime
-1.13.0-alpha01 APIs need a separately reviewed shared SDK update. This UI
-adaptation changed no shared prebuilts, build configuration or resource IDs.
-
-[Production verification](../evidence/device-20261010.md#production-compose-adaptation) distinguishes staged XiaomiParts-only installation, actual system-UID checks and hardware readback from host fixtures. Reuse isolated compiler/dex tools with temporary outputs; never infer bounded work from a module dry run.
-
-The pinned toolbar, bounded wide-window content and consumed edge/keyboard insets remain. Decorative AGSL/blur headers were retired to match Settings. Slider thumb/track morphs, fine/system expansion springs, discrete values and gesture-end persistence remain. Activities stay explicitly resizable without fixed orientation. Larger-font dialog, landscape and keyboard screenshots were checked on the production app.
-
-Feedback uses amplitude-capable Alioth touch waveforms, 14 ms non-repeating/40 ms throttled, respecting user/view settings with platform fallback. Alioth has no PWLE/envelope capability; VibrationEffect.Builder envelope/preset methods are API 37.2, absent this API-37 checkout. Do not fake capabilities or upgrade shared SDK modules for an app test. Speaker data source must be set before preferred-device/listener requests; native MediaPlayer returns NO_INIT before initialization.
-
-Production is tested through a staged single-app `/data/app` update with UID 1000/Enforcing. That update overrides later ROM base APKs: inspect `pm path` and remove the system-app update through package manager before ROM-base acceptance. Keep screenshots/recordings and raw preferences private; publish sanitized evidence. Original hardware/user settings are restored after tests.
-
-[Sound group/translation evidence](../evidence/evox-native-recovery-20261014.md#device-sound-category).
-
-Review fixes: [Oct 31](../evidence/parts-review-20261031.md) HBM rollback, refresh
-retries, EQ drafts, strings; [Nov 1](../evidence/parts-review-20261101.md) resume.
-
-## November 12 review
-
-[Final contracts/checks](../evidence/parts-full-review-20261112.md): six fixes and scoped module/phone checks.
-[December ROM check](../evidence/daybreak-20261205.md#rom-device-check-december-6-rebuild).
+Older reviews: [November 12](../evidence/parts-full-review-20261112.md),
+[November 1](../evidence/parts-review-20261101.md), [October 31](../evidence/parts-review-20261031.md),
+[Compose move](../evidence/device-20261010.md#compose-migration), [checks](../state/validation.md#v-parts).
