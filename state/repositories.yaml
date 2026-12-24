@@ -18,10 +18,10 @@ repositories:
   commit_links:
     aosp-17: https://github.com/PocoF3Releases/device_xiaomi_sm8250-common/commit/fbfe5a56a01b05211db197fd19b04d807b7c7d09
   local_a17:
-    head: 479d47c93d3fca965cfd2b1c42e4c5efd6dbbc10
+    head: c91ded1caa4e0a0b012a2267eeb35a662cd61b9f
     kind: authored_recovery_overlay
-  observation: The local checkout is aosp-17 plus recovery commits. Only init.recovery.qcom.rc and
-    sepolicy/vendor/recovery.te differ.
+  observation: The local checkout is aosp-17 plus recovery commits (init.recovery.qcom.rc and
+    sepolicy/vendor/recovery.te) and four unpublished commits of December 24.
 - repository: https://github.com/PocoF3Releases/device_xiaomi_alioth
   role: build_source
   source_tree_paths:
@@ -63,9 +63,11 @@ repositories:
     aosp-17: 9fe16814290063452214de174fd3e83912db81d1
   commit_links:
     aosp-17: https://github.com/PocoF3Releases/kernel_xiaomi_sm8250/commit/9fe16814290063452214de174fd3e83912db81d1
-  local_a17: matches_selected_ref
+  local_a17:
+    head: c19f8fb1a790f584bea038be0851c6aec297c6e1
+    kind: unpublished_commits
   observation: 'Canonical base: LineageOS/android_kernel_qcom_sm8250 lineage-20 at 09e2ef5ec889,
-    current on December 24. The live checkout matches aosp-17.'
+    current on December 24. The live checkout is aosp-17 plus three unpublished commits.'
 - repository: https://github.com/PocoF3Releases/.github
   role: organization_profile
   source_tree_paths: []

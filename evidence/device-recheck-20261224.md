@@ -31,16 +31,10 @@ Both have a [switch](user-controls-20261224.md).
 
 ## DC dimming
 
-It holds the panel at level 500 and attenuates the picture in the display processor.
-
-| Fault | Before | Now |
-|---|---|---|
-| Static picture | Jumped to level 500, twice as bright at 241 | Follows at once |
-| Night Light | Each switched the other off | Both work |
-| Curve | 17 to 77 % too bright below level 161 | Within 6 % from level 81 to 362 |
-| Dark shades | Below 0.8 % of the light were lost | Mostly back; black stays black |
-
-At the lowest level it is about 40 % darker. Very low levels stay less accurate than the panel's own dimming. The `flat` panel command is unrelated.
+It attenuates the picture in the display processor instead of dimming the panel. The faults found here were a static
+picture that jumped to twice the light, Night Light switching it off, and a curve that was 17 to 77 % too bright below
+level 161. The first fix lost dark shades; [the evidence for the final one](dc-dimming-20261224.md) replaces the numbers
+that stood here. The `flat` panel command is unrelated.
 
 ## Refresh rate
 

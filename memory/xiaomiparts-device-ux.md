@@ -16,7 +16,6 @@ Paths are below `parts/src/org/lineageos/settings`.
 | Anti-flicker, high brightness, heat dimming, sunlight boost | `display/` | `hbm`, `msm_fb_ea_enable`, `auto_hbm`, `thermal_dimming`, `thermal_hbm_limit` below `/sys/devices/platform/soc/soc:qcom,dsi-display-primary/` |
 | Thermal profiles, per-app and automatic choice | `thermal/ThermalProfiles.kt`, `ThermalService.kt`, `AutomaticProfiles.kt`, `AutomaticSelection.kt` | `/sys/class/thermal/thermal_message/sconfig` |
 | Touch tuning per app | `thermal/TouchControls.kt`, `AliothTouchProfile.kt` | TouchFeature HAL modes 2 to 7 |
-| Touch rate meter | `touchsampling/` | Nothing, it only measures |
 | Refresh rate per app and tile | `refreshrate/` | Android refresh settings |
 | MiSound | `misound/` | the MiSound audio effect |
 | Speaker cleaning | `speaker/` | plays `res/raw/clear_speaker_sound` |
@@ -60,16 +59,18 @@ Warning: `mi_thermald` drops every limit when it cannot decrypt a profile.
 - Storage: `response` and its three neighbours as four comma-separated numbers under the package name; the
   newer modes under `alioth_touch:<package>:<name>`.
 - There is no global tuning. The kernel still has `bump_sample_rate`, a shortcut that sets modes 0, 1, 2, 3 and 7;
-  nothing uses it. Do not add a switch for it again without a measured benefit.
+  nothing uses it. Do not add a switch for it again without a measured benefit. The rate page that remained was
+  removed too: it had nothing to change. To measure the rate, count interrupts.
 - The chip scans at about 366 Hz, and at about 160 Hz while a PC cable is connected. No setting found changes either rate.
   The kernel drops a scan that finds the finger in the same place, so counting events gives too low a rate.
-  Use the usual gap between events, or count interrupts.
+  Use the usual gap between events instead.
 
 ## Display
 
 The kernel follows stock's range of 0 to 8191. Half is 500 nits, the end of the slider; the upper half is high
-brightness mode, which automatic brightness uses in sunlight. Anti-flicker (DC dimming) holds the panel at a
-fixed level and darkens the picture instead. [Measurements](../evidence/device-recheck-20261224.md). For the
+brightness mode, which automatic brightness uses in sunlight. Anti-flicker (DC dimming) darkens the
+picture down to 3/8 before it dims the panel. [Why not further](../evidence/dc-dimming-20261224.md): dark shades vanish.
+Check dark greys and colors at the lowest brightness, not only white. For the
 refresh rate see [graphics](gaming-graphics.md#refresh-rate-and-colour).
 
 ## Alioth ultrasound proximity

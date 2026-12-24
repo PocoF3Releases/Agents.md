@@ -11,23 +11,25 @@ scope. Raw logs, stock dumps, and private device material remain local.
 
 | Record | Scope |
 | --- | --- |
-| [December 24 full recheck](full-recheck-20261224.md) | Every area without hands, harmless messages, traps |
-| [December 24 user controls](user-controls-20261224.md) | Switches for protections, thermal profiles and their temperature formula |
-| [December 24 brightness and system](device-recheck-20261224.md) | Brightness range, heat dimming, DC dimming, proximity, sensors |
-| [December 24 automatic profiles](automatic-profiles-20261224.md) | Order, signals and tests |
-| [December 24 touch rate](touch-rate-20261224.md) | Real scan rate with and without a cable, what the switch does |
-| [December 24 refresh colours](display-refresh-20261224.md) | Colour shift between 60 and 120 Hz, power-off alarm |
-| [December 23 Android check](android-audit-20261223.md) | Audio, video, sensors, neural networks, sleep, known crashes |
+| [December 24 full recheck](full-recheck-20261224.md) | Every area, harmless messages, traps |
+| [December 24 user controls](user-controls-20261224.md) | Switches for protections, thermal profiles, temperature formula |
+| [December 24 DC dimming](dc-dimming-20261224.md) | Lost dark shades, fix, how stock dims |
+| [December 24 reference survey](reference-survey-20261224.md) | `references_code` and stock against ours |
+| [December 24 brightness and system](device-recheck-20261224.md) | Brightness range, heat dimming, proximity, sensors |
+| [December 24 automatic profiles](automatic-profiles-20261224.md) | Order, signals, tests |
+| [December 24 touch rate](touch-rate-20261224.md) | Real scan rate, the removed switch |
+| [December 24 refresh colours](display-refresh-20261224.md) | 60 to 120 Hz colour shift, power-off alarm |
+| [December 23 Android check](android-audit-20261223.md) | Audio, video, sensors, sleep, known crashes |
 | [December 23 components](components-20261223.md) | Speakers, microphones, harmless kernel messages |
-| [December 23 GNSS](gnss-20261223.md) | Antenna paths, settings against stock, no fix indoors |
-| [December 23 Wi-Fi speed](wifi-speed-20261223.md) | Why downloads were slow and the ACK spacing fix |
+| [December 23 GNSS](gnss-20261223.md) | Antenna paths, settings against stock |
+| [December 23 Wi-Fi speed](wifi-speed-20261223.md) | Slow downloads and the ACK spacing fix |
 | [December 23 build](release-smoke-20261223.md), [December 22 build](release-smoke-20261222.md) | Artifact identity and phone checks, USB restart fix |
-| [December 22 merged requests](upstream-prs-20261222.md) | Changes that Evolution X took over |
-| [December 23 charge limits](charge-limits-20261223.md) | Charger, socket and battery ratings against our limits and stock |
-| [December 22 camera, thermal and USB](camera-thermal-usb-20261222.md) | Camera options against the HAL, portrait memory leak, sustained gaming limits, USB source loop |
-| [December 22 frame spikes and checkers](frame-spikes-and-checkers-20261222.md) | Refresh rate switching as the cause of lag, measurements, checker results |
-| [December 22 settings UI review](settings-ui-review-20261222.md) | XiaomiParts and Dolby pages, control checks on a phone, dropped theme |
-| [December 22 Android 17 interface audit](android17-interface-audit-20261222.md) | What Android 17 asks of the kernel and HALs, fixes, forks and open tests |
+| [December 22 merged requests](upstream-prs-20261222.md) | What Evolution X took over |
+| [December 23 charge limits](charge-limits-20261223.md) | Charger, socket and battery ratings against our limits |
+| [December 22 camera, thermal and USB](camera-thermal-usb-20261222.md) | Camera options, portrait memory leak, gaming limits, USB source loop |
+| [December 22 frame spikes and checkers](frame-spikes-and-checkers-20261222.md) | Refresh rate switching as the cause of lag, checker results |
+| [December 22 settings UI review](settings-ui-review-20261222.md) | XiaomiParts and Dolby pages on a phone, dropped theme |
+| [December 22 Android 17 interface audit](android17-interface-audit-20261222.md) | What Android 17 asks of kernel and HALs, fixes, open tests |
 | [December 22 thermal screens, overlays and recorder](thermal-ui-overlay-recorder-20261222.md) | Thermal policy facts, overlay and prop check, restored recorder options |
 | [December 21 audio, camera and boost review](audio-camera-boost-review-20261221.md) | Volume curves, camera boosts, power hints and cpusets against stock |
 | [December 21 reference review and organization check](reference-review-20261221.md) | Fork heads, December 19 build identity, WFD startup trace, touch and speaker calibration contracts |

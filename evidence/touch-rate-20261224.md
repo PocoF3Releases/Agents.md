@@ -18,12 +18,12 @@ were timed with `irq_handler_entry` while a finger slid in circles. No positions
   because it protects against false touches.
 - One bus read takes 0.2 to 0.6 ms, so the phone keeps up with the chip.
 - `input.c` drops a report without changes. An app that counts reports sees 285 to 366 Hz from a steady 366 Hz.
-  The Touch responsiveness page now uses the median gap: 365 to 367 Hz on the same recording.
+  The median gap gives the real rate: 365 to 367 Hz on the same recording.
 
 The switch reaches the chip: `C1` and `C2` go to 1, `9C` to 0, and `90` and `91` change. This survives screen off, a
 game and the home screen. Sliding feels the same: rate, steadiness and share of reported scans do not differ. Taps at
 the edges and light taps were not measured, so no benefit is proven. XiaomiParts sets the same values per app.
 
-The maintainer had the switch removed on the same day. The page with the measured rate stays, and per-app tuning no
-longer waits for a global option. What was saved for the switch is deleted at the next start.
-A wall charger was not tested.
+The maintainer had the switch removed on the same day, then the page that only showed the rate. Per-app touch tuning
+stays and no longer waits for a global option. What was saved for the switch is deleted at the next start.
+A wall charger was not tested. The driver now checks the cable after every wake, it could miss a change during sleep.

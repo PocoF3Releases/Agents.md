@@ -26,8 +26,8 @@ app names that Xiaomi updates online.
 | 2 | A profile that the user gave a visible app, the focused one first | That one |
 | 3 | Camera app | Camera |
 | 4 | Game, also beside another app, during any call, or with its own voice chat or camera | Gaming |
-| 5 | Any app that has the camera open, such as a video call, also in a small window | Camera |
-| 6 | The app that holds the call | Calls; Cool if it is not the phone app and not at the ear |
+| 5 | An app of the camera list that has the camera open, such as a video call, also in a small window | Camera |
+| 6 | An app of the calls list that holds the call | Calls; Cool if it is not the phone app and not at the ear |
 | 7 | Home screen or recent apps | Performance |
 | 8 | Everything else | System profile |
 
@@ -42,8 +42,8 @@ removed when it equals what Android says, or when the app is uninstalled.
 | List | Apps | A switch means |
 |---|---|---|
 | Games | All except launchers | Counts as a game, or not |
-| Camera and video calls | Apps that ask for the camera | May get the profile while they use it |
-| Calls | Apps that ask for the microphone, and phone apps | May get the profile during their own calls |
+| Camera and video calls | Apps that ask for the camera | On for apps with a camera action or a call service |
+| Calls | Apps that ask for the microphone, and phone apps | On for phone apps and apps with a call service (`ConnectionService`) |
 | Home screen | Launchers | Gets the profile, or not |
 
 "Recently applied" shows the last five apps with their profile. It is kept in memory only, because the profile changes
@@ -91,6 +91,12 @@ It has the same file name as two earlier builds of December 24. Installed with `
 first start 39 s. All situations above gave the same profiles again. The app lists, recent profiles, the touch page
 without its switch and all other XiaomiParts and Dolby pages open. No crash, GPU fault or denial of our app. The saved
 state of the removed touch switch was deleted at the first start. Brightness range and automatic HBM work.
+
+## Which apps are switched on
+
+The first version switched on every app that may use the microphone or camera, also music players and banking apps.
+A permission says what an app may do, not what it is for. A second test app without a call service now stays on the
+system profile, also with call audio or an open camera.
 
 ## Not checked
 
