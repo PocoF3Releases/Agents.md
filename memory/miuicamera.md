@@ -1,8 +1,7 @@
 # MiuiCamera — retained integration
 
-The accepted integration and mode limits are retained. The explicit October 24
-hardware recheck added the bounded CamX guard below; it does not reopen speculative
-mode tuning or establish new camera-mode acceptance.
+The integration is finished; reopen it only on request. The last changes are of December 22, see
+[below](#changes-of-december-22).
 
 ## Canonical delivery
 
@@ -10,7 +9,7 @@ mode tuning or establish new camera-mode acceptance.
 
 Both `PocoF3Releases/device_xiaomi_camera:aosp-17` and GitLab `johnmart19/vendor_xiaomi_camera:aosp-17` are required. [The source map](../state/repositories.yaml) owns observed heads. Historical implementation heads remain in the dated evidence; use the source map for current identities.
 
-Use the vendor prebuilt `proprietary/system/priv-app/MiuiCamera/MiuiCamera.apk`, installed under `/system/priv-app/MiuiCamera/`. Accepted APK: **223517496 bytes**, SHA-256 `29609d236d1e78e6839aa5e699f6479b963262b9d1a81d289c7d667068053de4`. It is for ROM platform signing, not a newly signed ordinary user-install APK. MiuiCamera 5.x defines feature/ABI requirements; Alioth stock 4.x is a compatibility reference, not replacement delivery authority.
+Use the vendor prebuilt `proprietary/system/priv-app/MiuiCamera/MiuiCamera.apk`, installed under `/system/priv-app/MiuiCamera/`. Current APK (vendor `03801e9`): **223132180 bytes**, SHA-256 `a491b9b90b852cbb49d5215060e9e2678b66c4a80c9df2c516059f461d4a1b79`. The build signs it with the platform key and stores it differently, so the installed file is larger (255008857 bytes) and has another hash: compare it with `out/`, not with the vendor file. MiuiCamera 5.x defines feature/ABI requirements; Alioth stock 4.x is a compatibility reference, not replacement delivery authority.
 
 ## Final behavior and boundaries
 
@@ -18,11 +17,25 @@ Logical VideoSAT is role 60 / Android camera 4. Do not invent role 62 or confuse
 
 Main 4K30/60 and ultrawide 1080p were accepted. Ultrawide UI 1080p60 measured about 30fps; do not advertise true ultrawide 60fps. Unsupported 0.6x 4K selection is blocked and resolution changes safely restore 1x. The IMX355 pipeline failure showed DSX error 67108866 / MNDS DS16 errors; this is not proof every hypothetical software-upscale pipeline is impossible. [V-CAMERA](../state/validation.md#v-camera) owns the exact six-clip matrix, packaging checks and temporary-install limits.
 
+## Changes of December 22
+
+| Patch in `device/xiaomi/camera/patches` | Effect |
+| --- | --- |
+| `alioth-portrait-session.patch` | Portrait and studio light work. The mod's own "Portrait mode fix" made the HAL reject the session; each retry leaked 60 to 90 MB until Android ran out of memory |
+| `alioth-video-hdr-options.patch` | HLG and Dolby Vision are hidden: the HAL records plain 8-bit BT.709 with them |
+| `alioth-front-1080p60.patch` | 1080p60 on the front camera |
+| `alioth-pro-macro.patch` | Macro lens in Professional photo mode |
+| `alioth-slow-motion-960.patch` | 960 fps recording ends by itself; before it never left recording |
+
+[Tests](../evidence/camera-thermal-usb-20261222.md). Apps other than MiuiCamera see camera 0 and 1. The provider
+lists eight; opening hidden camera 4 with a full-size JPEG stream
+[crashes it once](../evidence/full-recheck-20261224.md#messages-that-look-worse-than-they-are).
+
 ## Retained implementation lessons
 
 Current integration includes runtime/JNI/capability-cache and Xiaomi compatibility work. Preserve native library/partition ABI, permission/SELinux ownership, JPEG utility, ExtraPhoto and cache evidence. CameraX vendor-extension and unused MiSys integrations were removed; do not restore them because old notes mention them. Maintain the existing apktool patch flow in the device tree and ready-to-use APK in the vendor tree, rather than rebuilding from an old decompiled/Stage-1 rollback experiment.
 
-Earlier HEIF notes report direct HeifWriter lifecycle/planar-input fixes and JPEG-versus-HEIF chroma comparisons; those are historical validation, not a fresh acceptance of every current camera mode. Old native audits, failed patches, exact binary identifiers and alternative designs remain intact in [camera history](miuicamera.md) and [dated camera evidence](miuicamera.md). Retrieve only the relevant section for a provenance question. The [closure record](miuicamera.md) supersedes all old continuation plans. Already announced camera changes belong to the release baseline, not the next delta.
+Earlier HEIF notes report direct HeifWriter lifecycle/planar-input fixes and JPEG-versus-HEIF chroma comparisons; those are historical validation, not a fresh acceptance of every current camera mode.
 
 ## Final native and companion packaging
 

@@ -79,11 +79,12 @@ The sensor DSP owns these; Linux I2C listings do not show them.
 | --- | --- | --- |
 | LSM6DSO accelerometer and gyroscope | SPI 164-167, interrupts 122/123 | In use, including uncalibrated streams |
 | AK09918 compass | I2C 160/161 | In use, reported as `ak0991x` |
-| Front light and proximity | I2C 168/169, interrupt 126 | In use, reported as TCS3701. It sits off the main board, so the board schematic does not name it |
+| Front light, colour temperature | I2C 168/169, interrupt 126 | In use, reported as TCS3701. It sits off the main board, so the board schematic does not name it |
+| Proximity | No chip: ultrasound from the speaker amplifiers, one microphone, the audio DSP | In use, reported as "Xiaomi Proximity"; [limits](xiaomiparts-device-ux.md#alioth-ultrasound-proximity) |
 | Rear light BU27030 | I2C 170/171 (unverified) | Registered as a Xiaomi private sensor |
 | SAR SX9325 | I2C 170/171 | Registered as private sensors for radio power |
 
-There is no barometer, hall sensor, heart-rate or under-display fingerprint
+Android lists 62 sensors from the HAL and adds 8 of its own; most are software. There is no barometer, hall sensor, heart-rate or under-display fingerprint
 hardware. Descriptors with such names do not add it.
 
 ## Radios
@@ -100,7 +101,7 @@ hardware. Descriptors with such names do not add it.
 
 Thermal zones for CPU, quiet, PA0, PA1, charger and Wi-Fi match the schematic
 thermistors. `wireless_therm` is on an open pin: never use it for decisions.
-An AIDL Thermal HAL serves two skin readings; `mi_thermald` remains the authority.
+An AIDL Thermal HAL serves one skin reading; `mi_thermald` remains the authority.
 
 ## Present in names only
 
@@ -119,8 +120,7 @@ An AIDL Thermal HAL serves two skin readings; `mi_thermald` remains the authorit
    is a partial charge; do not copy it. The battery ID resistor is on the main board,
    so it never identifies a pack.
    [Ratings, sources and replacement packs](../evidence/charge-limits-20261223.md).
-2. **Leftover nodes.** The unfitted parts above cost no measured power. Removing
-   them is cleanup, and must keep GPIO and regulator users intact.
+2. **Leftover nodes.** The unfitted parts above cost no measured power; removing them is only cleanup.
 3. **Closed: NFC write errors.** The chip sleeps and the driver's retry wakes it. No write
    failed for good. A tag read and a payment are still untested.
 4. **Closed: `PDN failed`.** Once per amplifier while the audio HAL starts, not when playback stops.
@@ -128,9 +128,8 @@ An AIDL Thermal HAL serves two skin readings; `mi_thermald` remains the authorit
    fingerprint. The Bluetooth controller reports no LE Audio.
 6. **6 GHz Wi-Fi is half declared.** One antenna is labelled `WIFI_6E` and the driver
    is built with 6 GHz, but client support (`config_wifi6ghzSupport`) is false while
-   the hotspot flag (`config_wifiSoftap6ghzSupported`) is true. Stock overlays do the
-   same. Enabling the client needs a 6 GHz access point, firmware band support and
-   a permitted region; do not flip it from the schematic label alone.
+   the hotspot flag (`config_wifiSoftap6ghzSupported`) is true, as on stock. Enabling the
+   client needs a 6 GHz access point, firmware support and a permitted region.
 
 ## Repeat the check
 

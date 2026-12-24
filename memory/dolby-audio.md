@@ -1,10 +1,10 @@
-# Dolby and AC-4
+# Dolby, MiSound and AC-4
 
 ## Scope and ownership
 
 ![Audio stack](../.github/assets/audio-stack.svg)
 
-Alioth uses legacy Audio HAL 6.0/DAX3: `libhwdap.so`, `libswgamedap.so` and `libswvqe.so`. Audible processing needs a listening check. Spatializer and donor Codec2 support remain unverified.
+Alioth uses legacy Audio HAL 6.0/DAX3: `libhwdap.so`, `libswgamedap.so` and `libswvqe.so`. Both speakers use the Cirrus amplifiers' own protection. Audible processing needs a listening check. Spatializer and donor Codec2 support remain unverified.
 
 Owners: `hardware/xiaomi/dolby` app/UI/DMS policy; frameworks/av native lifecycle, flags and transport; device configuration platform opt-ins. [Source heads](../state/repositories.yaml).
 
@@ -38,8 +38,8 @@ legacy DAP and AC-4 opt-ins. [UI validation](../state/validation.md#v-ui).
 
 ## Audio HAL VNDK paths
 
-The stock 32-bit VNDK directory contains regular OMX/foundation/xlog files.
-Shipped AC-4/DDP/plugin libraries use rewritten `libstagefright_foundation-v33.so`;
+Our `/vendor/lib/vndk` contains `libstagefright_omx.so` (a link made by `dolby_ac4_omx_legacy_path`) and
+`libxlog.so`; stock also has a foundation library there, which we do not need. Shipped AC-4/DDP/plugin libraries use rewritten `libstagefright_foundation-v33.so`;
 current vendor OMX uses current foundation by basename. `libxlog.so` is already
 packaged at `vendor/lib/vndk/libxlog.so`, referenced by audio and sound-trigger
 HALs. No evidence justified additional foundation or 64-bit VNDK symlinks.
@@ -53,16 +53,18 @@ do not prove active-route failure. External/hotword paths need actual endpoints.
 
 `external/tinycompress:lineage-24.0` restores full-buffer blocking capture reads
 required by the legacy HAL, consumes POLLIN-ready data and accumulates short
-reads. The correction terminates on backend EOF and clears poll state. Audio HAL
-links libtinycompress. Recorded host sanitizer and ARM/ARM64 executable/compiler
-checks passed; that earlier check did not establish installed inclusion. The
-[October 25 recording audit](../evidence/recording-voice-20261025.md) now confirms
-the then-original installed/build library match. A later
-[short-read recovery fix](../evidence/voice-message-recovery-20261025.md) was
-temporarily tested and the original phone libraries restored; the new build
-artifact requires a ROM rebuild. This is not proof
+reads. It terminates on backend EOF and clears poll state, and includes the
+[short-read recovery fix](../evidence/voice-message-recovery-20261025.md). This is not proof
 all Telegram/WhatsApp voice-message failures are fixed. Source identity and
 cross-repository grouping: [audit](../state/changelog-audit.md).
+
+## Speakers and microphones
+
+Two different speakers, not a matched pair: loudspeaker about 850 Hz, earpiece about 575 Hz resonance; below about
+130 Hz nothing useful arrives. The amplifiers limit the movement, so a louder file does not help there.
+Playback works in silence at 44.1, 48 and 96 kHz without dropouts; seven recording sources deliver.
+[Measurements](../evidence/components-20261223.md#speakers). Leave Qualcomm's WSA speaker feature off: Alioth has
+Cirrus amplifiers. In Dolby, 3D surround and Hearing adjustment only work with headphones.
 
 ## Legacy output callback ABI
 
@@ -106,11 +108,6 @@ MiSound recovery with an identical final tree and fresh phone acceptance. It
 indexes audio plugin/codec/DSP coverage and restores the exact stock FCSAM
 parameter file after isolated 32-bit initialization reproduced the missing-file
 failure. Private ABI and firmware/tuning limitations remain explicit.
-
-The [installed-rebuild smoke test](../evidence/release-smoke-20261025.md) confirms
-the accepted Parts/Dolby APK hashes and FCSAM payload on the newly installed ROM,
-with preserved saved Off state and communication/route checks. Earlier records
-of temporary deployment remain historical; this is a short installed-build check.
 
 ## Framework follow-up checkpoint
 

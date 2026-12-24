@@ -60,7 +60,8 @@ are not full ROM acceptance or proof that replacement-battery boot is fixed.
 is not runtime compatibility. Turnip shell success is not app selection. Myron
 frame insertion uses Novatek hardware/services absent from the inspected Alioth
 dump; it is not a device-tree toggle. No accepted generic FPS/unlocked-120fps,
-Unity/Unreal, frame-generation or WAN-speed fix exists. Experiments remain parked.
+Unity/Unreal or frame-generation fix exists. Experiments remain parked. Wi-Fi downloads did get a
+[measured fix](../evidence/wifi-speed-20261223.md) in the kernel.
 
 ## Evidence and future records
 

@@ -5,7 +5,7 @@ HyperOS palette/strengths; eight primitives use stock slices and SineTrack-model
 envelopes. [Nov 5 comparison/tests](../evidence/haptics/2026-11-05.md): eight installed
 haptic artifacts match the build; 15 selected VTS checks and 20 callback
 sequences pass enforcing. Removed only the clock fallback's 125 ms initial
-silence; its 30 ms pulse is retained, build-tested but not installed.
+silence; its 30 ms pulse is retained.
 [Nov 1 RE](../evidence/haptics/2026-11-01.md);
 [Nov 2 contract gap](../evidence/haptics/2026-11-02.md): scale-zero composition
 remains silent; no calibrated minimum or human acceptance. Preserve positive
@@ -15,6 +15,7 @@ scales; Pixel drive values are not transferable. [V-HAPTICS](../state/validation
 
 ![Haptic signal path](../.github/assets/haptics-path.svg)
 
+Recheck of December 24: the installed HAL reports these effects, primitives and capabilities.
 Current heads: [source map](../state/repositories.yaml). Code:
 `hardware/xiaomi:cnb/vibrator/aw8697/`, Alioth's stock driver under
 `kernel/xiaomi/sm8250:aosp-17/drivers/input/misc/aw8697_haptic/`, and device/common
@@ -140,8 +141,7 @@ xiaomi-alioth-richtap-render LIBRARY EVENTS.bin OUTPUT.bin [--he1]
 Binder extension, loops and live parameter updates are absent. The production
 HAL plays its packaged PCM; AAC rendering still runs separately. Do not claim
 full SDK compatibility or expose an unsupported RichTap version. Upstream
-reference: [RichTapCoreForAndroidT](https://github.com/richtap-haptics/RichTapCoreForAndroidT)
-at the historical candidate.
+reference: [RichTapCoreForAndroidT](https://github.com/richtap-haptics/RichTapCoreForAndroidT).
 
 ## Validation and continuation
 

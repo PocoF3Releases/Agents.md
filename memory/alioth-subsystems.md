@@ -38,15 +38,15 @@ This is discovery guidance, not permission to build, flash or alter a device.
 - P9415/LN8282/RX1619 client nodes existed without driver bindings. Their DTS/sysfs
   names do not establish working wireless charging.
 - Registered sensors include LSM6DSO, AK0991x, TCS3701, BU27030 and SX932x families,
-  plus Xiaomi proximity. The 70 descriptors include wakeup/virtual/algorithm
-  variants; they are not 70 physical chips. FOD/knuckle descriptors do not prove
+  plus Xiaomi's ultrasound proximity. The HAL lists 62 and Android adds 8; most are
+  wakeup, virtual or algorithm variants, not chips. FOD/knuckle descriptors do not prove
   UDFPS or a corresponding user feature.
 - Generic wired/HDMI audio ports, FM blobs and LPA interfaces do not establish a
   physical 3.5 mm jack, HDMI output, FM receiver or eSIM. Declared codecs/NN/DRM
   backends do not establish certification or successful execution.
 - Charging control selects `input_suspend`; true battery/charger bypass is
-  explicitly disabled. A `thermal-nolimits.conf` file is not a protection bypass
-  authorization. Keep thermal protection enabled.
+  explicitly disabled. "No limits" in XiaomiParts selects `thermal-nolimits.conf`,
+  which still slows the phone at 51 degrees; the chip's own protection always stays.
 - Unidentified replacement packs (`K11A_custom`) can read far below real
   temperature; the kernel floors reported temperature with board thermistors.
   [Measurement and fix](../evidence/battery-thermistor-20261031.md).

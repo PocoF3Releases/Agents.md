@@ -81,7 +81,7 @@ candidate commits. Patch baselines:
    checkout. Preserve upstream authorship. Original final recovery replay matched
    the built Git tree; repeat that comparison when replacing patches.
 2. Use the tracked Android 17 kernel artifacts in `prebuilt/`: `Image`,
-   `dtbs/alioth.dtb`, `dtbo.img`, with provenance/SHA256SUMS. Recorded tested kernel: the historical candidate,
+   `dtbs/alioth.dtb`, `dtbo.img`, with provenance/SHA256SUMS. Recorded tested kernel: a revision that is no longer published,
    Linux 4.19.325-cip136-st20. Recheck kernel compatibility when updating it.
 3. Build only when requested, using user target and checkout tools:
 
