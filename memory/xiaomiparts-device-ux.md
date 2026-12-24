@@ -44,7 +44,7 @@ Common The historical implementation routes zero response/sensitivity through th
 
 The historical implementation replaces the expert slider with a tuning-mode selector, groups main/fine manual adjustments, and keeps edge protection independent. Off/preset/global-override states hide controls that do not apply. The page queries Alioth HAL ranges, reads the edge default, preserves old integer presets and manual values, and offers per-app reset without changing enable state. Help replaces the unrelated thermal information/search actions on this page. Firmware presets are alternatives to manual tuning, not quality rankings; maximum values are not universally better.
 
-The global responsiveness setting takes priority; saved per-app tuning is paused until it is disabled. Manual zero restores firmware defaults. Edge zero explicitly disables filtering; a new/reset Alioth profile uses the HAL default (2 in the inspected kernel). The global option does not change display refresh rate. New strings use Android resource fallback; retained locale files are untouched. Host tests do not verify translated/rendered UI.
+The global responsiveness setting takes priority; saved per-app tuning is paused until it is disabled. Manual zero restores firmware defaults. Edge zero explicitly disables filtering; a new/reset Alioth profile uses the HAL default (2 in the inspected kernel). The global option changes neither display refresh nor [touch scan rate](../evidence/touch-rate-20261224.md). Host tests do not verify translated/rendered UI.
 
 [Validation and deployment limits](../state/validation.md#v-device-20261010).
 
