@@ -52,6 +52,14 @@ The rest of the table was not repeated.
 stock. It polls while a charger is present, and USB was only switched off in software. Standby with the cable out
 was not measured and should be better.
 
+## Battery statistics on a cable
+
+They look wrong while the phone is plugged in, and are not. Android counts the screen only on battery, but still counts
+camera and processor, so one minute of camera was 39 % of the list. On battery (`dumpsys battery unplug`) 34 s of a dim
+screen gave 0.99 mAh, our profile predicts 1.06. The power profile equals stock's `FrameworksResTarget.apk`, plus the
+3.19 GHz step, Bluetooth and modem values that stock leaves out. `dumpsys battery unplug` at a full battery starts new
+statistics; `dumpsys battery reset` ends the simulation. A day on battery was not compared with the real drain.
+
 ## Small text leftovers
 
 Translations of the thermal profiles "Gaming" and "No limits" still use the older names ("Sustained gaming",

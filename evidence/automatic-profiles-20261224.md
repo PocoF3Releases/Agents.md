@@ -33,6 +33,21 @@ app names that Xiaomi updates online.
 Small picture-in-picture windows only count for the camera. A system profile other than Balanced pauses all of
 this, and the page says so. The user can choose the profile of each situation.
 
+## Which apps take part
+
+The button beside each situation opens its app list. A choice is kept as `thermal_automatic_<situation>:<package>` and
+removed when it equals what Android says, or when the app is uninstalled.
+
+| List | Apps | A switch means |
+|---|---|---|
+| Games | All except launchers | Counts as a game, or not |
+| Camera and video calls | Apps that ask for the camera | May get the profile while they use it |
+| Calls | Apps that ask for the microphone, and phone apps | May get the profile during their own calls |
+| Home screen | Launchers | Gets the profile, or not |
+
+"Recently applied" shows the last five apps with their profile. It is kept in memory only, because the profile changes
+as soon as this page is opened.
+
 `AutomaticProfiles.kt` asks Android instead of keeping lists:
 
 - Visible apps: `getTasks` with `isVisible`; it is false behind the lock screen.
@@ -64,7 +79,8 @@ mode was read at each step.
 | Game in split screen beside another app | 20 |
 | Cool chosen for the home screen; Performance as system profile | 19; 30 everywhere |
 
-45 unit tests pass, 14 of them for these rules.
+A game, the camera app and the launcher lost their profile when switched off and got it back; Settings switched on as
+a game got Gaming. 48 unit tests pass, 17 of them for these rules.
 
 ## Not checked
 
@@ -76,4 +92,5 @@ battery use, and the effect of Performance on the home screen. The calls came fr
 - `isVisible` of a task is false during animations. Do not drop a profile right away.
 - Unlocking reports no task change. `ACTION_USER_PRESENT` is needed.
 - `am start` does not count as use: the screen times out during a long test.
+- `uiautomator` also finds the text typed into the search field. Search for a part of the name.
 - Check that a simulated call exists (`Actual mode` in `dumpsys audio`) before trusting a result.
