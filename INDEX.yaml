@@ -1,5 +1,5 @@
 schema_version: 1
-last_refreshed: '2026-12-21'
+last_refreshed: '2026-12-24'
 entrypoints:
   rules: AGENTS.md
   current_state: CURRENT_STATE.md
@@ -37,6 +37,12 @@ subsystems:
     memory: operations/stock-firmware.md
     keywords: [miui, miui/out, hyperos, dumprx, stock firmware, extraction, partition, dtbo, stock blobs, stock artifact]
     source_paths: [vendor/xiaomi/alioth, vendor/xiaomi/sm8250-common]
+  device_testing:
+    title: Build, install and test on the phone
+    status: maintained
+    memory: operations/device-testing.md
+    keywords: [install, ota, update_engine, slot, device test, bind mount, unit test, test trap, magisk, fastboot boot]
+    source_paths: [device/xiaomi/sm8250-common]
   reverse_engineering:
     title: Correlate shipped artifacts with historical and active source
     status: maintained
@@ -316,14 +322,14 @@ subsystems:
     - update docs
     - privacy
   guidance:
-    title: GPT-6.2 Sol and Claude Opus 5.5 shared workflow
+    title: GPT-6.2 Sol and Claude Opus 5.6 shared workflow
     status: maintained
     memory: references/agent-guidance.md
     keywords:
     - gpt-6.2-sol
-    - claude-opus-5-5
-    - claude opus 5.5
-    - opus 5.5
+    - claude-opus-5-6
+    - claude opus 5.6
+    - opus 5.6
     - anthropic
     - gpt-6.2
     - sol

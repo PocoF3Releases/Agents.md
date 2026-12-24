@@ -14,7 +14,7 @@ Done when: <behavior/artifact/checks>. Distinguish saved evidence from new check
 [Rules](AGENTS.md) → [Current state and topics](CURRENT_STATE.md) → relevant record.
 Fetch linked content when needed; links do not preload documents or grant access.
 Use the [shared workflow](references/agent-guidance.md) with GPT-6.2 Sol in
-Codex or Claude Opus 5.5 in Claude Code. For Claude, use the thin
+Codex or Claude Opus 5.6 in Claude Code. For Claude, use the thin
 [CLAUDE.md](CLAUDE.md) entrypoint and [WSL setup](operations/claude-code.md).
 See [first-chat setup](operations/first-chat.md) for the optional AOSP skill.
 
@@ -32,6 +32,7 @@ See [first-chat setup](operations/first-chat.md) for the optional AOSP skill.
 | Build and recovery | [Native recovery](operations/framework-manifest.md) · [Alioth PBRP](memory/pbrp-recovery.md) · [Validation](state/validation.md) |
 | Project history | [Timeline](memory/project-history.md) · [Retained decisions](memory/final-investigations.md) |
 | Device subsystems | [XiaomiParts](memory/xiaomiparts-device-ux.md) · [Audio](memory/dolby-audio.md) · [Haptics](memory/haptics.md) · [Camera](memory/miuicamera.md) · [Graphics](memory/gaming-graphics.md) · [Kernel and platform](memory/kernel-frameworks.md) |
+| Build, install and test | [On the phone](operations/device-testing.md) |
 | Tools and handoff | [Android tools and host](operations/android-tooling.md) · [Windows reinstall](operations/workstation-recovery.md) · [Continuity](operations/continuity.md) |
 | Maintain the workhub | [Edit topics and verify changes](operations/maintenance.md) |
 
