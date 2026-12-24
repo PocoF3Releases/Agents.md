@@ -1,5 +1,5 @@
 schema_version: 4
-observed: '2026-12-23'
+observed: '2026-12-24'
 history_rework: evidence/history-rework-20261122.md
 scope: Current ROM/recovery repositories and maintained tools. Historical PBRP snapshots stay in their
   topic/evidence, not this active source ledger.
@@ -14,25 +14,25 @@ repositories:
   - device/xiaomi/sm8250-common
   selected_ref: aosp-17
   refs:
-    aosp-17: 1aaa8e4173f5573eaaf2d58ae635e399de282529
+    aosp-17: 3e35b2ae41043060c8cf68da21adcdff84881d60
   commit_links:
-    aosp-17: https://github.com/PocoF3Releases/device_xiaomi_sm8250-common/commit/1aaa8e4173f5573eaaf2d58ae635e399de282529
+    aosp-17: https://github.com/PocoF3Releases/device_xiaomi_sm8250-common/commit/3e35b2ae41043060c8cf68da21adcdff84881d60
   local_a17:
-    head: 7fc0b2020e8f9ca59d0342c0ef37ecc047101258
+    head: 441f5600e6c37ad7d44d645e051f6f508abe65b1
     kind: authored_recovery_overlay
-  observation: The local checkout is aosp-17 plus the two recovery overlay commits that the android_bootable_recovery
-    integration runner applied after the 2026-12-19 resync.
+  observation: The local checkout is aosp-17 plus recovery commits. Only init.recovery.qcom.rc and
+    sepolicy/vendor/recovery.te differ.
 - repository: https://github.com/PocoF3Releases/device_xiaomi_alioth
   role: build_source
   source_tree_paths:
   - device/xiaomi/alioth
   selected_ref: aosp-17
   refs:
-    aosp-17: c3fb3ed587d0fdf01606e1cdd99a06621f2ed7dd
+    aosp-17: dfa26c5a40007ca669460f6c33b5311ef8d83bab
   commit_links:
-    aosp-17: https://github.com/PocoF3Releases/device_xiaomi_alioth/commit/c3fb3ed587d0fdf01606e1cdd99a06621f2ed7dd
+    aosp-17: https://github.com/PocoF3Releases/device_xiaomi_alioth/commit/dfa26c5a40007ca669460f6c33b5311ef8d83bab
   local_a17:
-    head: 76b6a0a3d8742dd619f769f5b962756b48962f8c
+    head: dafddb1b1740b2cc0321c25a12d5f980f50d0d26
     kind: authored_recovery_overlay
 - repository: https://github.com/PocoF3Releases/vendor_xiaomi_alioth
   role: build_source
@@ -60,38 +60,37 @@ repositories:
   - kernel/xiaomi/sm8250
   selected_ref: aosp-17
   refs:
-    aosp-17: 70b2e2c8e3f9a6cae7812e27fa1ab28b39ec34f6
+    aosp-17: 9fe16814290063452214de174fd3e83912db81d1
   commit_links:
-    aosp-17: https://github.com/PocoF3Releases/kernel_xiaomi_sm8250/commit/70b2e2c8e3f9a6cae7812e27fa1ab28b39ec34f6
+    aosp-17: https://github.com/PocoF3Releases/kernel_xiaomi_sm8250/commit/9fe16814290063452214de174fd3e83912db81d1
   local_a17: matches_selected_ref
-  observation: 'Canonical base: LineageOS/android_kernel_qcom_sm8250 lineage-20 at 09e2ef5ec889
-    as verified December 19. Source identity is separate from dated device acceptance; the Dec 5 Daybreak
-    rounds and the flashed e1066fe build are in evidence/daybreak-20261205.md. The live checkout matches aosp-17.'
+  observation: 'Canonical base: LineageOS/android_kernel_qcom_sm8250 lineage-20 at 09e2ef5ec889,
+    current on December 24. The live checkout matches aosp-17.'
 - repository: https://github.com/PocoF3Releases/.github
   role: organization_profile
   source_tree_paths: []
   selected_ref: main
   refs:
-    main: 3f9c7e9c7296fea5e02dfd2a876384b43a543334
+    main: ce9b7525c294f0b84f200c6ecc5fd5fe20bad01e
   commit_links:
-    main: https://github.com/PocoF3Releases/.github/commit/3f9c7e9c7296fea5e02dfd2a876384b43a543334
+    main: https://github.com/PocoF3Releases/.github/commit/ce9b7525c294f0b84f200c6ecc5fd5fe20bad01e
 - repository: https://github.com/PocoF3Releases/references_code
   role: reference
   source_tree_paths: []
   selected_ref: main
   refs:
-    main: fc440596619007b9f818a2039d0ea496910f01b8
+    main: e5d17e225d73a1421bef9fdb6a2e1e755989e5d1
   commit_links:
-    main: https://github.com/PocoF3Releases/references_code/commit/fc440596619007b9f818a2039d0ea496910f01b8
+    main: https://github.com/PocoF3Releases/references_code/commit/e5d17e225d73a1421bef9fdb6a2e1e755989e5d1
 - repository: https://github.com/PocoF3Releases/hardware_xiaomi
   role: build_source
   source_tree_paths:
   - hardware/xiaomi
   selected_ref: cnb
   refs:
-    cnb: 08f969675ba4f020b4222e2f8d54cfb76605266b
+    cnb: c5405ee168f93cd2254f539b611a54d9c85b2219
   commit_links:
-    cnb: https://github.com/PocoF3Releases/hardware_xiaomi/commit/08f969675ba4f020b4222e2f8d54cfb76605266b
+    cnb: https://github.com/PocoF3Releases/hardware_xiaomi/commit/c5405ee168f93cd2254f539b611a54d9c85b2219
   local_a17: matches_selected_ref
 - repository: https://github.com/PocoF3Releases/device_xiaomi_camera
   role: build_source
@@ -211,9 +210,9 @@ repositories:
   source_tree_paths: []
   selected_ref: main
   refs:
-    main: 1367d6019cd8025952040a4977ab1a335d8d87af
+    main: c940b2e39840d8ec2936271d4762750a2cdc4bbe
   commit_links:
-    main: https://github.com/johnmart19/repoindex/commit/1367d6019cd8025952040a4977ab1a335d8d87af
+    main: https://github.com/johnmart19/repoindex/commit/c940b2e39840d8ec2936271d4762750a2cdc4bbe
   observation: Remote tool source only; installed tool and historical index data were not revalidated.
 - repository: https://github.com/PocoF3Releases/external_tinycompress
   role: build_source
@@ -250,7 +249,7 @@ repositories:
 workspace:
   android17_root: ~/evo
   recovery_workflow: operations/framework-manifest.md
-  local_overlays: The December 21 checkout applies the optional recovery patch series over the published ROM sources.
+  local_overlays: The checkout applies the optional recovery patch series over the published ROM sources.
 verification:
   scope: Published source heads, local recovery replay, and the Alioth user build graph.
   evidence: evidence/source-refresh-20261221.md

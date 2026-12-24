@@ -1,4 +1,6 @@
-# Android 17 integration checkpoint
+# Android 17 integration checkpoint of November 13
+
+**Historical.** It shows what was integrated and what was removed by then.
 
 This checkpoint summarizes the [November 13, 2026 source and host verification](../evidence/source-refresh-20261113.md).
 Start with [current state](../CURRENT_STATE.md) for later changes. The
@@ -53,8 +55,8 @@ every image target or every storage scheme. The November 13 source refresh added
 ROM build, flash, CTS/VTS, acoustic/headset, car-projection or physical accessory
 certification. Source branch heads do not identify the installed build.
 
-Display color mismatch, haptics scale-zero/physical calibration and untested
-peripheral paths remain in their topic owners. Do not enable torch intensity,
+The display colour difference is [measured and cannot be corrected](../memory/gaming-graphics.md#refresh-rate-and-colour);
+haptics calibration and untested peripheral paths remain in their topic owners. Do not enable torch intensity,
 platform spatializer/head tracking, battery bypass, unsupported panel modes or
 other speculative features from these notes alone. No new feature is promised or
 scheduled; paused/restricted investigations stay paused until properly resumed.

@@ -1,6 +1,6 @@
 # Retained implementation commits
 
-Use these anchors to find active implementations. The December 19 check verified
+Use these anchors to find active implementations. The December 19 and 24 checks verified
 each linked commit as an ancestor of the relevant published branch tip.
 The [source ledger](repositories.yaml) owns exact heads, and
 [validation](validation.md) owns build and device acceptance. Archived IDs remain
@@ -23,8 +23,12 @@ available in the [superseded index](../evidence/implementation-links-superseded-
 | AW8697 Alioth integration | [745374b](https://github.com/PocoF3Releases/device_xiaomi_alioth/commit/745374b36d5eae9b4cbe827f4869a4dbe7ae3aec) | [Owner](../memory/haptics.md) |
 | Stock-backed vendor haptic data | [dd6f2a5](https://github.com/PocoF3Releases/vendor_xiaomi_alioth/commit/dd6f2a5922c5871418727efbf6f1d9c07ff22663) | [Owner](../operations/stock-firmware.md) |
 | FocalTech touch programming and display resume | [57e2716](https://github.com/PocoF3Releases/kernel_xiaomi_sm8250/commit/57e2716f4ef6d344d8819e7a491c433c6adba753) · [dfe9fd0](https://github.com/PocoF3Releases/kernel_xiaomi_sm8250/commit/dfe9fd0714bde31df8e3b203cfd768e3479649a6) | [Owner](../memory/kernel-frameworks.md) |
-| USB gadget proxy recovery | [41f9400](https://github.com/PocoF3Releases/frameworks_base/commit/41f9400eecbfbdb3f987c1b5c1bb26e231b6c065) | [Owner](../memory/kernel-frameworks.md) |
+| USB gadget proxy recovery | [af47788](https://github.com/PocoF3Releases/frameworks_base/commit/af47788aff4428658fdd24054492250c0ad4bf34) by way of Evolution X | [Owner](../evidence/upstream-prs-20261222.md) |
 | USB service configfs recovery | [0fccf8c](https://github.com/PocoF3Releases/vendor_qcom_opensource_usb/commit/0fccf8c19fbedc597a079de76b21b75425ed9f52) | [Owner](../memory/kernel-frameworks.md) |
+| Wi-Fi download speed | [ae76f2d](https://github.com/PocoF3Releases/kernel_xiaomi_sm8250/commit/ae76f2dd2ecb4ef20277bf091808512311fb75bb) · [a2bb18c](https://github.com/PocoF3Releases/kernel_xiaomi_sm8250/commit/a2bb18c10c0664c05ebd0090a256b6fb9be0262c) | [Owner](../evidence/wifi-speed-20261223.md) |
+| Stock brightness range, DC dimming, display choices | [7afea09](https://github.com/PocoF3Releases/kernel_xiaomi_sm8250/commit/7afea091e081301728f2a553f3d3cac1b0c299d1) · [f5fb4cc](https://github.com/PocoF3Releases/kernel_xiaomi_sm8250/commit/f5fb4cca2f00df156603edeaac0d8fca12f3855a) · [9fe1681](https://github.com/PocoF3Releases/kernel_xiaomi_sm8250/commit/9fe16814290063452214de174fd3e83912db81d1) | [Owner](../evidence/device-recheck-20261224.md) |
+| Display protections, thermal profiles, power-off alarm | [766c2d2](https://github.com/PocoF3Releases/device_xiaomi_sm8250-common/commit/766c2d2e6519d7f060a91419cfd8d6dcb38181ce) · [b4bbedb](https://github.com/PocoF3Releases/device_xiaomi_sm8250-common/commit/b4bbedbe3d95c2000f869a8b203fff1cf6dfc9cd) · [e371910](https://github.com/PocoF3Releases/device_xiaomi_sm8250-common/commit/e3719100d139f88b9b3a5e05c3e939c675703f30) | [Owner](../evidence/user-controls-20261224.md) |
+| Touch rate meter and switch text | [3e35b2a](https://github.com/PocoF3Releases/device_xiaomi_sm8250-common/commit/3e35b2ae41043060c8cf68da21adcdff84881d60) | [Owner](../evidence/touch-rate-20261224.md) |
 | Enhanced native recovery and integration series | [3e7d111](https://github.com/PocoF3Releases/android_bootable_recovery/commit/3e7d11112a5825d2f16b2274340dbf5ed41af6bd) · [0667a9a](https://github.com/PocoF3Releases/android_bootable_recovery/commit/0667a9aaafef21885ef2c12a3cab3533e7b04571) · [23c2a2d](https://github.com/PocoF3Releases/android_bootable_recovery/commit/23c2a2d9363d74e344858dd2b9921f91ec726492) · [cfa42e6](https://github.com/PocoF3Releases/android_bootable_recovery/commit/cfa42e643ae0ecab6ab00c81c9a510cbd8d53c28) | [Owner](../operations/framework-manifest.md#recovery-overlay) |
 
 When a tip changes, verify any updated anchor against its owning branch and

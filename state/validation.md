@@ -67,7 +67,7 @@ or all features.
 
 ## V-NFC
 
-**2026-09-22 — recorded build/device validation.** SNxxx queue fix the recorded candidate
+**2026-09-22 — recorded build/device validation.** The SNxxx queue fix
 removed the repeated bad-message loop from new boot/camera captures (earlier
 capture ~183784 matches). Not all NFC transactions/HALs. [Record](../memory/kernel-frameworks.md).
 
@@ -84,8 +84,7 @@ latest haptics kernel identity is in V-HAPTICS. [Full scope](../memory/kernel-fr
 ## V-MEMINFO
 
 **2026-09-24 — user-confirmed symptom resolution.** Optional DMA-BUF iterator
-log spam resolved at recorded the recorded candidate. No missing kernel accounting backend
-was added. The correction is provided by an upstream dependency; it is not a maintained fork.
+log spam resolved by an upstream dependency, not by a fork.
 [Classification](releases.md).
 
 ## V-DOLBY
@@ -128,6 +127,13 @@ are local documentation checks, not live-model, API-cost or device tests.
 **2026-09-30 — inventory only:** refs/tools inspected. No Windows reinstall,
 WSL export/import, credential recovery or ROM build. Backups need restore testing.
 
+## V-DEVICE-20261224
+
+**2026-12-24, device-tested on the installed build.** [Full recheck](../evidence/full-recheck-20261224.md):
+start, sleep, display, touch, thermal, silent audio, cameras, radios, sensors and every usable switch.
+[Brightness, DC dimming](../evidence/device-recheck-20261224.md) · [touch rate](../evidence/touch-rate-20261224.md) ·
+[controls](../evidence/user-controls-20261224.md). Hand tests, fast charging and a position fix are open.
+
 ## Availability
 
 Only sanitized evidence is bundled; raw diagnostics/private backups are not.
@@ -146,16 +152,13 @@ Current repairs are V-PBRP-20261009; branch HEAD differs from October 7 assets.
 ## V-CHANGELOG
 
 **2026-10-09 — source/host checked.** All 19 organization repositories and 16
-custom ROM inputs reviewed; selected heads matched, tracked trees clean at audit.
-Product/library gates, companion controls and canonical camera APK hash checked.
-Full/short posts fit Telegram limits. [Audit](changelog-audit.md) owns details.
-No new device test.
+custom ROM inputs reviewed. [Audit](changelog-audit.md); no device test.
 
 ## V-HBM-RECOVERY
 
 **2026-10-09 — host only.** Actual display utility compiled with JDK21/Android stubs;
 failure, retry, disable and no-backup cases pass. Baseline reproduced false success.
-No APK/device or out access. [Behavior](../memory/xiaomiparts-device-ux.md#hbm-brightness-recovery--october-9-maintenance).
+No APK/device or out access. [Behavior](../memory/xiaomiparts-device-ux.md#display).
 
 ## V-PBRP-20261009
 
