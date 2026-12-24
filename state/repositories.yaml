@@ -98,9 +98,9 @@ repositories:
   - device/xiaomi/camera
   selected_ref: aosp-17
   refs:
-    aosp-17: 3f8917576e51c17df354c7f94ee3af94531bdeaa
+    aosp-17: 7029731e8d633f452851afdb04b05600b5a62122
   commit_links:
-    aosp-17: https://github.com/PocoF3Releases/device_xiaomi_camera/commit/3f8917576e51c17df354c7f94ee3af94531bdeaa
+    aosp-17: https://github.com/PocoF3Releases/device_xiaomi_camera/commit/7029731e8d633f452851afdb04b05600b5a62122
   local_a17: matches_selected_ref
 - repository: https://github.com/PocoF3Releases/frameworks_av
   role: build_source
