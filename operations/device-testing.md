@@ -33,6 +33,9 @@ Mount the new file over the installed one. It is gone after a restart and change
 3. `su -mm -c 'mount --bind <file> <installed path>'`. Without `-mm` only the root shell sees the mount.
 4. Compare the hash of the installed path, then stop the app's process.
 
+Android read the app's manifest at start. A new or renamed page is unknown until the ROM contains it, and other
+pages can show wrong names in Settings, because resource numbers moved. Restart when you are done.
+
 A vendor service does not start from a `nosuid` data mount; use a small `tmpfs` that allows execution.
 
 ## Try a kernel
@@ -79,6 +82,9 @@ fingerprint, NFC tags, touch gestures, vibration strength, daylight photos, GPS 
 | Listeners in the `shell` user get no satellites or positions | Run the probe as a system process |
 | Reading `/sys/power/wakeup_count` blocks while USB is connected | Do not read it there |
 | Ring volume 0 leaves vibrate mode | Restore the ringer mode too |
+
+After a power cut during a build, delete output files that are empty or end in zeros before building again: the build
+system takes them as finished. Check the ones newer than the cut.
 
 Save all settings before a test, compare them afterwards, remove your files from `/data/local/tmp`, and keep raw
 logs private: they contain network names, serial numbers and locations.

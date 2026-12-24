@@ -24,5 +24,6 @@ The switch reaches the chip: `C1` and `C2` go to 1, `9C` to 0, and `90` and `91`
 game and the home screen. Sliding feels the same: rate, steadiness and share of reported scans do not differ. Taps at
 the edges and light taps were not measured, so no benefit is proven. XiaomiParts sets the same values per app.
 
-The switch keeps its name. Its description now says what it does instead of promising a higher rate.
+The maintainer had the switch removed on the same day. The page with the measured rate stays, and per-app tuning no
+longer waits for a global option. What was saved for the switch is deleted at the next start.
 A wall charger was not tested.

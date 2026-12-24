@@ -16,7 +16,7 @@ Paths are below `parts/src/org/lineageos/settings`.
 | Anti-flicker, high brightness, heat dimming, sunlight boost | `display/` | `hbm`, `msm_fb_ea_enable`, `auto_hbm`, `thermal_dimming`, `thermal_hbm_limit` below `/sys/devices/platform/soc/soc:qcom,dsi-display-primary/` |
 | Thermal profiles, per-app and automatic choice | `thermal/ThermalProfiles.kt`, `ThermalService.kt`, `AutomaticProfiles.kt`, `AutomaticSelection.kt` | `/sys/class/thermal/thermal_message/sconfig` |
 | Touch tuning per app | `thermal/TouchControls.kt`, `AliothTouchProfile.kt` | TouchFeature HAL modes 2 to 7 |
-| Touch responsiveness and rate meter | `touchsampling/` | `/sys/devices/virtual/touch/touch_dev/bump_sample_rate` |
+| Touch rate meter | `touchsampling/` | Nothing, it only measures |
 | Refresh rate per app and tile | `refreshrate/` | Android refresh settings |
 | MiSound | `misound/` | the MiSound audio effect |
 | Speaker cleaning | `speaker/` | plays `res/raw/clear_speaker_sound` |
@@ -29,8 +29,8 @@ init files. Restore user choices in `BootCompletedReceiver.kt`: the kernel start
 
 - Anything the device does on its own to protect itself needs a switch that works without root, unless it
   prevents damage. [Controls and exceptions](../evidence/user-controls-20261224.md).
-- Do not describe an effect that was not measured. "Touch responsiveness" was said to raise the touch rate
-  for months; [it never did](../evidence/touch-rate-20261224.md).
+- Do not describe an effect that was not measured. A "touch responsiveness" switch was said to raise the touch rate
+  for months; [it never did](../evidence/touch-rate-20261224.md) and was removed on December 24.
 - Store a choice only after the driver accepted it. If a node is missing, hide the control.
 - Per-app choices belong to the package and its signer (`PerAppProfiles.kt`). They never change the global one.
 - Smooth Display belongs to Android Settings and the Alioth overlay, not to this app.
@@ -59,9 +59,9 @@ Warning: `mi_thermald` drops every limit when it cannot decrypt a profile.
 - Zero means "reset to the firmware default". Apply mode 6 last: a manual value turns the preset off.
 - Storage: `response` and its three neighbours as four comma-separated numbers under the package name; the
   newer modes under `alioth_touch:<package>:<name>`.
-- Touch responsiveness is global and has priority; per-app tuning waits until it is off. It makes the chip
-  more sensitive and turns the edge filter off.
-- The chip scans at about 366 Hz, and at about 160 Hz while a cable is connected, with the switch on or off.
+- There is no global tuning. The kernel still has `bump_sample_rate`, a shortcut that sets modes 0, 1, 2, 3 and 7;
+  nothing uses it. Do not add a switch for it again without a measured benefit.
+- The chip scans at about 366 Hz, and at about 160 Hz while a PC cable is connected. No setting found changes either rate.
   The kernel drops a scan that finds the finger in the same place, so counting events gives too low a rate.
   Use the usual gap between events, or count interrupts.
 
