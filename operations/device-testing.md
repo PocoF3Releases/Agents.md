@@ -48,7 +48,8 @@ The phone has two system slots. The update goes into the one that is not running
    `system:cache` and run `restorecon`.
 2. Start `update_engine_client --update` with the payload's offset and size in the ZIP and the four lines
    of `payload_properties.txt` as headers. A user build does not include the client; push it.
-3. Wait for `Update successfully applied` in the log of `update_engine`.
+3. Wait for `Update successfully applied` in `logcat -s update_engine`. Without `-s` a search also finds its
+   own command in the log and reports success too early.
 4. To keep root, patch the new slot's `boot` with Magisk before the restart. Check that the partition's hash equals the
    built image first, and read it back afterwards.
 5. Restart, then compare slot, incremental and kernel. When Android has merged the update, the old

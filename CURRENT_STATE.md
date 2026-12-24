@@ -1,8 +1,7 @@
 # Current state
 
-**December 23, 2026.** The [release candidate](evidence/release-smoke-20261223.md), build
-`1798033575`, is installed and tested on the test phone, but not published. December 22 is the latest
-public build.
+**December 24, 2026.** Build `1798118618` is installed and [tested](evidence/full-recheck-20261224.md#later-build)
+on the test phone, but not published. December 22 is the latest public build.
 
 The live checkout uses optional enhanced recovery patches. The published ROM
 branches support stock recovery. Enhanced recovery PIN and local ZIP checks are
@@ -17,6 +16,7 @@ OTA has its own source and artifact evidence. [Releases](state/releases.md) ·
 | --- | --- |
 | Effective build sources and publication | [Workspace map](operations/source-workspaces.md) · [Refs](state/repositories.yaml) |
 | Build and device acceptance | [Validation](state/validation.md) |
+| Build, install and test on the phone | [Guide](operations/device-testing.md) |
 | Native recovery | [Recovery](memory/evox-recovery.md) |
 | Hardware parts, wiring, unused hardware | [Hardware reference](memory/hardware-reference.md) |
 | XiaomiParts, touch, thermal, sensors | [Device UX](memory/xiaomiparts-device-ux.md) |
