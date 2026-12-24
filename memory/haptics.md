@@ -17,7 +17,7 @@ scales; Pixel drive values are not transferable. [V-HAPTICS](../state/validation
 
 Recheck of December 24: the installed HAL reports these effects, primitives and capabilities.
 Current heads: [source map](../state/repositories.yaml). Code:
-`hardware/xiaomi:cnb/vibrator/aw8697/`, Alioth's stock driver under
+`hardware/xiaomi:aosp-17/vibrator/aw8697/`, Alioth's stock driver under
 `kernel/xiaomi/sm8250:aosp-17/drivers/input/misc/aw8697_haptic/`, and device/common
 packaging, DAC and SELinux. Hardware stays standalone; final playback needs no root.
 

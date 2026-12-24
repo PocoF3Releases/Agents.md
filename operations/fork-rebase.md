@@ -1,5 +1,18 @@
 # Rebase a fork onto its upstream base
 
+Every fork has one branch, `aosp-17`. Only the upstreams use other names, such as `cnb`.
+
+## What a history looks like
+
+- One feature or fix per commit, with a message that matches what the commit still does. No mixed topics, no "Combined changes".
+- Translations are commits of their own.
+- A correction of our own unpublished or recent work goes into the commit that it corrects. What was added and
+  removed again does not appear.
+- Commits of other authors stay as they wrote them. If their work was replaced, credit them with `Co-authored-by`.
+- After any rewrite the files must be byte-identical. Ask the maintainer before a force-push.
+
+On December 24, 2026 all forks were brought to these rules. Commit links in older evidence can point to replaced commits.
+
 [`scripts/rebase_fork.py`](../scripts/rebase_fork.py) moves a linear fork branch
 onto the newest upstream commit and proves the result. It works for any fork in the
 [source ledger](../state/repositories.yaml) whose history above the upstream base

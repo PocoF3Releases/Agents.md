@@ -16,7 +16,7 @@ LineageOS. Keep release signing keys and the companion GitLab camera source in
 their documented paths. After sync, verify the selected Git heads before building.
 
 The [framework override example](manifests/poco-frameworks.xml) selects
-PocoF3Releases `cnb` for `frameworks/base` and `frameworks/av`. Use it as a
+PocoF3Releases `aosp-17` for `frameworks/base` and `frameworks/av`. Use it as a
 reference when inspecting local manifests. Resolve the effective manifest and
 compare the two checked-out HEADs with the ledger before using either fork.
 
@@ -25,8 +25,8 @@ compare the two checked-out HEADs with the ledger before using either fork.
 ![Recovery source paths](../.github/assets/recovery-paths.svg)
 
 For optional enhanced recovery, use the
-[single-repository integration guide](https://github.com/PocoF3Releases/android_bootable_recovery/tree/cnb/integration).
-Select its `cnb` at `bootable/recovery` and use the runner in `integration/`.
+[single-repository integration guide](https://github.com/PocoF3Releases/android_bootable_recovery/tree/aosp-17/integration).
+Select its `aosp-17` at `bootable/recovery` and use the runner in `integration/`.
 The 32 mail patches replay on the main source selection across 31 projects.
 A successful final check reports zero pending patches. The standard ROM remains
 `lineage_alioth-cp2a-user`. Keep the recovery overlay commits local.

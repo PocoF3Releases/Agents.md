@@ -51,7 +51,7 @@ do not prove active-route failure. External/hotword paths need actual endpoints.
 
 ## Final capture-library correction
 
-`external/tinycompress:lineage-24.0` restores full-buffer blocking capture reads
+`external/tinycompress:aosp-17` restores full-buffer blocking capture reads
 required by the legacy HAL, consumes POLLIN-ready data and accumulates short
 reads. It terminates on backend EOF and clears poll state, and includes the
 [short-read recovery fix](../evidence/voice-message-recovery-20261025.md). This is not proof
