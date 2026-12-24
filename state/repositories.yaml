@@ -14,11 +14,11 @@ repositories:
   - device/xiaomi/sm8250-common
   selected_ref: aosp-17
   refs:
-    aosp-17: ed34ef0dd3729dc54af84ab71f299fe80aab7256
+    aosp-17: 73d638b9e34043a9c1eb79d002c649acc79f072c
   commit_links:
-    aosp-17: https://github.com/PocoF3Releases/device_xiaomi_sm8250-common/commit/ed34ef0dd3729dc54af84ab71f299fe80aab7256
+    aosp-17: https://github.com/PocoF3Releases/device_xiaomi_sm8250-common/commit/73d638b9e34043a9c1eb79d002c649acc79f072c
   local_a17:
-    head: 5dbd20cd9a04cb40036dcd0c33f88d644aa01ab6
+    head: 99259f60cbae168e6a8267e4261413943040a288
     kind: authored_recovery_overlay
   observation: The local checkout is aosp-17 plus recovery commits. Only init.recovery.qcom.rc and
     sepolicy/vendor/recovery.te differ.
