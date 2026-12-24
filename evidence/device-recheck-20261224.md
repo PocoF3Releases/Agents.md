@@ -27,6 +27,7 @@ and the switch in Xiaomi Parts gives it at any time. Real sunlight was not teste
 `mi_thermald` dims the screen through `brightness0-clone` from 37 degrees. A stock daemon we do not ship
 carried that out, so it did nothing. The driver applies it now: 87, 66, 49, 24 and 10 for the limits 0, 2048,
 4096, 6143 and 7290. Blocking HBM from 40 degrees worked before and still does.
+Both have a [switch](user-controls-20261224.md).
 
 ## DC dimming
 

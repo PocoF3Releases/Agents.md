@@ -41,7 +41,7 @@ but offers only 60 and 120 Hz.
 
 | Change | Result |
 |---|---|
-| Power-off alarm | All parts were shipped, but the framework switch was off. The phone, shut down with the cable connected, started for a silent alarm; last reason `reboot,rtc`. Not tested without the cable |
+| Power-off alarm | All parts were shipped, but the framework switch was off. It is now a [switch in Settings](user-controls-20261224.md), off by default. The phone, shut down with the cable connected, started for a silent alarm; last reason `reboot,rtc`. Not tested without the cable |
 | Proximity check on wake | Offered in the display settings, off by default. First sensor value after 126 to 140 ms. Normal wake works; a covered sensor was not tested |
 | CPU info temperature | Showed 28800 degrees: zone 0 is the always-on subsystem, in millidegrees. Now the prime core, 65 degrees during the test |
 

@@ -8,6 +8,7 @@ October 10 Compose supersedes the old XML padding and MiSound toolbar fixes. Dat
 
 ![Parts controls](../.github/assets/device-controls.svg)
 
+Protections need a [switch without root](../evidence/user-controls-20261224.md).
 Thermal profiles retain the vendor-backed model and clearer names, icons and details. Per-app assignment must survive lifecycle changes without writing global preferences or resetting silently. Preserve Benchmark/Gaming touch enable, response, sensitivity and edge resistance. Historical routing used `appName`/`packageName`; storage used `gameMode,response,sensitivity,resistant` consumed by ThermalUtils. Guard missing nodes rather than assuming every stock control exists.
 
 Preserve per-app refresh, Smooth Display, charging control, KGSL/GPU information, ZRAM/power controls and lifecycle-safe Clear Speaker. Smooth Display remains Alioth Settings overlay-owned. Compose owns edge-to-edge insets through its scaffold; do not add legacy toolbar insets. Presentation changes must not trade away working behavior.

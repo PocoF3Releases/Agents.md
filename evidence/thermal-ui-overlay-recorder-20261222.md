@@ -10,6 +10,7 @@ Module build and 26 unit tests pass; not run on a phone.
 - `mi_thermald` equals stock Alioth. Profiles are AES-128-CBC and were decrypted; all 26 match
   the table in `ThermalProfiles.kt`. The key is readable in the daemon, so the
   [October HAL decision](thermal-hal-decision-20261031.md) no longer holds on "encrypted" alone.
+- The list was [cut to five choices](user-controls-20261224.md#thermal-profiles) on December 24.
 - Balanced always caps the prime core at 2.75 GHz and the big cores at 2.25 GHz. Conservative,
   Video and Navigation share CPU and GPU limits and differ only in charging.
 - Battery targets are `screen on * 100 + screen off`, chosen by `thermal_message/screen_state`,
