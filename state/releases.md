@@ -175,6 +175,6 @@ Build `1797960466`, without the USB fix of the [later one](../evidence/release-s
 Changes since December 11: [full](telegram-20261222-full.md), [short](telegram-20261222-short.md),
 [banner](assets/evolutionx-alioth-20261222-banner.png) and
 [how it was made](assets/evolutionx-alioth-20261222-banner-prompt.txt).
-For the next post: that fix, [app motion, Wi-Fi speed](../evidence/release-smoke-20261223.md), APatch updates in recovery, Twelve's 30-second count.
+For the next post: that fix, app motion, Wi-Fi speed, DC dimming, automatic profiles, APatch in recovery, Twelve's 30-second count.
 
 Left out: burn-in protection (off on alioth), integrity spoofing.

@@ -23,7 +23,7 @@ scope. Raw logs, stock dumps, and private device material remain local.
 | [December 23 components](components-20261223.md) | Speakers, microphones, harmless kernel messages |
 | [December 23 GNSS](gnss-20261223.md) | Antenna paths, settings against stock |
 | [December 23 Wi-Fi speed](wifi-speed-20261223.md) | Slow downloads and the ACK spacing fix |
-| [December 23 build](release-smoke-20261223.md), [December 22 build](release-smoke-20261222.md) | Artifact identity and phone checks, USB restart fix |
+| [December 22 release](release-smoke-20261222.md) | Phone checks, USB restart fix |
 | [December 22 merged requests](upstream-prs-20261222.md) | What Evolution X took over |
 | [December 23 charge limits](charge-limits-20261223.md) | Charger, socket and battery ratings against our limits |
 | [December 22 camera, thermal and USB](camera-thermal-usb-20261222.md) | Camera options, portrait memory leak, gaming limits, USB source loop |

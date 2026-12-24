@@ -1,7 +1,7 @@
 # Current state
 
-**December 24, 2026.** Build `1798133264` is installed and [tested](evidence/automatic-profiles-20261224.md#in-a-rom)
-on the test phone, but not published. December 22 is the latest public build.
+**December 24, 2026.** December 22 is the latest public build. The test phone runs newer development builds.
+They are not recorded here: only a release that reaches users gets a record, a Telegram post and a banner.
 
 The live checkout uses optional enhanced recovery patches. The published ROM
 branches support stock recovery. Enhanced recovery PIN and local ZIP checks are

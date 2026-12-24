@@ -59,9 +59,7 @@ Calls, wired and Bluetooth headphones, NFC tag and payment, fingerprint (none en
 
 ## Build with the changes
 
-Build `1798058934`, kernel `4.19.325-Redline-a2bb18c-cip137`, 3,217,415,841 bytes, SHA-256
-`d4bd5c73d47e3d8567ca992f6a3ab46b553152439edecf5191799ce47f2cd8ef`. Installed over `1798033575`
-with `update_engine`, data and Magisk kept, and tested silently. Not published.
+Tested silently in a complete ROM.
 
 | Check | Result |
 |---|---|

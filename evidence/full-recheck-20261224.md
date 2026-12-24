@@ -1,6 +1,6 @@
 # Full device recheck, night of December 24
 
-POCO F3 (alioth), installed build `1798079095`, kernel 9fe168142, SELinux enforcing, USB to a PC. Everything ran
+POCO F3 (alioth), kernel 9fe168142, SELinux enforcing, USB to a PC. Everything ran
 without sound and without hands. It follows the [component check](components-20261223.md) and the
 [device recheck](device-recheck-20261224.md) and repeats them on one complete ROM.
 
@@ -20,20 +20,6 @@ without sound and without hands. It follows the [component check](components-202
 | Radios | Wi-Fi 1200 Mbit/s, 0 of 20 pings lost. Wi-Fi, Bluetooth and NFC switch off and on. LTE attached |
 | Sensors | 62 listed. Motion and fused sensors 50 to 53 Hz when asked for 50, no gap |
 | Infrared | The HAL sends a 69 ms NEC frame in 70 ms |
-
-## Later build
-
-Build `1798118618` of the same day adds only the [touch rate correction](touch-rate-20261224.md)
-(`device_xiaomi_sm8250-common` `3e35b2ae`). `EvolutionX-17.0-20261224-alioth-12.5-Unofficial.zip`, 3,217,390,576 bytes,
-SHA-256 `f3cd2ad36671735002534b8851ab435b14383e596e9357102ecd318d42554118`; same kernel image and signing certificate. It has the same
-file name as the build above.
-
-Installed over it with `update_engine`, data and root kept; first start 42 s. Checked again, without sound: no crash,
-GPU fault or restarting service, 62 sensors, 8 cameras, Wi-Fi 1200 Mbit/s, brightness range and automatic HBM, the
-refresh rule, display switches, two thermal profiles, and all Xiaomi Parts and Dolby pages open. The touch page shows the
-new text and its switch reaches the driver. A slide that starts on the card stays on the page; one from the screen
-edge beside it still goes back, as everywhere. The measured rate was not repeated with a finger on this build.
-The rest of the table was not repeated.
 
 ## Messages that look worse than they are
 

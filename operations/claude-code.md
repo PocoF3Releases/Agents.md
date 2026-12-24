@@ -121,7 +121,8 @@ do not claim a connector or Codex plugin is installed in Claude.
 
 Update the relevant workhub fact owner, keep translations separate from feature
 commits, preserve upstream authorship and approved behavior. Record source, build
-and runtime evidence separately. Shared commits from this Codex setup retain the
+and runtime evidence separately. Do not record development builds (id, size, hash, install);
+record findings, and builds only when they reach users. Shared commits from this Codex setup retain the
 actual Codex attribution; future Claude contributions must not falsely claim that
 identity. Run `python3 scripts/check.py` in the workhub; reference docs use their
 own check, with no source scan/reindex. No Android build, reboot or flash is a

@@ -1,7 +1,6 @@
 # Automatic thermal profiles, 24 December 2026
 
-One POCO F3, first on build `1798118618` with the new XiaomiParts mounted over the installed one, then in a
-[ROM](#in-a-rom). No sound was played.
+One POCO F3. No sound was played.
 
 ## What was wrong
 
@@ -82,15 +81,6 @@ mode was read at each step.
 
 A game, the camera app and the launcher lost their profile when switched off and got it back; Settings switched on as
 a game got Gaming. 48 unit tests pass, 17 of them for these rules.
-
-## In a ROM
-
-Build `1798133264`, 3,217,472,090 bytes, SHA-256
-`6806e828887c1b50ca1e94d88cd150558dd52828a62bc9c0bc171d82d7b5fb0e`, `device_xiaomi_sm8250-common` `fbfe5a56`.
-It has the same file name as two earlier builds of December 24. Installed with `update_engine`, data and root kept,
-first start 39 s. All situations above gave the same profiles again. The app lists, recent profiles, the touch page
-without its switch and all other XiaomiParts and Dolby pages open. No crash, GPU fault or denial of our app. The saved
-state of the removed touch switch was deleted at the first start. Brightness range and automatic HBM work.
 
 ## Which apps are switched on
 
