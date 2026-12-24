@@ -48,6 +48,23 @@ With the [peak rate set](display-refresh-20261224.md): 60 Hz after about 1.5 s o
 120 Hz below the cutoff, and 60 Hz by choice or with battery saver. It recovered after each change and after
 sleep. The cutoff is now 28 of 255, the same light as the old 55.
 
+## Proximity
+
+The F3 has no proximity chip. Xiaomi's MIUS library plays ultrasound through the speaker amplifiers and listens with
+one microphone; the DSP decides between 0 and 5 cm. The mixer route equals stock apart from one control our
+kernel does not have. The library is stock with the [idle timeout fix](../memory/xiaomiparts-device-ux.md#alioth-ultrasound-proximity).
+
+| Check, screen off | Result |
+|---|---|
+| Processor load while on | None measurable |
+| Power while on | 60 to 180 mW more in three pairs of 9 s |
+| First value | 119 to 145 ms alone, 61 to 144 ms with playback or recording |
+| Silent playback and recording at the same time | No dropout, all recording sources deliver |
+| Flush request | Answered after 8.1 s, as in the stock library; ordinary values are not affected |
+
+It is used in calls, on the lock screen for as long as that is visible, by pocket mode and by the check on wake.
+Doze does not use it. Near was not tested here, that needs a hand.
+
 ## Everything else
 
 | Area | Result |

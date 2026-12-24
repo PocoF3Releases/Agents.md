@@ -38,6 +38,21 @@ only lack the limit on a cool phone, and Gaming boost and Minimal throttling hol
 | No limits | `nolimits` | 3.19 GHz | 51 | Never |
 | Calls, Camera, automatic only | `phone`, `camera` | 1.31 and 3.19 GHz | 48 and 37 | Yes |
 
+All temperatures are one value in degrees Celsius: `VIRTUAL-SENSOR0` of `mi_thermald`, readable as
+`thermal_message/board_sensor_temp` and shown as "Phone temperature" in the app. It estimates the surface:
+
+| Sensor | Weight |
+|---|---|
+| `quiet_therm` | 0.362 |
+| `cpu_therm`, on the board, not the core sensors | 0.229 |
+| `battery` | 0.108 |
+| `wifi_therm` | -0.111 |
+| `pa_therm0` | -0.224 |
+| `pa_therm1` | 0.734 |
+| `charger_therm0` | -0.159 |
+
+2.169 degrees are added. Two live samples matched the formula within 0.1 degree. All profiles use this value.
+
 Older choices move once: Conservative, Video, Calls and Camera to Cool, the "performance" variants to
 Performance, Gaming boost to No limits. The India or global set now follows the hardware version only.
 
