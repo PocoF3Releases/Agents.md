@@ -2,7 +2,7 @@
 
 ![Windows and WSL tools](../.github/assets/tooling-map.svg)
 
-Host additions were checked October 23. Recheck older examples as needed. Use [workstation recovery](workstation-recovery.md) for backups and source setup. Set command paths explicitly and inspect existing destinations before replacing files.
+The tool table was checked on December 24. Use [workstation recovery](workstation-recovery.md) for backups and source setup. Set command paths explicitly and inspect existing destinations before replacing files.
 
 [Source/tool verification record](../evidence/source-tools-20261023.json).
 
@@ -10,16 +10,15 @@ Host additions were checked October 23. Recheck older examples as needed. Use [w
 
 | Tool | Installed version / location | Check |
 | --- | --- | --- |
-| JADX | 1.5.6, `~/tools/jadx-1.5.6` | `jadx --version` |
-| Ghidra | 12.2, `~/tools/ghidra_12.2_PUBLIC` | Headless usage starts |
-| Apktool | Ubuntu package 2.7.0 | Version command passes |
-| APK signer | Ubuntu package 35.0.2-1 | `apksigner version` passes |
-| aapt | Ubuntu package 14 beta | Version command passes |
-| TShark | 4.6.4 | Version command passes; no capture started |
-| Binwalk | 2.4.3 | Help command passes; no extraction started |
+| JADX | 1.5.7, `~/tools/jadx-1.5.7/bin/jadx` | `--version` with the checkout's JDK 21 |
+| Ghidra | 12.2, `~/tools/ghidra_12.2_PUBLIC` | Needs JDK 25 from the checkout |
+| Python with NumPy, PyMuPDF, Shapely | `~/tools/re-venv/bin/python` | Used for schematics and measurements |
+| detekt, Prettier | `~/tools/check` | Kotlin and web checks |
+| cppcheck, Ruff, ShellCheck, yamllint | `~/.local/bin` | Source checks |
+| Apktool, apksigner, aapt, TShark, Binwalk | Not installed | Use the checkout's `aapt2`, `apksigner` and extraction tools |
 | LLVM tools | Checkout `llvm-binutils-stable` | `llvm-objdump --version` passes |
 
-Official JADX/Ghidra release ZIP SHA-256 values matched the GitHub release asset digests. User links live in `~/.local/bin`; open a fresh shell if PATH needs refreshing. Ghidra 12.2 requires JDK 25; its own `support/launch.properties` selects `~/evo/prebuilts/jdk/jdk25/linux-x86`. Revisit that path if the checkout moves. No global Java/compiler replacement was made. Ubuntu-packaged Apktool may lag modern resource formats; use the checkout's aapt2/build tools for ROM resources, not the distro aapt as a replacement. A version/usage check is not a decompilation or device test.
+Official JADX/Ghidra release ZIP SHA-256 values matched the GitHub release asset digests. They are not on the PATH: call them by path. Ghidra 12.2 requires JDK 25; its own `support/launch.properties` selects `~/evo/prebuilts/jdk/jdk25/linux-x86`. Revisit that path if the checkout moves. No global Java/compiler replacement was made. A version/usage check is not a decompilation or device test.
 
 The [Leanrea skill](../.agents/skills/leanrea/SKILL.md) is available in Codex user skills and this workhub; [license/provenance](../.agents/skills/leanrea/PROVENANCE.md). Use the installed Android QA/performance skills for emulator/device evidence, the kernel skill only for kernel/driver work, and Review for requested reviews. These existing plugins need no duplicate install.
 
@@ -75,10 +74,8 @@ For convenient relinking, keep these exports in a private, reviewable environmen
 Use the current installed versions listed above. Historical Ghidra 12.1.3/JADX examples are superseded. Official distributions and setup references: [Ghidra releases](https://github.com/NationalSecurityAgency/ghidra/releases), [JADX releases](https://github.com/skylot/jadx/releases), [Ghidra setup](https://github.com/NationalSecurityAgency/ghidra/blob/master/GhidraDocs/GettingStarted.md).
 
 ```bash
-jadx --version
-apktool --version
-apksigner version
-ghidra-headless
+JAVA_HOME=~/evo/prebuilts/jdk/jdk21/linux-x86 ~/tools/jadx-1.5.7/bin/jadx --version
+~/tools/ghidra_12.2_PUBLIC/support/analyzeHeadless
 ```
 
 Analyze only copies in a new private directory. Do not publish proprietary APKs, ELF files, credentials or extracted personal data. Copy SQLite WAL companions before opening a database read-only. Decompiler output is a hypothesis: verify ABI, relocations, callers and instruction bytes against the exact binary. Headless startup is not a completed decompilation test. Keep saved projects before version upgrades.
@@ -94,7 +91,7 @@ If Windows sees an ADB interface but no transport, restarting the same Windows
 ADB server recovered it. Secure shell authorization is separate.
 
 
-October 9: Linux `/usr/bin/adb` and `/usr/bin/fastboot` exist; `~/bin/adb` is absent. A historical haptics session used that wrapper, so do not infer current server ownership from it. Inspect `command -v adb` and any wrapper before choosing a server. Windows Platform Tools can instead own the USB device. Choose one owner; competing servers or USB passthrough often explain an empty device list. Set an explicit private path to Windows `adb.exe` when calling it from WSL. After reinstall, accept the on-phone debugging authorization; do not publish its serial.
+On this PC Windows owns the USB device: call `/mnt/d/platform-tools/adb.exe` from WSL, as in [device testing](device-testing.md). Linux `/usr/bin/adb` also exists and sees nothing. Choose one owner; competing servers or USB passthrough often explain an empty device list. Set an explicit private path to Windows `adb.exe` when calling it from WSL. After reinstall, accept the on-phone debugging authorization; do not publish its serial.
 
 The temporary haptics test also showed that a bind from a nosuid data mount can prevent a vendor HAL from starting. Its [tested deployment record](../evidence/haptics/2026-09-30.md#temporary-deployment-and-recovery) used an isolated executable tmpfs; do not weaken SELinux or global mount flags to work around it.
 
@@ -106,7 +103,7 @@ Use `adb shell getprop ro.build.fingerprint`, `uname`, hashes and service state 
 
 For source indexing, use the dedicated [repoindex guide](repoindex.md). repoindex is unrelated to Android Repo or Gerrit repopick.
 
-Reference locations: `~/miui/out` (Alioth stock), `~/miui/decompiled/jadx-frameworks`, `~/references_code/miui_proprietary_cpp`, `~/munch/out`, `~/myron/out`, `~/oneplus9r/out`, `~/alioth-r-oss`, `~/kernel_devicetree_alioth-r-oss`. These are optional local conventions, not files hosted by this knowledge repo. Preserve firmware version/hashes with private dump backups. Public reference code is indexed in the source map. Reacquire only a needed artifact from its verified source if a backup is missing; do not silently substitute a newer OEM dump.
+Reference locations: `~/miui/out` (Alioth stock) and `~/myron/out`. Older notes also name `~/munch`, `~/oneplus9r`, `~/alioth-r-oss` and its device tree; they are not on this PC any more. These are optional local conventions, not files hosted by this knowledge repo. Preserve firmware version/hashes with private dump backups. Public reference code is indexed in the source map. Reacquire only a needed artifact from its verified source if a backup is missing; do not silently substitute a newer OEM dump.
 
 ## Host utility setup
 
@@ -115,6 +112,6 @@ For missing search, JSON, Python and shell-check tools on Windows/Ubuntu, use
 
 ## Recorded haptics tools
 
-October 4: `~/tools/android-ndk-r30` compiled the renderer. HAL checks used
+October 4: Android NDK r30 compiled the renderer; it is not installed now. HAL checks used
 exact vendor flags/r596125 and isolated `out/haptics-validation/` outputs;
 normal ROM configuration was preserved. [Scope](../evidence/haptics/2026-10-04.md).

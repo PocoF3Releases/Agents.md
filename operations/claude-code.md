@@ -1,9 +1,9 @@
 # Claude Code on the Alioth workspace
 
-Claude Opus 5.5 in Claude Code and GPT-6.2 Sol in Codex share the same Alioth
+Claude Opus 5.6 in Claude Code and GPT-6.2 Sol in Codex share the same Alioth
 records. Follow the [shared agent guidance](../references/agent-guidance.md)
 and use the [Claude entrypoint](../CLAUDE.md) for imports. The host observations
-below are dated October 31, 2026. Verify the installed client and relevant tools
+below are dated October 31 and December 24, 2026. Verify the installed client and relevant tools
 in the active WSL environment.
 
 ## Start in WSL
@@ -13,19 +13,19 @@ project. For a separately installed Linux CLI:
 
 ```bash
 cd ~/evo
-claude --model claude-sonnet-5-5
+claude --model claude-sonnet-5-6
 # Or:
-claude --model claude-opus-5-5
+claude --model claude-opus-5-6
 ```
 
 Check `claude --version` when the CLI is installed. Use `/model` or
 `/status` to verify the actual model and provider. Claude Code settings,
 provider support and account entitlement determine availability. For Opus
-5.5 tasks, state the outcome, completion checks and authorization boundaries.
+5.6 tasks, state the outcome, completion checks and authorization boundaries.
 [Anthropic Opus 5.5 prompting](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-5).
 
-On the October 31 host, local root settings selected `claude-sonnet-5-5` by default.
-`/model claude-opus-5-5` switches a session. Do not impose a public model allowlist
+On the October 31 host, local root settings selected `claude-sonnet-5-6` by default.
+`/model claude-opus-5-6` switches a session. Do not impose a public model allowlist
 or overwrite user/global authentication, provider, proxy or permissions. On this
 host Claude Desktop's WSL remote service was present, but a standalone `claude`
 was not on the Linux login PATH. Desktop access and CLI installation are separate.
@@ -35,9 +35,9 @@ credentials or assume its MCP connectors are available in Claude.
 
 ## Instruction and skill discovery
 
-- `~/evo/CLAUDE.md` imports the root AGENTS.md and `.workhub/CLAUDE.md`.
-  Relative imports resolve from their containing file. `~/evo` is a Repo checkout,
-  not one Git repository; keep instructions outside production component commits.
+- On this PC `~/evo` has no CLAUDE.md and no `.workhub`: tell the session to read
+  `~/Agents.md/AGENTS.md` first, or install the [root template](../templates/android-root-CLAUDE.md).
+  `~/evo` is a Repo checkout, not one Git repository; keep instructions outside production commits.
 - The workhub CLAUDE.md imports shared rules and current routing. Reference
   checkout CLAUDE.md imports its own AGENTS.md. This also supports clients without
   native AGENTS.md discovery. Keep the case exactly `CLAUDE.md` on Linux.
@@ -59,9 +59,8 @@ credentials or assume its MCP connectors are available in Claude.
 
 Claude auto memory (`~/.claude/projects/<project>/memory/`) is local
 to one machine/account: pointers, preferences and attribution only. Facts,
-heads, tests and releases belong in workhub owners. `~/Agents.md` and
-`~/evo/.workhub` are separate checkouts of the same remote. Use this task's owner;
-compare scoped revisions before crossing copies. Recovery never implies a pull.
+heads, tests and releases belong in workhub owners. The workhub checkout is
+`~/Agents.md`. Recovery never implies a pull.
 
 For earlier work search `INDEX.yaml`, V-* anchors and `evidence/`, then Git
 (`git log -S '<term>'`, `git show <rev>:<path>`). The public baseline keeps the curated records. Read older verified backups
@@ -77,9 +76,7 @@ Windows, enable Git symlink support or read the original skill files explicitly.
 
 Open the intended WSL checkout. The [workspaces map](source-workspaces.md) is
 shared with Codex and owns active build paths, historical indexes, and stock
-inputs. `~/evo/.repo/research` is private research. `~/alioth-r-oss` and
-`~/mesa` are optional stock-kernel and graphics references. Check local
-artifacts and host tools before assuming availability.
+inputs. Check local artifacts and host tools before assuming availability.
 [Android tooling](android-tooling.md) · [Stock firmware](stock-firmware.md).
 
 Set `additionalDirectories` or `--add-dir` only for inputs the task needs.

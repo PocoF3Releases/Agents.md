@@ -7,13 +7,11 @@ were host-tested **2026-10-06**; recheck versions when needed.
 
 ## Current host checkpoint
 
-October 9: the documented Ubuntu apt package set was already installed and
-`dpkg --audit` was clean. User tools resolve in a fresh login shell: uv 0.12.21,
-Ruff 0.16.10, pytest 9.1.1, fd/fdfind 10.3.0; PyYAML 6.0.3. Added the missing
-fd user symlink and repaired shell discovery. Windows gh/rg/fd/jq/uv/Ruff/pytest
-were present. Windows Python resolved into an application venv; do not use it
-for global package changes. Windows ADB was not on PATH; Linux ADB was present.
-Historical October 9 authentication note is superseded: authenticated WSL gh reads and scoped repository pushes worked on October 23; credentials are not recorded here.
+December 24, in WSL: `gh`, `jq`, `adb`, `fastboot`, `uv`, `ruff`, `shellcheck`, `cppcheck`, `yamllint` and
+`prettier` are installed. `rg`, `fd`, `pytest` and the Claude or Codex command lines are not: scripts must use
+`grep` and `find`, or install what they need. A client may define its own `rg` for its shell only.
+The phone belongs to the Windows tools at `/mnt/d/platform-tools`; see [device testing](device-testing.md).
+GitHub reads and pushes work from WSL.
 
 ## Host utility setup
 

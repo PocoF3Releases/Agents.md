@@ -1,7 +1,7 @@
-# GPT-6.2 Sol and Claude Opus 5.5 in the Alioth workhub
+# GPT-6.2 Sol and Claude Opus 5.6 in the Alioth workhub
 
 Reviewed December 6, 2026. Codex with GPT-6.2 Sol and Claude Code with
-Claude Opus 5.5 use the same workhub. Keep the project facts and decisions in
+Claude Opus 5.6 use the same workhub. Keep the project facts and decisions in
 one set of records so either client can continue the next task.
 
 ## Task contract
@@ -28,7 +28,7 @@ inside Android Repo components. Load only the skills and references the task nee
 [Claude Code project memory and imports](https://code.claude.com/docs/en/memory).
 
 ```bash
-python3 scripts/context.py --search 'Claude Opus 5.5'
+python3 scripts/context.py --search 'Claude Opus 5.6'
 python3 scripts/context.py --search 'GPT-6.2 Sol'
 python3 scripts/context.py guidance --section 'Task contract' --max-bytes 2400
 ```
@@ -43,7 +43,7 @@ A byte limit applies to the selected output, including any evidence it retains.
 | Workflow | Relevant guidance |
 | --- | --- |
 | Codex / GPT-6.2 Sol | Use the session's actual model and effort. Use explicit completion checks and report scoped verification. See [OpenAI-specific notes](openai-guidance.md). |
-| Claude Code / Claude Opus 5.5 | Confirm model and provider with the active client. Use clear success criteria, focused evidence and a defined stopping condition for longer work. See [Claude Code setup](../operations/claude-code.md) and the [Opus 5.5 model](https://www.anthropic.com/claude/opus). |
+| Claude Code / Claude Opus 5.6 | Confirm model and provider with the active client. Use clear success criteria, focused evidence and a defined stopping condition for longer work. See [Claude Code setup](../operations/claude-code.md) and the [Opus 5.6 model](https://www.anthropic.com/claude/opus). |
 
 Keep the user's selected model and effort unless the task calls for an authorized
 change. Evaluate prompt changes against comparable project tasks before claiming any

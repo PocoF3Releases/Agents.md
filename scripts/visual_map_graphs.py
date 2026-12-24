@@ -29,7 +29,7 @@ GRAPHS = {
                 node("stock", "Stock HyperOS", "~/miui/out"),
             ),
             (node("live", "Alioth ROM source", "~/evo"),),
-            (node("hub", "Workhub checkouts", "~/Agents.md", "~/evo/.workhub"),),
+            (node("hub", "Workhub checkout", "~/Agents.md"),),
         ),
         (
             ("historical", "live", "trace interfaces"),

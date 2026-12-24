@@ -5,7 +5,7 @@ how the components connect and contain selectable text.
 
 | Workbench | Location | Used for |
 | --- | --- | --- |
-| Shared knowledge | `~/Agents.md`<br>`~/evo/.workhub` | Workhub checkout and the separate copy beside the Android source |
+| Shared knowledge | `~/Agents.md` | The only workhub checkout on this PC |
 | Live Android source | `~/evo` | Selected Evolution X Android 17 build inputs |
 | Historical and stock inputs | `~/references_code`<br>`~/miui/out` | Historical source searches and stock artifact comparisons |
 
@@ -74,7 +74,7 @@ Search both prepared source snapshots in ~/references_code, then compare the liv
 | Prepared bundle | `index/ and local .cache/` | Use the committed index slices and the automatically restored SQLite cache. |
 | Search tools | `tools/repoindex workspace` | Use files to locate paths, impl for implementation hits, and source for bounded lines. |
 
-Indexer development lives separately in ~/tools/repoindex.
+The indexer is developed in johnmart19/repoindex.
 
 ## Where to look in the stock dump
 
@@ -104,7 +104,7 @@ Choose the intended recovery source and keep its build and device evidence with 
 | Stock build path | `~/evo/bootable/recovery` | The base EvoX manifest supports a stock recovery build. |
 | Enhanced path | `bootable/recovery/integration/` | The optional runner checks and applies local recovery compatibility patches. |
 | ROM packaging | `~/evo/out/target/product/alioth` | Recovery resources are packaged in vendor_boot with the native ROM build. |
-| Standalone PBRP | [PBRP recovery topic](memory/pbrp-recovery.md) | Standalone Android 14 source and separate acceptance. The previous local path was `~/pbrp-alioth`. |
+| Standalone PBRP | [PBRP recovery topic](memory/pbrp-recovery.md) | Standalone Android 14 source and separate acceptance. |
 
 Use state/validation.md to match the recovery image to the recorded credential and install tests.
 
@@ -117,7 +117,7 @@ Use one project history and one set of topic owners in either client.
 | Area | Location | Used for |
 | --- | --- | --- |
 | Codex | `AGENTS.md` | GPT-6.2 Sol follows the instruction chain for the actual working directory. |
-| Claude Code | `CLAUDE.md` | Claude Opus 5.5 starts from the thin entrypoint and its shared imports. |
+| Claude Code | `CLAUDE.md` | Claude Opus 5.6 starts from the thin entrypoint and its shared imports. |
 | Shared knowledge | `CURRENT_STATE.md / INDEX.yaml` | Find the technical owner and load the minimum evidence needed for the task. |
 | Resume a task | `.codex/tasks/` | Find the exact local checkpoint and recheck its repo, revision, evidence and scope. |
 

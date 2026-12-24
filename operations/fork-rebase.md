@@ -7,10 +7,10 @@ has no merges (kernel, device and vendor trees).
 
 ## Kernel example
 
-Run from `~/evo` so the defconfig check finds the Android Clang prebuilts:
+The path is that of this repository. Run from `~/evo` so the defconfig check finds the Android Clang prebuilts:
 
 ```bash
-python3 ~/evo/.workhub/scripts/rebase_fork.py --repo ~/evo/kernel/xiaomi/sm8250 --upstream https://github.com/LineageOS/android_kernel_qcom_sm8250 --upstream-branch lineage-20 --fork-remote poco-device --fork-branch aosp-17 --check-cmd 'scripts/update_defconfig --check'
+python3 ~/Agents.md/scripts/rebase_fork.py --repo ~/evo/kernel/xiaomi/sm8250 --upstream https://github.com/LineageOS/android_kernel_qcom_sm8250 --upstream-branch lineage-20 --fork-remote poco-device --fork-branch aosp-17 --check-cmd 'scripts/update_defconfig --check'
 ```
 
 - No new upstream commits: it prints `nothing to rebase` and changes nothing.

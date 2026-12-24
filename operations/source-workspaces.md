@@ -8,9 +8,9 @@ The [validation register](../state/validation.md) owns dated acceptance.
 
 ![Android source layout](../.github/assets/source-workspaces.svg)
 
-The December 6 inventory found 17 clean build-source checkouts matching the
-ledger. The base EvoX manifest at `3d7d5f58cc7ed8c38784b71edb7d5b3f156b1d1d`
-declares 1,258 projects. The live checkout also has manually selected product,
+On December 24 all 21 build sources matched the ledger, apart from the local recovery
+commits it lists. The base EvoX manifest was at
+`201768fd6815932e6cbbf401733359b3c0291e47`. The live checkout also has manually selected product,
 vendor, kernel, and Xiaomi HAL projects and branch overrides. Read each actual
 Git top-level, HEAD, remote, and local edits before relying on the effective
 selection. Follow the [manifest workflow](framework-manifest.md) for setup.
@@ -41,9 +41,8 @@ installed rebuild separately. [Device evidence](../evidence/daybreak-20261205.md
   source views and the ready indexes. Use both trees for historical search and
   the live checkout for the actual Android 17 contract.
   [Search workflow](repoindex.md).
-- `~/tools/repoindex` develops the generic indexer. The version packaged in
+- The indexer is developed in [johnmart19/repoindex](https://github.com/johnmart19/repoindex). The copy in
   `~/references_code/tools/repoindex` works with the checked-in bundles.
-  [Tool ownership](repoindex.md).
 - `~/miui` is the DumprX checkout. Git-ignored `input/` contains stock
   firmware and `out/` contains its extracted artifacts. Use the exact stock
   ABI, config, or binary in scoped comparisons.

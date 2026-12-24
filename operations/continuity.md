@@ -13,7 +13,7 @@ edits; identify component roots inside an Android Repo workspace. Read the
 effective CODEX_HOME's CONTINUITY.md, applicable AGENTS chain and relevant skill
 bodies. Use exact casing: a directory named Agents.md is not an instruction file.
 
-`~/evo/.workhub` and `~/Agents.md` can be separate checkouts. Use the current
+This PC has one checkout, `~/Agents.md`. If another exists elsewhere, use the current
 task's named owner and compare relevant revisions before crossing copies.
 Reconcile differences against live evidence before changing a checkout.
 Advance a clean sibling checkout deliberately after an authorized publication.
