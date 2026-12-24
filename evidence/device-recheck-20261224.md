@@ -63,7 +63,12 @@ kernel does not have. The library is stock with the [idle timeout fix](../memory
 | Flush request | Answered after 8.1 s, as in the stock library; ordinary values are not affected |
 
 It is used in calls, on the lock screen for as long as that is visible, by pocket mode and by the check on wake.
-Doze does not use it. Near was not tested here, that needs a hand.
+Doze does not use it. 
+
+Near is open. With the phone flat on a table a hand over the earpiece moved the received ultrasound between 32 and
+54 dB, against a steady 50, but the DSP never reported near. Its firmware also uses the accelerometer and gyroscope, so it is
+probably made for lifting the phone to the ear; that was not confirmed. Until then, do not rely on pocket mode or the check on
+wake for a phone that lies still.
 
 ## Everything else
 
