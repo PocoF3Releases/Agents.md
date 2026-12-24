@@ -14,6 +14,7 @@ scope. Raw logs, stock dumps, and private device material remain local.
 | [December 24 full recheck](full-recheck-20261224.md) | Every area without hands, harmless messages, traps |
 | [December 24 user controls](user-controls-20261224.md) | Switches for protections, thermal profiles and their temperature formula |
 | [December 24 brightness and system](device-recheck-20261224.md) | Brightness range, heat dimming, DC dimming, proximity, sensors |
+| [December 24 automatic profiles](automatic-profiles-20261224.md) | Order, signals and tests |
 | [December 24 touch rate](touch-rate-20261224.md) | Real scan rate with and without a cable, what the switch does |
 | [December 24 refresh colours](display-refresh-20261224.md) | Colour shift between 60 and 120 Hz, power-off alarm |
 | [December 23 Android check](android-audit-20261223.md) | Audio, video, sensors, neural networks, sleep, known crashes |
@@ -34,9 +35,9 @@ scope. Raw logs, stock dumps, and private device material remain local.
 | [December 19 Alioth source resync and publication](source-refresh-20261219.md) | Fork rebases, attribution normalization, recovery series refresh and replay |
 | [December 6 Alioth source refresh and publication](source-refresh-20261206.md) | Repo sync, framework branch publication, recovery replay, and user build-graph check |
 | [December 6 maintained-repository audit](maintained-repos-20261206.md) | Selected refs, fork changes and host checks |
-| [December 6 ROM device check](daybreak-20261205.md#rom-device-check-december-6-rebuild) | Installed rebuild and targeted Android checks |
-| [December 3 Alioth source refresh](source-refresh-20261203.md) | Effective manifest, maintained branches and recovery replay |
-| [November 28 Alioth refresh](source-refresh-20261128.md) | Verified upstream ancestry, recovery patches and release-signed user OTA |
+| [December 6 ROM device check](daybreak-20261205.md#rom-device-check-december-6-rebuild) | Targeted Android checks |
+| [December 3 Alioth source refresh](source-refresh-20261203.md) | Manifest, branches and recovery replay |
+| [November 28 Alioth refresh](source-refresh-20261128.md) | Upstream ancestry and release-signed OTA |
 | [Alioth clean build and source refresh, November 20–21](source-refresh-20261120.md) | Verified ROM and recovery refs, replayed patches and clean user OTA |
 | [Full source sync, November 14](source-refresh-20261114.md) | 1,265 projects synced, recovery overlays restored; no rebuild |
 | [Final source/recovery verification, November 13](source-refresh-20261113.md) | Current heads, complete upstream coverage, exact recovery replay; no new build/device pass |

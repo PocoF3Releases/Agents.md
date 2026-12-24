@@ -1,0 +1,79 @@
+# Automatic thermal profiles, 24 December 2026
+
+One POCO F3, build `1798118618` with the new XiaomiParts mounted over the installed one. No sound was played.
+
+## What was wrong
+
+| Case | Before |
+|---|---|
+| Camera | Only the default camera app |
+| Calls | Only the phone app; a dark screen at the ear went back to the system profile |
+| Home screen | Not known |
+| Two windows | Only the focused one counted: a tap on a chat beside a game ended the game's profile |
+| Lock screen over a game | The game's profile stayed |
+
+Stock PowerKeeper also watches calls, camera, video chat, split screen and floating windows, but from lists of
+app names that Xiaomi updates online.
+
+## How it decides now
+
+`AutomaticSelection.kt` holds the order and no Android code, so unit tests cover it. The first match wins:
+
+| Order | Situation | Default |
+|---|---|---|
+| 1 | Dark screen during a call | Calls |
+| 2 | A profile that the user gave a visible app, the focused one first | That one |
+| 3 | Camera app | Camera |
+| 4 | Game, also beside another app, during any call, or with its own voice chat or camera | Gaming |
+| 5 | Any app that has the camera open, such as a video call, also in a small window | Camera |
+| 6 | The app that holds the call | Calls; Cool if it is not the phone app and not at the ear |
+| 7 | Home screen or recent apps | Performance |
+| 8 | Everything else | System profile |
+
+Small picture-in-picture windows only count for the camera. A system profile other than Balanced pauses all of
+this, and the page says so. The user can choose the profile of each situation.
+
+`AutomaticProfiles.kt` asks Android instead of keeping lists:
+
+- Visible apps: `getTasks` with `isVisible`; it is false behind the lock screen.
+- Game: the store category or the old game flag. Only apps without a category are searched for a game engine.
+  All 40 or so games on the phone, all from the store, had the category.
+- Camera: `onCameraOpened` names the package. It needs `CAMERA_OPEN_CLOSE_LISTENER`.
+- Caller: Android does not say who set the audio mode. While it is `IN_COMMUNICATION`, the app that plays
+  `USAGE_VOICE_COMMUNICATION` or records is the caller.
+
+Leaving a situation waits up to a second for animations, lens changes and gaps in call audio. The kernel node is only
+written when the profile changes.
+
+## Checked
+
+A small test app held real calls with silent audio, opened the camera and entered picture-in-picture. The audio
+mode was read at each step.
+
+| Step | Profile |
+|---|---|
+| Home; ordinary app; game | 30; 0; 20 |
+| Game while another app holds a call, and after it | 20 |
+| Home and an ordinary app during that call | 30; 0 |
+| Dark screen during a call; after unlocking into the game | 8; 20 |
+| Dark screen without a call | 0 |
+| Calling app on speaker; at the ear | 19; 8 |
+| Video call; after its camera closed | 12; 19 |
+| Game with the call in a small window | 20 |
+| MiuiCamera; the camera in another app; after closing it | 12; 12; 0 |
+| Game in split screen beside another app | 20 |
+| Cool chosen for the home screen; Performance as system profile | 19; 30 everywhere |
+
+45 unit tests pass, 14 of them for these rules.
+
+## Not checked
+
+A real phone call, real calling apps (WhatsApp, Telegram, Discord), a headset, another launcher, a sideloaded game,
+battery use, and the effect of Performance on the home screen. The calls came from a test app.
+
+## Traps
+
+- `isVisible` of a task is false during animations. Do not drop a profile right away.
+- Unlocking reports no task change. `ACTION_USER_PRESENT` is needed.
+- `am start` does not count as use: the screen times out during a long test.
+- Check that a simulated call exists (`Actual mode` in `dumpsys audio`) before trusting a result.

@@ -56,6 +56,8 @@ All temperatures are one value in degrees Celsius: `VIRTUAL-SENSOR0` of `mi_ther
 Older choices move once: Conservative, Video, Calls and Camera to Cool, the "performance" variants to
 Performance, Gaming boost to No limits. The India or global set now follows the hardware version only.
 
+Since the same day automatic profiles cover [more situations](automatic-profiles-20261224.md).
+
 The rules are regulators: above a trigger the limit falls about one step a second and rises again below it.
 No limits therefore holds about 51 degrees and is not a sudden drop. A cooler keeps the phone below that.
 Full load on eight cores for 45 s in No limits: 2.42 and 3.19 GHz stayed allowed, 80 degrees inside, 36 at the

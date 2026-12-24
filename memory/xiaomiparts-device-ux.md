@@ -14,7 +14,7 @@ Paths are below `parts/src/org/lineageos/settings`.
 | --- | --- | --- |
 | Shared pages, lists, motion, vibration | `compose/` | - |
 | Anti-flicker, high brightness, heat dimming, sunlight boost | `display/` | `hbm`, `msm_fb_ea_enable`, `auto_hbm`, `thermal_dimming`, `thermal_hbm_limit` below `/sys/devices/platform/soc/soc:qcom,dsi-display-primary/` |
-| Thermal profiles, per-app and automatic choice | `thermal/ThermalProfiles.kt`, `ThermalService.kt`, `AutomaticProfiles.kt` | `/sys/class/thermal/thermal_message/sconfig` |
+| Thermal profiles, per-app and automatic choice | `thermal/ThermalProfiles.kt`, `ThermalService.kt`, `AutomaticProfiles.kt`, `AutomaticSelection.kt` | `/sys/class/thermal/thermal_message/sconfig` |
 | Touch tuning per app | `thermal/TouchControls.kt`, `AliothTouchProfile.kt` | TouchFeature HAL modes 2 to 7 |
 | Touch responsiveness and rate meter | `touchsampling/` | `/sys/devices/virtual/touch/touch_dev/bump_sample_rate` |
 | Refresh rate per app and tile | `refreshrate/` | Android refresh settings |
@@ -37,8 +37,9 @@ init files. Restore user choices in `BootCompletedReceiver.kt`: the kernel start
 
 ## Thermal profiles
 
-Five choices: Cool, Balanced (default), Performance, Gaming and No limits. Calls and Camera are only chosen
-automatically. [Files, speeds, temperatures and the formula](../evidence/user-controls-20261224.md#thermal-profiles).
+Five choices: Cool, Balanced (default), Performance, Gaming and No limits. Calls and Camera only exist for their
+situation. Automatic profiles look at every visible app, the camera and calls;
+[order and signals](../evidence/automatic-profiles-20261224.md). Change the order only in `AutomaticSelection.kt`, with a test. [Files, speeds, temperatures and the formula](../evidence/user-controls-20261224.md#thermal-profiles).
 
 All temperatures are one value: `VIRTUAL-SENSOR0` of `mi_thermald`, readable as `board_sensor_temp`. It
 estimates the surface, not the processor. `ProfileMigration.kt` moves choices from older builds once. The
