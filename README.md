@@ -1,8 +1,28 @@
 # Alioth development workhub
 
+What we learned while building Android 17 for the POCO F3 (alioth): how each part of the phone works, what was tried, what was checked and what is still open. It is written for people and for AI agents.
+
+[Hardware](memory/hardware-reference.md) · [Project history](memory/project-history.md) · [Build guide](https://github.com/PocoF3Releases) · [Telegram](https://t.me/PocoF3_Updates)
+
 ![Live Alioth source, comparison inputs, and the shared workhub](.github/assets/workhub-hero.svg)
 
+## Find your topic
+
+| You are interested in | Read |
+| --- | --- |
+| The state of the project | [Current state](CURRENT_STATE.md) · [Validation](state/validation.md) · [Releases](state/releases.md) |
+| Camera | [Xiaomi Camera](memory/miuicamera.md) |
+| Sound and vibration | [Dolby, MiSound and codecs](memory/dolby-audio.md) · [Haptics](memory/haptics.md) |
+| Screen, games and heat | [Graphics](memory/gaming-graphics.md) · [XiaomiParts, touch and thermal](memory/xiaomiparts-device-ux.md) |
+| Kernel and Android platform | [Kernel and frameworks](memory/kernel-frameworks.md) |
+| Recovery | [Optional touch recovery](memory/evox-recovery.md) |
+| Why something was done, or dropped | [Decisions](memory/final-investigations.md) · [Dated evidence](evidence/README.md) |
+
+Evidence belongs to the build it was recorded on. A source change, a finished build and a test on the phone are different things, and the notes keep them apart.
+
 ## Start a new chat
+
+For Codex, Claude Code or another agent, paste this and fill in the last lines:
 
 ```text
 Use https://github.com/PocoF3Releases/Agents.md as project context.
@@ -30,8 +50,6 @@ See [first-chat setup](operations/first-chat.md) for the optional AOSP skill.
 | --- | --- |
 | Workspaces and references | [Android source](operations/source-workspaces.md) · [Reference indexes](operations/repoindex.md) · [Stock firmware](operations/stock-firmware.md) · [Artifact comparison](operations/alioth-reverse-engineering.md) |
 | Build and recovery | [Native recovery](operations/framework-manifest.md) · [Alioth PBRP](memory/pbrp-recovery.md) · [Validation](state/validation.md) |
-| Project history | [Timeline](memory/project-history.md) · [Retained decisions](memory/final-investigations.md) |
-| Device subsystems | [XiaomiParts](memory/xiaomiparts-device-ux.md) · [Audio](memory/dolby-audio.md) · [Haptics](memory/haptics.md) · [Camera](memory/miuicamera.md) · [Graphics](memory/gaming-graphics.md) · [Kernel and platform](memory/kernel-frameworks.md) |
 | Build, install and test | [On the phone](operations/device-testing.md) |
 | Tools and handoff | [Android tools and host](operations/android-tooling.md) · [Windows reinstall](operations/workstation-recovery.md) · [Continuity](operations/continuity.md) |
 | Maintain the workhub | [Edit topics and verify changes](operations/maintenance.md) |
@@ -41,10 +59,8 @@ See [first-chat setup](operations/first-chat.md) for the optional AOSP skill.
 ```bash
 python3 scripts/context.py --list
 python3 scripts/context.py --search 'gesture vibration'
-python3 scripts/context.py --search operations/host-tooling.md
 python3 scripts/context.py haptics --list-sections
 python3 scripts/context.py guidance --section 'Task contract' --max-bytes 2200
-python3 scripts/context.py --search 'miui/out'
 python3 scripts/context.py audio --section 'Retained UI behavior' --max-bytes 4000
 python3 scripts/check.py
 ```
