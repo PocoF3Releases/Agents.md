@@ -39,6 +39,7 @@ Clang r596125, ThinLTO and CFI.
 | Fewer ACKs make Wi-Fi downloads faster, `net.ipv4.tcp_ack_spacing_us` | [Wi-Fi speed](../evidence/wifi-speed-20261223.md) |
 | Stock brightness range, heat dimming, better DC dimming | [Brightness](../evidence/device-recheck-20261224.md) |
 | Reported battery temperature has a floor for replacement packs | [Thermistor](../evidence/battery-thermistor-20261031.md) |
+| Replacement packs: no fast-charge mode, capacity learning, profile choice at once | [Recheck](../evidence/replacement-battery-20261225.md) |
 | Charge limits stay at 4.46 V and 6 A | [Limits and sources](../evidence/charge-limits-20261223.md) |
 | Graphics memory accounting and KGSL fixes | [Graphics](gaming-graphics.md#graphics-driver) |
 | Correctness fixes and warning checks | [Final review](../evidence/kernel-final-review-20261112.md), [USB](../evidence/kernel-usb-lifetime-20261112.md), [Sparse](../evidence/kernel-sparse-backlog-20261028.md) |
@@ -78,8 +79,8 @@ They were not shipped or never started. `msm_irqbalance`, `ATFWD` and the DRM se
 - Check a complete start log after larger changes: `dmesg` and `logcat -b all` right after a restart. Many harmless
   denials hide real ones, because the kernel limits how many it logs. The December 25 log had no service that
   crashed; the lines in the init files for files that do not exist are not even logged.
-- The battery chip of a replacement battery can have an empty data page. The gauge then retries four times and
-  uses `K11A_custom`. This takes about eight seconds and is expected.
+- The battery chip of a replacement battery can have an empty data page. The gauge then uses `K11A_custom`.
+  Since December 25 it decides as soon as the chip was read. [Recheck](../evidence/replacement-battery-20261225.md).
 
 ## Not proven
 

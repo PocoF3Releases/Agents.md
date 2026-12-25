@@ -58,6 +58,7 @@ Commit links in old records can point to replaced commits, and some old reposito
 | [Dolby DAP parameters](dolby-dap-params-20261031.md) | Stock ID map, QDSP keys, new switches and retained limits |
 | [Thermal HAL decision](thermal-hal-decision-20261031.md) | Stock Kona table RE, mi_thermald ownership, no-HAL rationale |
 | [Battery thermistor](battery-thermistor-20261031.md) | Replacement-pack ~85 kΩ excess, JEITA consequence, fix constraints |
+| [Replacement battery recheck](replacement-battery-20261225.md) | Eight fixes: learning, fast-charge mode, cold protection, profile choice |
 | [Subsystem inventory](subsystem-inventory-20261025.md) | 105-entry map, source/build counts, SKU and hardware distinctions |
 | [Cancelled Turnip evaluation](turnip-evaluation-20261025.md) | Actual driver selection, tests, slowdown, uncertainty and stock restoration |
 | [Haptics, 2026-11-05](haptics/2026-11-05.md) | Device overlays, framework interpretation of duration patterns, and native regressions |
