@@ -72,6 +72,14 @@ They were not shipped or never started. `msm_irqbalance`, `ATFWD` and the DRM se
   [more](../evidence/full-recheck-20261224.md#messages-that-look-worse-than-they-are).
 - Git ZIP files lose symlinks and file modes. `.clang-format` in the common tree is a symlink.
 - Shutdown hangs of October are fixed. [Causes and replacement](../evidence/shutdown-upstream-review-20261025.md).
+- The camera app loads `libqti-perfd-client` too, not only the camera service. Everything that library needs must be
+  readable by apps, so the power interface is built into it. A plain shared dependency made the app log
+  "Failed to load perflock lib" at every start.
+- Check a complete start log after larger changes: `dmesg` and `logcat -b all` right after a restart. Many harmless
+  denials hide real ones, because the kernel limits how many it logs. The December 25 log had no service that
+  crashed; the lines in the init files for files that do not exist are not even logged.
+- The battery chip of a replacement battery can have an empty data page. The gauge then retries four times and
+  uses `K11A_custom`. This takes about eight seconds and is expected.
 
 ## Not proven
 
