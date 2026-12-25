@@ -27,7 +27,8 @@ retains the prior final tree and stock panel timing. No framework or kernel
 source change, diagnostic APK or temporary module is added by these commits.
 The phone measurements below used the original Alioth-scoped configuration;
 commonization passed source/build/host equivalence checks, not new testing on
-other SM8250 devices or the newly synced ROM. [Refresh](source-refresh-20261025.md).
+other SM8250 devices or the newly synced ROM.
+QPR2 (cp4a) inherits the value set through cp3a; the second flag no longer exists there.
 
 ## Build and runtime identity
 

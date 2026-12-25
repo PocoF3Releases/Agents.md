@@ -10,12 +10,10 @@ acceptance target for these changes. [Sources](../state/repositories.yaml),
 
 ## Repository ownership
 
-The optional recovery code, Magisk/APatch installers and 32 integration patches
+The optional recovery code, Magisk/APatch installers and 31 integration patches
 live in [android_bootable_recovery](https://github.com/PocoF3Releases/android_bootable_recovery).
 Follow the [source and replay workflow](../operations/framework-manifest.md#recovery-overlay).
-The regular Alioth build selects EvoX stock recovery. The December 2 move preserved the
-recovery tree and all 30 patched project trees in a fresh-clone replay.
-
+The regular Alioth build selects EvoX stock recovery.
 ## Existing-key storage and installation
 
 `system/vold/recovery/RecoveryStorage.cpp` reuses Android 17 metadata encryption,
@@ -118,13 +116,14 @@ For Virtual A/B clean installs, boot the installed OTA target successfully and c
 ## Current source replay
 
 Use the [current recovery workflow](../operations/framework-manifest.md#recovery-overlay).
-The December 19 source selection uses the enhanced recovery repository's 32-patch
-series across 31 target projects; `external/rust/crates/openssl` joined it because
-Evolution X Keystore2 now links `libopenssl`. Its preflight reported zero pending. The
-[December source evidence](../evidence/source-refresh-20261203.md) records the
-replay and installer checksums. The [November 13 check](../evidence/source-refresh-20261113.md)
-records the earlier four-patch arrangement under its original scope. Keep
-credential and device acceptance tied to their tested images.
+The series has 31 patches for 31 projects and applies to Evolution X `cnb-q2`. The last check, on December 25,
+reported zero pending. Recovery built from these sources is not tested yet. Three details matter after an update:
+
+- Evolution X Keystore2 links the Rust `libopenssl`, so `external/rust/crates/openssl` is part of the series.
+- QPR2 uses the Rust bzip2. Its patch moved from `external/bzip2` to the Rust crates.
+- `vold` leaves its statistics out of recovery and needs the page size library there.
+
+Keep credential and device acceptance tied to their tested images.
 
 The November 5 LZ4 snapshot/full-OTA experiment was withdrawn. Preserve the
 existing Virtual A/B/vendor-ramdisk selection and COW v2; do not enable that

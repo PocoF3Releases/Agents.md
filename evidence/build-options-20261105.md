@@ -70,7 +70,7 @@ unrelated existing Python 3.14 assertRaisesRegexp failure; no compatibility shim
 or test suppression was introduced. No full ROM rebuild, new OTA size measurement,
 installation or device test was performed for this configuration.
 
-The [LZ4 experiment](source-refresh-20261105.md#lz4-snapshot-configuration)
+The LZ4 snapshot and full-OTA experiment, removed at the maintainer's request,
 is absent from current branch history. The [prebuilt cleanup](prebuilt-cleanup-20261105.md) remains intact.
 Private selection, install-list and graph/test receipts remain under
 `~/evo/.repo/gms-minimal-20261105/`.

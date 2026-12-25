@@ -69,9 +69,9 @@
   <text class="label" x="283" y="351" font-size="16"><tspan x="283" dy="0">Recovery and camera</tspan></text>
   <text class="detail" x="283" y="370" font-size="13.5"><tspan x="283" dy="0">bootable/recovery · device/xiaomi/camera</tspan><tspan x="283" dy="16">vendor/xiaomi/camera</tspan></text>
   </g>
-  <g class="last" role="graphics-symbol" aria-label="Alioth ROM build, lineage_alioth-cp2a-user">
+  <g class="last" role="graphics-symbol" aria-label="Alioth ROM build, lineage_alioth-cp4a-user">
   <rect class="node" x="683" y="181" width="175" height="52" rx="7"/>
   <text class="label" x="695" y="203" font-size="16"><tspan x="695" dy="0">Alioth ROM build</tspan></text>
-  <text class="detail" x="695" y="222" font-size="13.5"><tspan x="695" dy="0">lineage_alioth-cp2a-user</tspan></text>
+  <text class="detail" x="695" y="222" font-size="13.5"><tspan x="695" dy="0">lineage_alioth-cp4a-user</tspan></text>
   </g>
 </svg>

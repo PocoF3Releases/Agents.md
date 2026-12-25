@@ -70,12 +70,12 @@ For a signed Alioth build, restore the maintainer's private signing checkout to
 `DEFAULT_SYSTEM_DEV_CERTIFICATE` selects a certificate in that checkout and
 `BUILD_VERSION_TAGS` includes `release-keys`.
 
-Current observed Android 17 manifest identity is owned by [Sources](../state/repositories.yaml). The October 9 `.repo/local_manifests` inspection was empty: the source map is therefore essential, but it is not a complete effective manifest. An existing public fork does not mean the current build still needs it.
+Current observed Android 17 manifest identity is owned by [Sources](../state/repositories.yaml). Our 21 projects are selected by `.repo/local_manifests/alioth.xml`. Back up this file. An existing public fork does not mean the current build still needs it.
 
 ```bash
 mkdir -p ~/evo
 cd ~/evo
-repo init -u https://github.com/Evolution-X/manifest -b cnb --git-lfs
+repo init -u https://github.com/Evolution-X/manifest -b cnb-q2 --git-lfs
 # Review the effective project map and required overrides before syncing.
 repo manifest -o /tmp/evo-manifest.xml
 # Run repo sync only when authorized; choose jobs for available resources.

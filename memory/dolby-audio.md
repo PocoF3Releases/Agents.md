@@ -56,7 +56,7 @@ required by the legacy HAL, consumes POLLIN-ready data and accumulates short
 reads. It terminates on backend EOF and clears poll state, and includes the
 [short-read recovery fix](../evidence/voice-message-recovery-20261025.md). This is not proof
 all Telegram/WhatsApp voice-message failures are fixed. Source identity and
-cross-repository grouping: [audit](../state/changelog-audit.md).
+cross-repository grouping: [audit](../evidence/changelog-audit-20261009.md).
 
 ## Speakers and microphones
 

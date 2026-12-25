@@ -7,7 +7,7 @@ Use [INDEX.yaml](INDEX.yaml) for discovery when the route is unclear.
 - Work from the user's outcome and completion checks. Verify the checkout, scope,
   and required tools. Keep permission tied to current user scope. Preserve
   unrelated edits and finish authorized steps.
-- Build `lineage_alioth-cp2a-user`. Use incremental builds in development and
+- Build `lineage_alioth-cp4a-user`. Use incremental builds in development and
   `m installclean` for release preparation. Choose build parallelism separately
   from sync. Full ROM builds, flashing, and history rewrites require applicable
   authorization. Native recovery lives in `~/evo`. PBRP has a separate tree.

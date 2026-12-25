@@ -6,6 +6,7 @@ Use the [project history](../memory/project-history.md) to find the milestone an
 the [validation register](../state/validation.md) to find the checks for an exact
 source or artifact. These records contain the shareable observations and their
 scope. Raw logs, stock dumps, and private device material remain local.
+Commit links in old records can point to replaced commits, and some old repositories no longer exist.
 
 ## Source, recovery and installed ROM
 
@@ -32,21 +33,14 @@ scope. Raw logs, stock dumps, and private device material remain local.
 | [December 22 Android 17 interface audit](android17-interface-audit-20261222.md) | What Android 17 asks of kernel and HALs, fixes, open tests |
 | [December 22 thermal screens, overlays and recorder](thermal-ui-overlay-recorder-20261222.md) | Thermal policy facts, overlay and prop check, restored recorder options |
 | [December 21 audio, camera and boost review](audio-camera-boost-review-20261221.md) | Volume curves, camera boosts, power hints and cpusets against stock |
-| [December 21 reference review and organization check](reference-review-20261221.md) | Fork heads, December 19 build identity, WFD startup trace, touch and speaker calibration contracts |
-| [December 21 Alioth source resync](source-refresh-20261221.md) | Four fork rebases, torch and Dolby fixes, recovery replay and builds |
+| [December 21 reference review](reference-review-20261221.md) | WFD startup trace, touch and speaker calibration contracts |
+| [December 21 Alioth source resync](source-refresh-20261221.md) | Torch and Dolby fixes, root installers, game audio, Audio HAL 6.0 |
 | [December 19 Alioth source resync and publication](source-refresh-20261219.md) | Fork rebases, attribution normalization, recovery series refresh and replay |
-| [December 6 Alioth source refresh and publication](source-refresh-20261206.md) | Repo sync, framework branch publication, recovery replay, and user build-graph check |
 | [December 6 maintained-repository audit](maintained-repos-20261206.md) | Selected refs, fork changes and host checks |
 | [December 6 ROM device check](daybreak-20261205.md#rom-device-check-december-6-rebuild) | Targeted Android checks |
-| [December 3 Alioth source refresh](source-refresh-20261203.md) | Manifest, branches and recovery replay |
-| [November 28 Alioth refresh](source-refresh-20261128.md) | Upstream ancestry and release-signed OTA |
-| [Alioth clean build and source refresh, November 20–21](source-refresh-20261120.md) | Verified ROM and recovery refs, replayed patches and clean user OTA |
-| [Full source sync, November 14](source-refresh-20261114.md) | 1,265 projects synced, recovery overlays restored; no rebuild |
-| [Final source/recovery verification, November 13](source-refresh-20261113.md) | Current heads, complete upstream coverage, exact recovery replay; no new build/device pass |
-| [ROM refresh and recording blur, November 12](source-refresh-20261112.md) | Selected sources, recovery patches and blur regressions |
-| [ROM/fork refresh, November 5](source-refresh-20261105.md) | Latest upstream replay, NFC replacement and unchanged recovery patch bundle |
-| [ROM/fork refresh, November 3](source-refresh-20261103.md) | Updated bases, preserved recovery stack and held kernel intake |
+| [Recording blur, November 12](source-refresh-20261112.md) | How blur is turned off during a recording, tests |
 | [Native A17 recovery/full OTA](evox-native-recovery-20261014.md) | Fresh user build, secure OTA, FBE and restoration |
+| [Changelog audit of October 9](changelog-audit-20261009.md) | Which feature came from which repository for the first release |
 | [Post-sync sources](post-sync-source-audit-20261011.json) | Maintained fork head verification |
 
 ## Audio, device UX and graphics

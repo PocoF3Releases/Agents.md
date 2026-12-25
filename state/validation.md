@@ -2,6 +2,8 @@
 
 ![Evidence flow](../.github/assets/validation-flow.svg)
 
+All results below are from builds before Android 17 QPR2.
+
 ## V-HAPTICS
 
 **2026-11-05 — installed HAL:** 15 VTS and 20 callback sequences passed enforcing.
@@ -129,7 +131,7 @@ WSL export/import, credential recovery or ROM build. Backups need restore testin
 
 ## V-DEVICE-20261224
 
-**2026-12-24, device-tested on the installed build.** [Full recheck](../evidence/full-recheck-20261224.md):
+**2026-12-24, device-tested on a QPR1 build.** [Full recheck](../evidence/full-recheck-20261224.md):
 start, sleep, display, touch, thermal, silent audio, cameras, radios, sensors and every usable switch.
 [Brightness, DC dimming](../evidence/device-recheck-20261224.md) · [touch rate](../evidence/touch-rate-20261224.md) ·
 [controls](../evidence/user-controls-20261224.md). Hand tests, fast charging and a position fix are open.
@@ -147,12 +149,12 @@ Current repairs are V-PBRP-20261009; branch HEAD differs from October 7 assets.
 
 ## V-SOURCE-20261009
 
-**2026-10-09 — source-checked.** [Scope](changelog-audit.md); no build/device test.
+**2026-10-09 — source-checked.** [Scope](../evidence/changelog-audit-20261009.md); no build/device test.
 
 ## V-CHANGELOG
 
 **2026-10-09 — source/host checked.** All 19 organization repositories and 16
-custom ROM inputs reviewed. [Audit](changelog-audit.md); no device test.
+custom ROM inputs reviewed. [Audit](../evidence/changelog-audit-20261009.md); no device test.
 
 ## V-HBM-RECOVERY
 
@@ -187,7 +189,7 @@ boot restored; partition unchanged. No full conformance/release.
 
 ## V-DISPLAY-20261025
 
-[Device evidence](../evidence/display-recovery-20261025.md); [resync/build](../evidence/source-refresh-20261025.md).
+[Device evidence](../evidence/display-recovery-20261025.md).
 
 ## V-SUBSYSTEM-INVENTORY-20261025
 
@@ -227,10 +229,3 @@ Dec 5: [`e1066fe` flashed](../evidence/daybreak-20261205.md).
 
 [Refresh/blur](../evidence/source-refresh-20261112.md) ·
 [max-FPS](../evidence/max-fps-recording-20261112.md). Source/host only.
-
-## V-SOURCE-20261113
-
-**2026-11-13 — source/Git/host checked.** [Final source refresh](../evidence/source-refresh-20261113.md):
-50 repos/105 heads, 41 zero-behind upstream routes, 44 build routes, 47 preserved
-checkouts and four exact recovery patch replays. Current EvoX manifest/zstd selected.
-No Android build, flash or new runtime acceptance in this refresh.

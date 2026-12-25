@@ -148,8 +148,7 @@ reference: [RichTapCoreForAndroidT](https://github.com/richtap-haptics/RichTapCo
 [October 4 evidence](../evidence/haptics/2026-10-04.md) records the temporary
 candidate, restoration, effect/gain matrix, PCM cancellation and renderer tests.
 The final two-axis review found no actionable standards defect; the remaining
-spec gap is full app-facing RichTap. `dev/alioth-richtap-compat` was fast-forwarded
-into `cnb`, then deleted locally/remotely. Latest source heads belong only in
+spec gap is full app-facing RichTap. Latest source heads belong only in
 the source map. Do not launch another full build or restore generated effects
 from these notes. Identify installed artifacts before any requested regression
 check; root is temporary research, normal playback remains enforcing/system UID.

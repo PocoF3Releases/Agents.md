@@ -1,16 +1,11 @@
 # Current state
 
-**December 24, 2026.** December 22 is the latest public build. The test phone runs newer development builds.
-They are not recorded here: only a release that reaches users gets a record, a Telegram post and a banner.
+**December 25, 2026.** The sources moved to Android 17 QPR2: Evolution X 12.6, manifest `cnb-q2`, our
+forks on `aosp-17`. This version is not fully built or tested yet. December 22 (QPR1) is the latest public build.
+Only a release that reaches users gets a record, a Telegram post and a banner. [Releases](state/releases.md).
 
-The live checkout uses optional enhanced recovery patches. The published ROM
-branches support stock recovery. Enhanced recovery PIN and local ZIP checks are
-dated. Password and Weaver on that recovery remain unverified.
-[Recovery workflow](operations/framework-manifest.md#recovery-overlay).
-
-The release record owns published and candidate builds. The November 28 signed
-OTA has its own source and artifact evidence. [Releases](state/releases.md) ·
-[November 28 build](evidence/source-refresh-20261128.md).
+The live checkout has the optional recovery patches; the published branches use stock recovery.
+Password and Weaver unlock are not verified. [Recovery workflow](operations/framework-manifest.md#recovery-overlay).
 
 | Task | Owner |
 | --- | --- |

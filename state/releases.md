@@ -45,7 +45,6 @@ Initial-release notes may describe those cumulative families once. Incremental
 future notes must exclude announced equivalents. Ultrawide true 60fps, full
 RichTap, generic FPS/battery-life gains and complete endpoint certification are
 not established. Historical VDS presence is not proof it survives current resync.
-Exact chronology and old heads remain in the original ledger linked above.
 
 ## Produce and publish notes
 
@@ -113,7 +112,7 @@ with the October 7 artifacts. October 5 asset identities remain historical.
 
 ## Final initial-build source review
 
-[Audit](changelog-audit.md) of 19 organization repositories and 16 custom ROM inputs. Source
+[Audit](../evidence/changelog-audit-20261009.md) of 19 organization repositories and 16 custom ROM inputs. Source
 completion is not rebuilt-ROM acceptance. The October 11
 [standalone recovery source](https://github.com/pbrp-alioth/device_xiaomi_alioth-pbrp) had no published assets.
 

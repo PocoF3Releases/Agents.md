@@ -2,7 +2,7 @@
 
 ![Windows and WSL tools](../.github/assets/tooling-map.svg)
 
-The tool table was checked on December 24. Use [workstation recovery](workstation-recovery.md) for backups and source setup. Set command paths explicitly and inspect existing destinations before replacing files.
+The tool table was checked on December 25. Use [workstation recovery](workstation-recovery.md) for backups and source setup. Set command paths explicitly and inspect existing destinations before replacing files.
 
 [Source/tool verification record](../evidence/source-tools-20261023.json).
 
@@ -10,15 +10,12 @@ The tool table was checked on December 24. Use [workstation recovery](workstatio
 
 | Tool | Installed version / location | Check |
 | --- | --- | --- |
-| JADX | 1.5.7, `~/tools/jadx-1.5.7/bin/jadx` | `--version` with the checkout's JDK 21 |
-| Ghidra | 12.2, `~/tools/ghidra_12.2_PUBLIC` | Needs JDK 25 from the checkout |
-| Python with NumPy, PyMuPDF, Shapely | `~/tools/re-venv/bin/python` | Used for schematics and measurements |
-| detekt, Prettier | `~/tools/check` | Kotlin and web checks |
-| cppcheck, Ruff, ShellCheck, yamllint | `~/.local/bin` | Source checks |
+| cppcheck, Prettier, Ruff, ShellCheck, yamllint | `~/.local/bin` | Source checks |
+| JADX, Ghidra, detekt, Python measuring tools | Not installed | Download them again when a task needs them |
 | Apktool, apksigner, aapt, TShark, Binwalk | Not installed | Use the checkout's `aapt2`, `apksigner` and extraction tools |
 | LLVM tools | Checkout `llvm-binutils-stable` | `llvm-objdump --version` passes |
 
-Official JADX/Ghidra release ZIP SHA-256 values matched the GitHub release asset digests. They are not on the PATH: call them by path. Ghidra 12.2 requires JDK 25; its own `support/launch.properties` selects `~/evo/prebuilts/jdk/jdk25/linux-x86`. Revisit that path if the checkout moves. No global Java/compiler replacement was made. A version/usage check is not a decompilation or device test.
+Check a downloaded release against the digest on GitHub. Ghidra 12.2 needs JDK 25; the checkout has it at `~/evo/prebuilts/jdk/jdk25/linux-x86`, to be set in Ghidra's `support/launch.properties`. JADX 1.5.7 works with `jdk21` beside it. Do not replace the global Java or compiler.
 
 The [Leanrea skill](../.agents/skills/leanrea/SKILL.md) is available in Codex user skills and this workhub; [license/provenance](../.agents/skills/leanrea/PROVENANCE.md). Use the installed Android QA/performance skills for emulator/device evidence, the kernel skill only for kernel/driver work, and Review for requested reviews. These existing plugins need no duplicate install.
 
@@ -39,9 +36,9 @@ lunch
 
 Choose the product/release/**user** combination offered by that checkout. Do not start a build merely to restore tools.
 
-For this checkout preserve `lineage_alioth-cp2a-user`. Full ROM builds require
+For this checkout preserve `lineage_alioth-cp4a-user`. Full ROM builds require
 current authorization. The maintainer's release workflow is `. build/envsetup.sh
-&& lunch lineage_alioth-cp2a-user && m installclean && m evolution`; development
+&& lunch lineage_alioth-cp4a-user && m installclean && m evolution`; development
 and fix rebuilds omit `m installclean`. Do not clean output on every iteration.
 Use `repo sync --force-sync -j50` only for authorized sync. Keep build parallelism
 separate: the verified full build used `NINJA_ARGS="--local_jobs 8 -k 0"` and
@@ -53,7 +50,7 @@ The working tree supplies build JDK/toolchains. Do not change global Java or com
 
 ## Android Clang and LLVM
 
-Recorded October 4 haptics work used r596125 for the HAL and r563880c for kernel objects. Determine the compiler from the current build configuration or recorded compiler command; directory ordering is not evidence of the selected compiler.
+The HAL and the kernel use Clang r596125. The kernel version is set in `device/xiaomi/sm8250-common/BoardConfigCommon.mk`; check there, not by folder order.
 
 ```bash
 export ANDROID_ROOT="$HOME/evo"
@@ -71,12 +68,7 @@ For convenient relinking, keep these exports in a private, reviewable environmen
 
 ## Ghidra and APK analysis
 
-Use the current installed versions listed above. Historical Ghidra 12.1.3/JADX examples are superseded. Official distributions and setup references: [Ghidra releases](https://github.com/NationalSecurityAgency/ghidra/releases), [JADX releases](https://github.com/skylot/jadx/releases), [Ghidra setup](https://github.com/NationalSecurityAgency/ghidra/blob/master/GhidraDocs/GettingStarted.md).
-
-```bash
-JAVA_HOME=~/evo/prebuilts/jdk/jdk21/linux-x86 ~/tools/jadx-1.5.7/bin/jadx --version
-~/tools/ghidra_12.2_PUBLIC/support/analyzeHeadless
-```
+Neither tool is installed now. Unpack a release outside the source tree and call it by path. Official distributions and setup references: [Ghidra releases](https://github.com/NationalSecurityAgency/ghidra/releases), [JADX releases](https://github.com/skylot/jadx/releases), [Ghidra setup](https://github.com/NationalSecurityAgency/ghidra/blob/master/GhidraDocs/GettingStarted.md).
 
 Analyze only copies in a new private directory. Do not publish proprietary APKs, ELF files, credentials or extracted personal data. Copy SQLite WAL companions before opening a database read-only. Decompiler output is a hypothesis: verify ABI, relocations, callers and instruction bytes against the exact binary. Headless startup is not a completed decompilation test. Keep saved projects before version upgrades.
 

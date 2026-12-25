@@ -2,13 +2,13 @@
 
 ![Platform locations](../.github/assets/kernel-platform.svg)
 
-Checked against the source on December 24, 2026. [Branches and heads](../state/repositories.yaml).
+Checked against the source on December 24, 2026; build target, compiler and NFC source on December 25. [Branches and heads](../state/repositories.yaml).
 
 ## How the build fits together
 
 | File | Role |
 | --- | --- |
-| `device/xiaomi/alioth/lineage_alioth.mk` | Product entry, build with `lineage_alioth-cp2a-user` |
+| `device/xiaomi/alioth/lineage_alioth.mk` | Product entry, build with `lineage_alioth-cp4a-user` |
 | `device/xiaomi/alioth/device.mk` | Inherits the common `kona.mk` and `vendor/xiaomi/alioth`, includes `device/xiaomi/camera/miuicamera.mk` |
 | `device/xiaomi/alioth/BoardConfig.mk` | `alioth_defconfig`, then the common `BoardConfigCommon.mk` |
 | `device/xiaomi/sm8250-common/kona.mk` | HALs, XiaomiParts, `vendor/xiaomi/sm8250-common` |
@@ -21,7 +21,8 @@ not change that to `everything` without a measurement.
 
 ## Kernel
 
-Linux 4.19.325 "Redline" on LineageOS' `lineage-20`, built with Clang r563880c, ThinLTO and CFI.
+Linux 4.19.325 "Redline" on LineageOS' `android_kernel_qcom_sm8250`, branch `lineage-20`. The build uses
+Clang r596125, ThinLTO and CFI.
 
 - The configuration is made of fragments: `arch/arm64/configs/vendor/xiaomi/sm8250-common.config` and
   `alioth.config`. Edit those, run `scripts/update_defconfig`, and commit the generated `alioth_defconfig`.
@@ -50,7 +51,7 @@ Rebase with the [fork script](../operations/fork-rebase.md); keep the authors of
 | --- | --- |
 | Thermal | `mi_thermald` decides. Our AIDL HAL only reports one skin value and its severity to Android |
 | Radio | `qcrild`, two slots. The modem settings are copied by `init.qcom.sh` after a hash check |
-| NFC | LineageOS' `hardware/nxp/nfc`, AIDL service. Only variants with NFC enable it, through `libinit` |
+| NFC | Evolution X's `hardware/nxp/nfc`, AIDL service. Our old client-queue patch is gone: upstream now closes the queue correctly, and keeping an old handle would break that. Only variants with NFC enable it, through `libinit` |
 | Wi-Fi | CLD3 `qca6390`. Init relabels `/data/vendor/wifi` at start; without it a stale label stops Wi-Fi |
 | Miracast | The binary must be named `wfdservice`. [Why](../evidence/reference-review-20261221.md#wi-fi-display-startup) |
 | USB | The gadget service can restart without taking Android down. [Fix](../evidence/release-smoke-20261222.md) |

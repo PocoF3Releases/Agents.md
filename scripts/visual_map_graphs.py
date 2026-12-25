@@ -95,7 +95,7 @@ GRAPHS = {
                 node("platform", "Android and Qualcomm", "frameworks/ · hardware/qcom-caf/sm8250"),
                 node("extras", "Recovery and camera", "bootable/recovery · device/xiaomi/camera", "vendor/xiaomi/camera"),
             ),
-            (node("rom", "Alioth ROM build", "lineage_alioth-cp2a-user"),),
+            (node("rom", "Alioth ROM build", "lineage_alioth-cp4a-user"),),
         ),
         (
             ("tree", "product", ""),

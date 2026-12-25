@@ -96,7 +96,7 @@ Release workflow, only when requested:
 ```bash
 cd ~/evo
 . build/envsetup.sh
-lunch lineage_alioth-cp2a-user
+lunch lineage_alioth-cp4a-user
 m installclean
 m evolution
 ```

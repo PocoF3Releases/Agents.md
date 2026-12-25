@@ -61,8 +61,7 @@ the flag off in SystemUI alone, or no process may draw the handle.
 
 ## Full ROM check
 
-Two user builds of December 22 were installed over the December 19 build through `update_engine`,
-with data and Magisk kept. Build `1797917413` adds the thumbnail fix and is the one left on the phone.
+The same checks on the phone before and after the changes, each time with a complete ROM.
 
 | Check | December 19 | December 22 |
 |---|---|---|

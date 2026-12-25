@@ -63,6 +63,11 @@ dump; it is not a device-tree toggle. No accepted generic FPS/unlocked-120fps,
 Unity/Unreal or frame-generation fix exists. Experiments remain parked. Wi-Fi downloads did get a
 [measured fix](../evidence/wifi-speed-20261223.md) in the kernel.
 
+Do not restore the rejected universal HIDL-to-AIDL shims, allocator or linker replacements, aggressive realtime
+tuning, or features of other devices. Do not enable torch intensity, the platform spatializer, head tracking,
+battery bypass or unsupported panel modes from these notes alone. Keep upstream tests, the sensor HAL code that
+Alioth needs, and the icon licenses.
+
 ## Evidence and future records
 
 [Haptics](haptics.md), [PBRP](pbrp-recovery.md), [validation](../state/validation.md)
@@ -82,7 +87,7 @@ are final local implementations, not freshly measured responsiveness or UI tests
 Alioth vendor.prop enables stock speaker tuning despite common's default-off
 gate. Android spatializer remains disabled. Profile/endpoint acoustic acceptance
 is still scoped. Exact source coverage belongs to the
-[initial-build audit](../state/changelog-audit.md).
+[initial-build audit](../evidence/changelog-audit-20261009.md).
 
 ## October 10 device/vendor service cleanup
 

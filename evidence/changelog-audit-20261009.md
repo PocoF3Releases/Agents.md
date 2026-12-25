@@ -1,5 +1,7 @@
 # Initial-build changelog implementation audit
 
+**Historical.** Heads, branches and the number of repositories are those of October 2026.
+
 **2026-10-09 — source-checked.** Enumerated the current PocoF3Releases organization,
 rechecked selected remote heads and inspected local final code/product wiring,
 maintainer change families and recorded validation. All listed tracked trees clean.
@@ -67,8 +69,8 @@ ExtraPhoto is packaged; full editor flows lack comprehensive acceptance.
 The latest refresh APK, modem image, fuel-gauge change and thermal helper need
 matching rebuilt acceptance. No replacement-battery boot cure, unlimited 120 FPS
 recording, ultrawide true 60 FPS or complete biometric certification is claimed.
-See [validation](validation.md) for historical scope and the final
-[large](telegram-initial-full.md) / [small](telegram-initial-short.md) posts.
+See [validation](../state/validation.md) for historical scope and the final
+[large](../state/telegram-initial-full.md) / [small](../state/telegram-initial-short.md) posts.
 
 ## Complete organization inventory and companion pass
 

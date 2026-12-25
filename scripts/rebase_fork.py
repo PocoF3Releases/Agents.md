@@ -4,7 +4,7 @@
 Typical kernel use (from anywhere):
   scripts/rebase_fork.py --repo ~/evo/kernel/xiaomi/sm8250 \
       --upstream https://github.com/LineageOS/android_kernel_qcom_sm8250 \
-      --upstream-branch lineage-20 --fork-remote poco-device --fork-branch aosp-17 \
+      --upstream-branch lineage-20 --fork-remote poco --fork-branch aosp-17 \
       --check-cmd 'scripts/update_defconfig --check'
 
 Stages (each is safe to rerun):

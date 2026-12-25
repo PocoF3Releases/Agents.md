@@ -1,24 +1,8 @@
-# December 21 reference review and organization check
+# December 21 reference review
 
 Labels: `source-checked` against `~/evo` at the published December 19 heads and
 against the December 19 image output. No device was connected and no ROM source
 changed. Reference checkout: references_code `fc4405966190`.
-
-## Organization and build state
-
-- PocoF3Releases has 19 repositories. All are in the
-  [ledger](../state/repositories.yaml). Every selected head matches its remote,
-  except that the ledger still held the earlier references_code `main`. The
-  local ROM checkouts match their recorded heads and have no tracked edits.
-- `aosp-16` branches remain as previous-version history. Current work uses
-  `aosp-17`, `cnb` or `lineage-24.0` as listed in the ledger.
-- `EvolutionX-17.0-20261219-alioth-12.5-Unofficial.zip` was built after the
-  resync: `user/release-keys`, security patch 2026-12-01, build timestamp
-  2026-12-19 22:27:21 UTC, SHA-256
-  `d9055c485463dcf35768b1e14a80a8ceabdcf7d13ad192e1c5d4032d79d5651f`.
-  The checkouts had reached their final heads by 20:38 UTC, so the build should
-  contain them. No resolved manifest was captured. Installation, device
-  behavior and publication are `unverified`.
 
 ## Wi-Fi Display startup
 

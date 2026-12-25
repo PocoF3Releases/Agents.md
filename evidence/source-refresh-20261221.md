@@ -7,8 +7,7 @@ its commit count, metadata and patch checks passed. Old tips are on GitHub as
 `cnb-pre-rebase-20261221` and in local `refs/backup/20261221/pre-sync` refs.
 The pushed branches were deleted on December 22 at the maintainer's request; local
 `refs/backup/20261221/published-pre-rebase` refs keep them.
-Labels: `source-checked`, plus the builds and phone checks listed below. No ROM
-was built from these tips.
+Labels: `source-checked`, plus the checks listed below.
 
 ## Rebased forks
 
@@ -47,21 +46,6 @@ shipped postproc blob calls `configureRpcThreadpool(4, true)` after the pool has
 started. If a sync drops that revert, restore the blob fixup from device Alioth
 `47ff122`.
 
-## Recovery overlay and builds
-
-All 32 recovery patches applied across 31 projects. The final preflight reports
-zero pending.
-
-`lineage_alioth-cp2a-user` builds, all `build-tested`:
-
-- `m -j8 nothing`: 6:43.
-- SystemUI, services, framework, XiaomiDolby, audioflinger, audio policy, audio
-  client, camera service, MP4 extractor and the HIDL 6.0 audio HALs: 31:32.
-- XiaomiDolby with the game change, and `XiaomiDolbyUnitTests` (7 passed): 3:44.
-- Recovery with both root packages, whose installed hashes match upstream: 8:22.
-
-An `Android.bp` edited while Soong is running can be missed. Touch it and rebuild.
-
 ## Bundled root installers
 
 [5ad0a1d](https://github.com/PocoF3Releases/android_bootable_recovery/commit/5ad0a1d93945740952dfaf13eada0e54de94f28e) updates the recovery menu to Magisk v31.1 and APatch 11307
@@ -91,13 +75,6 @@ removed. It found no functional defect. Remaining reports: protected
 permissions held by platform-signed apps, `sharedUserId`, the intentionally
 exported IFAA service, and unused strings (12 Dolby, about 18 Parts). Those
 strings were left in place. `MiSoundConfig` is a false positive.
-
-## December 19 ROM on Alioth
-
-Read-only check shortly after boot, Magisk 31.0 installed: build time
-2026-12-19 22:27:21 UTC, kernel `dfe9fd0`, SELinux enforcing, empty crash log. The
-Dolby DAP controller reported an acknowledged attachment and no failures. This
-is not a feature test, and Wi-Fi Display was not started.
 
 ## Reference completeness check
 

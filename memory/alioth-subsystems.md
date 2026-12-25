@@ -64,9 +64,7 @@ recovery overlays that must remain distinct from their public device baselines.
 `lshal` reported unavailable legacy/framework entries and a nonzero result;
 registration must not be relabelled as a passing functional test.
 
-Raw complete appendices remain local under
-`~/evo/.repo/alioth-subsystem-inventory-20261025/`. They were not uploaded as
-public logs. The portable CSV and evidence record are available in this repo.
+The raw appendices are no longer kept. The portable CSV and evidence record are in this repo.
 
 ## Prebuilt dependency policy
 

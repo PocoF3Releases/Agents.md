@@ -90,6 +90,6 @@ a complete Alioth ROM source tree or proof of current hardware acceptance.
 
 The packaged tool's implementation/refactor and fresh-clone acceptance are already
 recorded in the reference repository and ready-index guide. Keep ordinary RE on
-that pinned consumer copy. Generic tool improvements belong in ~/tools/repoindex,
+that pinned consumer copy. Generic tool improvements belong in the johnmart19/repoindex repository (clone it when needed),
 then a reviewed vendor refresh; do not fork search logic into Alioth helper scripts.
 Fresh-clone acceptance is explicit maintenance, not a normal lookup prerequisite.

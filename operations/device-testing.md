@@ -11,7 +11,7 @@ on the phone; tests run at volume 0.
 
 ## Build
 
-| Goal | Command after `source build/envsetup.sh` and `lunch lineage_alioth-cp2a-user` |
+| Goal | Command after `source build/envsetup.sh` and `lunch lineage_alioth-cp4a-user` |
 | --- | --- |
 | Whole ROM | `m evolution` |
 | Release | `m installclean`, then `m evolution` |
@@ -78,6 +78,7 @@ fingerprint, NFC tags, touch gestures, vibration strength, daylight photos, GPS 
 | The Wi-Fi address changes with each connection | Read it right before a ping |
 | `pkill ws` also matches `hwservicemanager` and restarts Android | `pkill -x` or a PID |
 | Restarting the sensors HAL restarts Android | Expected |
+| An `Android.bp` edited while Soong runs can be missed | Touch it and build again |
 | Opening hidden camera 4 with a full-size JPEG stream crashes the camera provider | It restarts; use cameras 0 and 1 |
 | Listeners in the `shell` user get no satellites or positions | Run the probe as a system process |
 | Reading `/sys/power/wakeup_count` blocks while USB is connected | Do not read it there |

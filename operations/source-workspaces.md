@@ -8,10 +8,9 @@ The [validation register](../state/validation.md) owns dated acceptance.
 
 ![Android source layout](../.github/assets/source-workspaces.svg)
 
-On December 24 all 21 build sources matched the ledger, apart from the local recovery
-commits it lists. The base EvoX manifest was at
-`201768fd6815932e6cbbf401733359b3c0291e47`. The live checkout also has manually selected product,
-vendor, kernel, and Xiaomi HAL projects and branch overrides. Read each actual
+On December 25 the Evolution X manifest was `cnb-q2` at `196dcc31c83f`.
+`.repo/local_manifests/alioth.xml` selects our 21 projects, all on `aosp-17`. The ledger lists the ones with
+local recovery commits. Read each actual
 Git top-level, HEAD, remote, and local edits before relying on the effective
 selection. Follow the [manifest workflow](framework-manifest.md) for setup.
 
@@ -32,7 +31,7 @@ The product begins in Alioth's `lineage_alioth.mk` and `device.mk`, inherits
 `device/xiaomi/sm8250-common/kona.mk`, and selects `alioth_defconfig`.
 The common board config places recovery resources in `vendor_boot`.
 The enhanced recovery preflight reported zero pending patches across
-31 target projects and 32 patches on December 19. The December 6 device record scopes the
+31 projects and 31 patches on December 25. The December 6 device record scopes the
 installed rebuild separately. [Device evidence](../evidence/daybreak-20261205.md#rom-device-check-december-6-rebuild).
 
 ## Reference and extraction checkouts

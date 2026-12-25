@@ -32,6 +32,8 @@ init files. Restore user choices in `BootCompletedReceiver.kt`: the kernel start
   for months; [it never did](../evidence/touch-rate-20261224.md) and was removed on December 24.
 - Store a choice only after the driver accepted it. If a node is missing, hide the control.
 - Per-app choices belong to the package and its signer (`PerAppProfiles.kt`). They never change the global one.
+- `dirac/DiracTileService.kt` keeps the old name of the MiSound tile so that tiles users already placed still work.
+  It is not a second sound effect.
 - Smooth Display belongs to Android Settings and the Alioth overlay, not to this app.
 
 ## Thermal profiles
@@ -90,11 +92,11 @@ answers near or far (0 or 5 cm). TCS3701 is only the light sensor.
 English is in `parts/res/values`, translations in `parts/Translations/values-*`. Keep names, placeholders
 (`%1$s`, `%d`) and escaping. When the meaning of an English text changes, remove or replace every
 translation of it: an old translation keeps the false statement alive. Keep translation-only work in its own
-commit. "Gaming" and "No limits" still have their older names in other languages.
+commit. Russian and Ukrainian still use the older names of "Gaming" and "No limits".
 
 ## Compose
 
-- Use Material 3 `1.5.0-alpha16` from the checkout, no Gradle and no newer runtime.
+- Use the Material 3 of the checkout (`1.5.0-alpha25` on QPR2), no Gradle and no newer runtime.
 - Match Android Settings: its surface colours, grouped rows with 2 dp gaps, pinned toolbar. The page scaffold
   handles system bars; do not add insets again.
 - Dragging a slider gives a 14 ms double pulse at most every 40 ms (`PartsHaptics.kt`) and respects the

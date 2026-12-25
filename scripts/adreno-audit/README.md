@@ -7,9 +7,9 @@ or replace graphics drivers.
 
 ## Build and run
 
-Use Ubuntu/WSL and an already built `lineage_alioth-cp2a-user` tree. The helpers use
+Use Ubuntu/WSL and an already built `lineage_alioth-cp4a-user` tree. The helpers use
 its Android 37 NDK sysroot/CRT, JDK, compiler, dexer and APK signer. Native probes use
-Clang r584948b; kernel validation used the device's pinned r563880c. Generated UAPI
+Clang r584948b; the October kernel checks used r563880c, the kernel now uses r596125. Generated UAPI
 headers, APKs and binaries are ignored by Git.
 
 ```bash
@@ -104,7 +104,7 @@ Build only the required runner through the normal production lunch:
 
 ```bash
 source build/envsetup.sh
-lunch lineage_alioth-cp2a-user
+lunch lineage_alioth-cp4a-user
 m -j4 out/target/product/alioth/testcases/deqp-binary/arm64/deqp-binary64
 ```
 

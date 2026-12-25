@@ -8,10 +8,7 @@ preserved before the attribution pass below. Each old tip was pushed as
 `<branch>-pre-rebase-20261219` before the expected-head leased update. At the
 maintainer's request those backup branches were deleted after publication; the
 old tips remain as local `refs/backup/20261219/<branch>` refs in the
-maintainer's checkouts. Labels: `source-checked`; the build graph is
-`build-tested` (below). This record includes no device test or ROM build; a
-[later December 19 build](reference-review-20261221.md#organization-and-build-state)
-followed.
+maintainer's checkouts. Label: `source-checked`, no device test.
 
 ## Rebased forks
 
@@ -99,12 +96,9 @@ regenerated patch reproduces the previously hand-applied overlay tree exactly.
 refreshes it, normalizes the series trailers and updates all checksums.
 
 The same Evolution X change makes `libkeystore2` link the Rust `libopenssl`. Its
-recovery variant was missing, so the first `m -j8 nothing` failed in Soong
-analysis. The series now also marks `libopenssl`, `libforeign_types` and
+recovery variant was missing, so the build setup failed. The series now also marks `libopenssl`, `libforeign_types` and
 `libforeign_types_shared` recovery-available, adding `external/rust/crates/openssl`
-as its 31st project. All 32 patches apply. The final preflight reports zero
-pending, and `lineage_alioth-cp2a-user` `m -j8 nothing` completed in 16:30
-(`build-tested` for the graph only).
+as its 31st project.
 
 ## Superseded implementation anchors
 

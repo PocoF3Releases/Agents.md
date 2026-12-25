@@ -1,39 +1,6 @@
-# ROM refresh and recording blur — November 12, 2026
+# Recording blur — November 12, 2026
 
 **Source/host checked; no Android build, installclean, flash or phone test.**
-
-## Source refresh
-
-`repo sync -n --current-branch --no-tags -j50` and
-`repo sync -l -d -j50` completed for 1,265 projects. Twelve project HEADs changed; all tracked
-trees are clean and the original untracked files remain. All pre-sync HEADs are
-protected privately. One upstream PAL repository-name/object-store migration
-needed a targeted force-sync after a verified bundle and metadata backup; its
-original source and backup ref were retained.
-
-Forty-four maintained ROM/native-recovery forks were checked: forty selected
-upstreams are contained, and four standalone device/vendor sources have no
-external replay base. Only frameworks/base needed upstream integration. The
-separate main-organization hardware/interfaces branch is also current. No
-empty rewrites were made to already-current repositories; private signing and
-camera-development repositories were excluded.
-
-Published framework head (historical `53e0061d824e3c6c571aebe95fb7bfa83258b3e6`)
-contains the latest selected
-[EvoX base](https://github.com/Evolution-X/frameworks_base/commit/c51e18250230cba3de5708e8034ae3d3c92e26f4)
-and eleven retained feature commits. Range-diff/patch IDs preserve ten unchanged
-patches; only recording blur was adapted. All eleven author identities/dates
-and existing trailers remain; translations and maximum-FPS recording stay
-separate. GitHub recognizes Codex on the ten attributed commits. Publication
-used an exact expected-head force-with-lease and its remote result was verified.
-
-The [canonical recovery integration](https://github.com/PocoF3Releases-Recovery/local_manifests/tree/cnb)
-is unchanged and matches the deployed runner/XML/mail-patch hashes. All four
-patches preflighted, applied and passed the idempotent post-check: one framework
-Keystore2 build overlay, one Alioth overlay and two common init/policy overlays.
-They remain local, outside ROM-only public branches. Device-tree overlay trees
-match their pre-sync source exactly. The kernel source did not change; earlier
-kernel build/device results keep their original source identities.
 
 ## Recording blur
 
