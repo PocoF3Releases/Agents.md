@@ -1150,70 +1150,70 @@
       "original": "6f0b584e98dd2271f0f03b01a2f36218e4f9f633",
       "current": "b0f0395eb0a2d2309511b0c1c7ff9eea95585422",
       "subject": "power: supply: ds28e16: Stop changing caller CPU affinity",
-      "author": "Ivan Martynov",
+      "author": "johnmart19",
       "topic": "shared-prerequisites"
     },
     {
       "original": "10f0ba0d5f64d72d4cf33dcb77c1fb52d0bcfe02",
       "current": "0a72bc9b16387c4b6ac4e08cb7d352ef73f140a7",
       "subject": "power: supply: Finalize alioth replacement-battery support",
-      "author": "Ivan Martynov",
+      "author": "johnmart19",
       "topic": "shared-prerequisites"
     },
     {
       "original": "c2efdd9999803114768902247f079f4023ecafe9",
       "current": "1b7ae890337b4b1f9ddcc7758042e72b2704130c",
       "subject": "power: supply: Expose valid Android battery properties",
-      "author": "Ivan Martynov",
+      "author": "johnmart19",
       "topic": "14-power-and-thermal"
     },
     {
       "original": "90fef1f8c581cc93406e8cfd0c1168afbb121e57",
       "current": "38f482f30be9c4e654e86089b022c48fdcd9d3b6",
       "subject": "gpu: msm: Harden compatibility sysfs and expose aggregate memory",
-      "author": "Ivan Martynov",
+      "author": "johnmart19",
       "topic": "15-graphics-display-iommu"
     },
     {
       "original": "cab52b6dcf118402f7c8570ee37aa81c4efd8553",
       "current": "655a4ca9fa4b70b467fa9e8d1767b6f082592094",
       "subject": "mm: userfaultfd: Commit memcg ownership before page publication",
-      "author": "Ivan Martynov",
+      "author": "johnmart19",
       "topic": "03-memory-management"
     },
     {
       "original": "1a8a5a76dced11df747779e236f92e20a83d6ee6",
       "current": "2b3c89d00f7c8e4ae1d54569de45ebff5bacb175",
       "subject": "msm: kgsl: Make pool reclaim accounting and scan bounds consistent",
-      "author": "Ivan Martynov",
+      "author": "johnmart19",
       "topic": "15-graphics-display-iommu"
     },
     {
       "original": "bc460011a8bec8f0ab2bd3c095c0a55f61db7e9d",
       "current": "18de7d1139709d06dd94ce964111e8c510a3d72e",
       "subject": "thermal: Treat Xiaomi thermal-message text as bounded data",
-      "author": "Ivan Martynov",
+      "author": "johnmart19",
       "topic": "14-power-and-thermal"
     },
     {
       "original": "b4e7ee1786e142c4d3435d9952ba821dee04fdf6",
       "current": "ad57756dccc7e5c4affe13db0aaff5941e7c78ff",
       "subject": "usb: dwc3: Pace controller run-stop status polling",
-      "author": "Ivan Martynov",
+      "author": "johnmart19",
       "topic": "13-usb"
     },
     {
       "original": "5e21c262922a2b151bccfe23ebc12306270a46d7",
       "current": "54c512e45661afb33f147b4a49b266ac76c5186e",
       "subject": "power: supply: Reject failed battery ID reads during JEITA setup",
-      "author": "Ivan Martynov",
+      "author": "johnmart19",
       "topic": "14-power-and-thermal"
     },
     {
       "original": "d1ad8a884924e8b399b58c128f9cef5c9fcbf79f",
       "current": "5aa2aa58ec109b381d410ca5827765499cbc1031",
       "subject": "arm64: dts: alioth: Restore unverified battery current limit",
-      "author": "Ivan Martynov",
+      "author": "johnmart19",
       "topic": "shared-prerequisites"
     },
     {
@@ -1591,7 +1591,7 @@
       "original": "0208540029deee8b61dcb5773c2c94c69d651feb",
       "current": "29c9385b3f24c7f8847ed926f6687f8fea7ebd8a",
       "subject": "msm: camera: jpeg: Validate Xiaomi change-base buffer bounds",
-      "author": "Ivan Martynov",
+      "author": "johnmart19",
       "topic": "17-camera-and-media"
     },
     {
