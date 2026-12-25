@@ -92,7 +92,7 @@ answers near or far (0 or 5 cm). TCS3701 is only the light sensor.
 English is in `parts/res/values`, translations in `parts/Translations/values-*`. Keep names, placeholders
 (`%1$s`, `%d`) and escaping. When the meaning of an English text changes, remove or replace every
 translation of it: an old translation keeps the false statement alive. Keep translation-only work in its own
-commit. Russian and Ukrainian still use the older names of "Gaming" and "No limits".
+commit. All 88 languages use the current names of "Gaming" and "No limits" since December 25.
 
 ## Compose
 
