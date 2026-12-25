@@ -118,11 +118,11 @@ repositories:
   - frameworks/base
   selected_ref: aosp-17
   refs:
-    aosp-17: 541bddd45fd24ba925d1a3e44df30a7c4ca9dca6
+    aosp-17: b13a98e1f368edafc093b13875e9a1318a750930
   commit_links:
-    aosp-17: https://github.com/PocoF3Releases/frameworks_base/commit/541bddd45fd24ba925d1a3e44df30a7c4ca9dca6
+    aosp-17: https://github.com/PocoF3Releases/frameworks_base/commit/b13a98e1f368edafc093b13875e9a1318a750930
   local_a17:
-    head: 63061d7e2b85f21c98bf5d7e323b05cf71b271cd
+    head: 3fcf9a3ad8cd9abb16c69d4133583a0b83a75259
     kind: authored_recovery_overlay
   observation: Eight changes and a README on Evolution X cnb-q2 8ae0eb29bb19. The local checkout adds the recovery overlay.
 - repository: https://github.com/PocoF3Releases/frameworks_native
