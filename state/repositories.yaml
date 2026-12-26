@@ -118,9 +118,9 @@ repositories:
   - frameworks/base
   selected_ref: aosp-17
   refs:
-    aosp-17: 5cdafe7f590f0b382a7190ad4bd4cfcd9e14a87d
+    aosp-17: 65f65256561dc478b7f2af65bddd972497c4e446
   commit_links:
-    aosp-17: https://github.com/PocoF3Releases/frameworks_base/commit/5cdafe7f590f0b382a7190ad4bd4cfcd9e14a87d
+    aosp-17: https://github.com/PocoF3Releases/frameworks_base/commit/65f65256561dc478b7f2af65bddd972497c4e446
   local_a17:
     head: c08873432ced024e1068c1c01e6c63bbc470fe5c
     kind: authored_recovery_overlay
