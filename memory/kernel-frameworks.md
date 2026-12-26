@@ -94,8 +94,8 @@ list them as working. Thermal protection stays on; root modules are for diagnosi
   only for 5.15 and newer.
 - `ro.bpf.kver_override` in `device_xiaomi_sm8250-common` therefore reports 5.15.200. Raise it only when the kernel has
   every function the programs of that version use. 5.15 needed `bpf_get_netns_cookie` for sock_ops
-  ([53082e3](https://github.com/PocoF3Releases/kernel_xiaomi_sm8250/commit/53082e3bf3d9)) and socket options
-  ([e66c09c](https://github.com/PocoF3Releases/kernel_xiaomi_sm8250/commit/e66c09c8b421)).
+  ([67fe5f5](https://github.com/PocoF3Releases/kernel_xiaomi_sm8250/commit/67fe5f59de60)) and socket options
+  ([a69cb0c](https://github.com/PocoF3Releases/kernel_xiaomi_sm8250/commit/a69cb0ca6312)).
 - Test without installing: start the kernel with `fastboot boot`, then run the new loader and programs in a private
   mount namespace with a fresh BPF file system. Use BusyBox `mount --make-rprivate /`; the Toybox one is ignored and
   the mounts leak into the system.
