@@ -2,7 +2,11 @@
 
 ![Evidence flow](../.github/assets/validation-flow.svg)
 
-All results below are from builds before Android 17 QPR2.
+Results below V-QPR2 are from builds before Android 17 QPR2.
+
+## V-QPR2
+
+**2026-12-26:** starts and passes first checks; hand tests open. [Record](../evidence/qpr2-first-start-20261226.md).
 
 ## V-HAPTICS
 

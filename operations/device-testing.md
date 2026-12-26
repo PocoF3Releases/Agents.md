@@ -84,8 +84,8 @@ fingerprint, NFC tags, touch gestures, vibration strength, daylight photos, GPS 
 | Reading `/sys/power/wakeup_count` blocks while USB is connected | Do not read it there |
 | Ring volume 0 leaves vibrate mode | Restore the ringer mode too |
 
-After a power cut during a build, delete output files that are empty or end in zeros before building again: the build
-system takes them as finished. Check the ones newer than the cut.
+After a build that did not stop cleanly, delete output files that are empty or end in zeros before building again: the build
+system takes them as finished. Check the newest ones.
 
 Save all settings before a test, compare them afterwards, remove your files from `/data/local/tmp`, and keep raw
 logs private: they contain network names, serial numbers and locations.

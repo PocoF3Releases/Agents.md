@@ -1,7 +1,8 @@
 # Current state
 
-**December 25, 2026.** The sources moved to Android 17 QPR2: Evolution X 12.6, manifest `cnb-q2`, our
-forks on `aosp-17`. This version is not fully built or tested yet. December 22 (QPR1) is the latest public build.
+**December 26, 2026.** The sources moved to Android 17 QPR2: Evolution X 12.6, manifest `cnb-q2`, our
+forks on `aosp-17`. It builds, starts and passed the first checks on the phone; the
+open hand tests are in the [register](state/validation.md#v-qpr2). December 22 (QPR1) is the latest public build.
 Only a release that reaches users gets a record, a Telegram post and a banner. [Releases](state/releases.md).
 
 The live checkout has the optional recovery patches; the published branches use stock recovery.

@@ -1,6 +1,7 @@
 # Replacement battery recheck — 2026-12-25
 
-**Source reviewed and compiled; not yet tested on the phone.** The eight fixes need the first QPR2 build.
+**Partly tested on the phone (December 26).** The pack is identified as `K11A_custom` 3.7 s after the kernel starts and
+fast-charge mode stays 0 on USB. Charging with a PD charger and a full learning cycle are still open.
 
 The maintainer's phone has a replacement pack. Read on the December 22 build: ID resistor 98.9 kΩ, chip
 authentic, data page 0 all `ff`, profile `K11A_custom`, learned capacity 4513 of 4520 mAh, 32 cycles,
@@ -41,5 +42,5 @@ pump limit is the lower of its own and the profile's, and failed reads disable t
 
 ## To test on the phone
 
-Start log without "verifty battery fail"; `battery_type` K11A_custom within 5 s; `fastcharge_mode` 0 on a PD charger;
+`fastcharge_mode` 0 on a PD charger;
 charging ends near 220 mA; `successful_updates` rises after a charge from below 50 %.
