@@ -99,4 +99,10 @@ list them as working. Thermal protection stays on; root modules are for diagnosi
 - Test without installing: start the kernel with `fastboot boot`, then run the new loader and programs in a private
   mount namespace with a fresh BPF file system. Use BusyBox `mount --make-rprivate /`; the Toybox one is ignored and
   the mounts leak into the system.
+- The arm64 JIT knew only the plain atomic add, although the verifier accepts all of them ("unknown atomic op code").
+  `1bcd13a985ee` adds the rest. 24 operations gave the right result on the phone, with and without LSE instructions.
+- All 15 cgroup hooks of `netd` are attached. The wakelock timer program loads since that fix.
+- Not added on purpose: `bpf_get_attach_cookie` for uprobestats (statistics that Google configures from its servers; the
+  service does not run here), and the `dmabuf` and `wakeupsources` lists (need type data of the whole kernel; the second
+  needs program type 31, which is `BPF_PROG_TYPE_FUSE` here). Kernel wakelocks are read from sysfs instead.
 - "Failed to load BPF file" for the uprobestats programs is harmless.
