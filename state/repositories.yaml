@@ -145,6 +145,16 @@ repositories:
   commit_links:
     aosp-17: https://github.com/PocoF3Releases/frameworks_opt_telephony/commit/3c069b79c2b0f388fddef18af6ee31a07160da53
   local_a17: matches_selected_ref
+- repository: https://github.com/PocoF3Releases/packages_apps_Updater
+  role: build_source
+  source_tree_paths:
+  - packages/apps/Updater
+  selected_ref: aosp-17
+  refs:
+    aosp-17: c1c76911c13aa345132eec1f8412fb6fabc68c3c
+  commit_links:
+    aosp-17: https://github.com/PocoF3Releases/packages_apps_Updater/commit/c1c76911c13aa345132eec1f8412fb6fabc68c3c
+  local_a17: matches_selected_ref
 - repository: https://github.com/PocoF3Releases/system_bpfprogs
   role: build_source
   source_tree_paths:

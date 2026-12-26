@@ -30,6 +30,16 @@ The December 23 resync dropped our copies: five commits in `frameworks/base`, on
 `hardware/interfaces`. The old branch tips are kept as `cnb-pre-rebase-20261223`, and the `pr/*` branches
 are gone. Nothing of ours is left in `bionic`, so builds use the Evolution X repository.
 
+## Offered on December 27, `cnb-q2`
+
+| Request | Fault, seen on the phone |
+|---|---|
+| [packages_apps_Updater 5](https://github.com/Evolution-X/packages_apps_Updater/pull/5) | "Install local update" failed when the screen turned off or the app was left; a failed import kept an "Install" button without a file |
+| [packages_apps_Updater 6](https://github.com/Evolution-X/packages_apps_Updater/pull/6) | The package of an installed update was never deleted (3.4 GB for a local one) |
+
+Until they are merged, `packages/apps/Updater` comes from our fork. A complete installation through the app to the other
+slot worked. Evolution X has no server entry for alioth, so the app cannot find our releases by itself.
+
 ## Not offered
 
 | Change | Reason |
