@@ -41,6 +41,7 @@ Changes since the 22.12.2026 release\
 • Maximum FPS screen recording now keeps 120 fps. Blur is turned off while recording, with a switch to keep it.\
 • Clear speaker has a stronger tone and cleans both speakers.\
 • Xiaomi Parts and Dolby move with Material 3 Expressive motion.\
+• Updater: "Install local update" no longer fails when the screen turns off or you leave the app, and its 3.4 GB copy is deleted after the restart.\
 • Removed the "Increase touch responsiveness" switch: the touch screen already runs at its full rate without it. Touch tuning per app stays.\
 \
 🛠 **Enhanced recovery**\
