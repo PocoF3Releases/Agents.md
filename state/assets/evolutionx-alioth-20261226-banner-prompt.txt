@@ -1,0 +1,14 @@
+The December 22 banner with new text; the scene, character and phones are unchanged. Edited by script (Pillow) at
+2560x1440: old text removed by filling it from its surroundings, new text and icons drawn at four times the size.
+Fonts: Roboto (cards; the second line at 75 % width) and Google Sans Flex, both from the Android tree.
+
+Text:
+EVOLUTION X / POCO F3 / ANDROID 17 QPR2 • v12.6 / 26 DEC 2026
+ANDROID 17 QPR2: New system base, new App lock
+DISPLAY: Brighter in sunlight, less flicker
+THERMAL: Fits games, calls and video chats
+NETWORK: Faster Wi-Fi downloads
+DEVICE: Power-off alarm, 120 fps capture
+BATTERY: Fixes for replacement batteries
+alioth / Redmi K40 / Mi 11X
+On the phone: Sat, Dec 26 and v12.6

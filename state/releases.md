@@ -66,15 +66,6 @@ Banner highlights must come from the same features; see
 After actual publication or explicit baseline declaration, record artifact identity
 and update current state. A draft never advances the release baseline by itself.
 
-## Later source-completed candidates
-
-Stock-backed AW8697 and LOW_TICK fallback, proximity correction, firmware touch
-controls, Parts lifecycle/refresh fixes, modem initialization/cache permissions,
-atomic thermal maps, sensor/fingerprint and battery/touch safeguards are included
-as applicable in the current initial draft. Their temporary/host/target evidence
-is not acceptance of a complete rebuilt ROM. See the owning topics and
-[V-SOURCE-20261009](validation.md#v-source-20261009).
-
 ## PBRP release
 
 **2026-10-05 — published recovery, separate from ROM release baselines.**
@@ -115,11 +106,6 @@ with the October 7 artifacts. October 5 asset identities remain historical.
 [Audit](../evidence/changelog-audit-20261009.md) of 19 organization repositories and 16 custom ROM inputs. Source
 completion is not rebuilt-ROM acceptance. The October 11
 [standalone recovery source](https://github.com/pbrp-alioth/device_xiaomi_alioth-pbrp) had no published assets.
-
-## Next-update history preparation
-
-[Workflow](../operations/changelog-history.md): immutable checkpoints and
-patch-equivalence filtering. A source checkpoint is not an artifact manifest.
 
 ## October 25 published update
 
@@ -174,6 +160,14 @@ Build `1797960466`, without the USB fix of the [later one](../evidence/release-s
 Changes since December 11: [full](telegram-20261222-full.md), [short](telegram-20261222-short.md),
 [banner](assets/evolutionx-alioth-20261222-banner.png) and
 [how it was made](assets/evolutionx-alioth-20261222-banner-prompt.txt).
-For the next post: that fix, app motion, Wi-Fi speed, DC dimming, automatic profiles, APatch in recovery, Twelve's 30-second count.
 
 Left out: burn-in protection (off on alioth), integrity spoofing.
+
+## December 26 prepared update
+
+Not published yet. First QPR2 release, v12.6. Changes since December 22: [full](telegram-20261226-full.md),
+[short](telegram-20261226-short.md), [banner](assets/evolutionx-alioth-20261226-banner.png) and
+[how it was made](assets/evolutionx-alioth-20261226-banner-prompt.txt).
+
+Left out: Quick Settings styles that the December build already had, Now Playing (ported, not new), bypass
+charging (alioth cannot do it), themes from the online catalog, and fixes for faults that never reached users.
