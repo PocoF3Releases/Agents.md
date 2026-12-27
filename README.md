@@ -1,6 +1,6 @@
-# Alioth development workhub
+# POCO F3 (alioth) development notes
 
-What we learned while building Android 17 for the POCO F3 (alioth): how each part of the phone works, what was tried, what was checked and what is still open. It is written for people and for AI agents.
+What we learned while building Android 17 for the POCO F3, Redmi K40 and Mi 11X (alioth): how each part of the phone works, what was tried, what was checked and what is still open. It is written for people and for AI agents.
 
 [Hardware](memory/hardware-reference.md) · [Project history](memory/project-history.md) · [Build guide](https://github.com/PocoF3Releases) · [Telegram](https://t.me/PocoF3_Updates)
 
