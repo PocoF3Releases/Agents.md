@@ -60,9 +60,9 @@ repositories:
   - kernel/xiaomi/sm8250
   selected_ref: aosp-17
   refs:
-    aosp-17: 1bcd13a985ee610ea6621ed3b1ec4351312aeb30
+    aosp-17: 693ea43e36718cbd124130450960e22f17124a13
   commit_links:
-    aosp-17: https://github.com/PocoF3Releases/kernel_xiaomi_sm8250/commit/1bcd13a985ee610ea6621ed3b1ec4351312aeb30
+    aosp-17: https://github.com/PocoF3Releases/kernel_xiaomi_sm8250/commit/693ea43e36718cbd124130450960e22f17124a13
   local_a17: matches_selected_ref
   observation: 'Canonical base: LineageOS/android_kernel_qcom_sm8250 lineage-20 at 09e2ef5ec889,
     current on December 24.'
@@ -88,9 +88,9 @@ repositories:
   - hardware/xiaomi
   selected_ref: aosp-17
   refs:
-    aosp-17: 856b08dbde37622f08da5f429dfe879eee0edb1d
+    aosp-17: 7a7070eaebc007453fa0cc57af6068bc79b50a72
   commit_links:
-    aosp-17: https://github.com/PocoF3Releases/hardware_xiaomi/commit/856b08dbde37622f08da5f429dfe879eee0edb1d
+    aosp-17: https://github.com/PocoF3Releases/hardware_xiaomi/commit/7a7070eaebc007453fa0cc57af6068bc79b50a72
   local_a17: matches_selected_ref
 - repository: https://github.com/PocoF3Releases/device_xiaomi_camera
   role: build_source
@@ -151,9 +151,9 @@ repositories:
   - packages/apps/Updater
   selected_ref: aosp-17
   refs:
-    aosp-17: c1c76911c13aa345132eec1f8412fb6fabc68c3c
+    aosp-17: f3190d44f5d975eebb8732b983e9cdd13d8bd729
   commit_links:
-    aosp-17: https://github.com/PocoF3Releases/packages_apps_Updater/commit/c1c76911c13aa345132eec1f8412fb6fabc68c3c
+    aosp-17: https://github.com/PocoF3Releases/packages_apps_Updater/commit/f3190d44f5d975eebb8732b983e9cdd13d8bd729
   local_a17: matches_selected_ref
 - repository: https://github.com/PocoF3Releases/system_bpfprogs
   role: build_source
