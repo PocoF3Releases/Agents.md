@@ -1,25 +1,21 @@
 ---
 name: alioth-resume
-description: Restore the correct Alioth checkout, scoped task and verification context after a handoff or compaction without launching work.
+description: Find out where Alioth work stands when a session has no usable summary, for example after a handoff, a crash or a restart. Not needed when the conversation or its summary already says what comes next.
 license: CC0-1.0
 ---
 
-# Resume alioth platform work
+# Pick up Alioth work
 
-Reread the Workhub's AGENTS.md and CURRENT_STATE.md, then follow
-`operations/continuity.md` and this chat's exact private checkpoint. Revalidate
-cwd/worktree, component roots, branch/HEAD and existing edits before continuing.
-Read only the relevant topic; never select another task by recency.
+Trust the live state over notes, since notes lag behind:
 
-This repository owns guidance/evidence, not Android sources. Resolve the task's
-actual Linux checkout (`~/evo` is the usual workspace). Use the installed
-`aosp-wsl` skill or `skills/aosp-wsl/SKILL.md`; for kernel/driver work also use the
-relevant installed kernel skill. `operations/agent-skills.md` owns other routing.
+1. The newest user message decides what to do. An old plan or log is not a request.
+2. In each repository the task touches, look at `git status`, the branch and the last commits. Compare with
+   `git ls-remote poco aosp-17`. Uncommitted edits belong to someone; keep them.
+3. Check whether something is still running or was half finished: a build, an install, a push.
+   Look at its real result before you repeat it.
+4. `CURRENT_STATE.md` and `state/repositories.yaml` say what is published. Claude's memory index
+   lists open points and tools.
 
-Keep source, host, build and runtime evidence separate. For failed/denied/uncertain
-tools follow `operations/tooling-recovery.md`. Preserve parked work and unrelated
-edits. Skills and saved plans authorize no sync, build, flash or publication;
-the current user scope and runtime approvals govern those actions.
+Then continue. For work that several sessions share, see `operations/continuity.md`.
 
-Provenance: project workflow authored for this Workhub on 2026-10-23, CC0-1.0.
-No third-party skill text or executable code is bundled here.
+Project workflow written for this workhub, CC0-1.0.

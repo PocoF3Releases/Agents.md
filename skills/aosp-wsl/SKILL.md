@@ -7,7 +7,9 @@ description: Work on AOSP repo checkouts through Windows and WSL, including scop
 
 Keep Git, repo, source indexing and builds inside the Linux filesystem. Resolve the active checkout instead of trusting an old chat path. Read applicable AGENTS.md; load only documentation relevant to the subsystem.
 
-For Windows-to-WSL commands, use `wsl -d Ubuntu --` with argument arrays. For complex commands, send a Python script over stdin; use subprocess argument arrays and explicit cwd inside it. Avoid nested PowerShell/Bash quoting. Decode ADB output as UTF-8; filter large logs before returning output. Use the ADB installation that actually sees the device, and do not start competing servers unnecessarily.
+When the agent runs on Windows, call `wsl -d Ubuntu --` with argument arrays, and send complex commands as a Python script over stdin, because nested PowerShell and Bash quoting breaks them.
+
+When the agent runs inside WSL, the phone is on the Windows side: use the Windows `adb.exe` and `fastboot.exe`, give stdin as `</dev/null`, convert paths with `wslpath -w`, and run one ADB command at a time, since parallel ones can hang the server. Stopping such a program from Linux leaves it running on Windows; end it with `taskkill.exe` by process ID and check that it is gone. Decode ADB output as UTF-8 and filter large logs.
 
 Search known repositories with `rg -n` or `git grep`; use `rg --files` for filenames. Exclude out/ and proprietary dump trees unless the task concerns them. Use an existing repoindex only after checking its freshness and CLI help; do not regenerate all indexes for a narrow lookup.
 
