@@ -32,10 +32,13 @@ are gone. Nothing of ours is left in `bionic`, so builds use the Evolution X rep
 
 ## Offered on December 27, `cnb-q2`
 
-| Request | Fault, seen on the phone |
+| Request | Fault |
 |---|---|
 | [packages_apps_Updater 5](https://github.com/Evolution-X/packages_apps_Updater/pull/5) | "Install local update" failed when the screen turned off or the app was left; a failed import kept an "Install" button without a file |
 | [packages_apps_Updater 6](https://github.com/Evolution-X/packages_apps_Updater/pull/6) | The package of an installed update was never deleted (3.4 GB for a local one) |
+| [frameworks_base 137](https://github.com/Evolution-X/frameworks_base/pull/137) | SystemUI crashed when the display rotated with Quick Settings open. Seen once, not reproduced |
+| [frameworks_native 7](https://github.com/Evolution-X/frameworks_native/pull/7) | `releaseSlot` used a slot number without a check. Found by reading |
+| [hardware_interfaces 9](https://github.com/Evolution-X/hardware_interfaces/pull/9) | The audio callback guard of request 6 was missing in `cnb-q2` |
 
 Until they are merged, `packages/apps/Updater` comes from our fork. A complete installation through the app to the other
 slot worked. Evolution X has no server entry for alioth, so the app cannot find our releases by itself.
@@ -53,3 +56,5 @@ slot worked. Evolution X has no server entry for alioth, so the app cannot find 
 | Recording size limit, recorder options | Matter of taste; upstream has its own option for longer recordings |
 | Torch recovery and its lock fix | The base change belongs to another author |
 | Xiaomi camera metadata, DAP and MiSound, recovery series | Device specific |
+| Dolby DAP control | Nothing in Evolution X uses it without our `hardware/xiaomi`. The AC-4 tables are in `cnb-q2` already |
+| MediaCodec surface generation | Already in `cnb-q2` |
