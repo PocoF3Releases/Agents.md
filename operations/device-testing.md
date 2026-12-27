@@ -6,8 +6,11 @@ Tested on December 24, 2026 with Windows platform tools called from WSL. Set the
 A=/mnt/d/platform-tools/adb.exe
 ```
 
-Building a ROM, installing and flashing need the maintainer's permission each time. Never play loud sound
-on the phone; tests run at volume 0.
+The [phone tools](../scripts/phone/README.md) cover the daily steps: health check, saving and restoring the
+settings, muting, pictures, root scripts and installing a ROM.
+
+Installing, flashing and wiping need the maintainer's OK; a request to build and install is that OK.
+Tests run at volume 0, and anything audible is asked first.
 
 ## Build
 
