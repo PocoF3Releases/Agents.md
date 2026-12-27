@@ -4,7 +4,7 @@
 
 ![Source to release evidence](../.github/assets/validation-flow.svg)
 
-**December 22 publication baseline**, confirmed December 23. Exclude features already announced through that build.
+**December 26 publication baseline**, confirmed December 27. Exclude features already announced through that build.
 
 Android 17 historical published baseline: **23.09.2026 / Evolution X v12.2**,
 from maintainer-supplied September 22/23 notes. Exact ZIP hashes/included-commit
@@ -163,11 +163,12 @@ Changes since December 11: [full](telegram-20261222-full.md), [short](telegram-2
 
 Left out: burn-in protection (off on alioth), integrity spoofing.
 
-## December 26 prepared update
+## December 26 published update
 
-Not published yet. First QPR2 release, v12.6. Changes since December 22: [full](telegram-20261226-full.md),
-[short](telegram-20261226-short.md), [banner](assets/evolutionx-alioth-20261226-banner.png) and
-[how it was made](assets/evolutionx-alioth-20261226-banner-prompt.txt).
+First QPR2 release, v12.6. Build `1798322985`, SHA-256 starting `4f4a43f7`; publication confirmed December 27. Changes
+since December 22: [full](telegram-20261226-full.md), [short](telegram-20261226-short.md),
+[banner](assets/evolutionx-alioth-20261226-banner.png) and [how it was made](assets/evolutionx-alioth-20261226-banner-prompt.txt).
+For the next post: a crash of SystemUI when the display rotates with Quick Settings open is fixed in the sources only.
 
 Left out: Quick Settings styles that the December build already had, Now Playing (ported, not new), bypass
 charging (alioth cannot do it), themes from the online catalog, and fixes for faults that never reached users.
