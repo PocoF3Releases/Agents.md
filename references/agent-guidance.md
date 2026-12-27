@@ -1,6 +1,6 @@
 # GPT-6.2 Sol and Claude Opus 5.6 in the Alioth workhub
 
-Reviewed December 6, 2026. Codex with GPT-6.2 Sol and Claude Code with
+Reviewed December 27, 2026. Codex with GPT-6.2 Sol and Claude Code with
 Claude Opus 5.6 use the same workhub. Keep the project facts and decisions in
 one set of records so either client can continue the next task.
 
@@ -12,7 +12,7 @@ through verification and any authorized publication. Ask for a material choice
 or additional authorization when the task depends on it. Report what changed,
 what was checked, and the remaining evidence limits in terms the maintainer
 can use. [OpenAI Codex best practices](https://learn.chatgpt.com/guides/best-practices) ·
-[Anthropic Opus 5.5 prompting](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-5).
+[Getting the most out of Opus 5.6](https://claude.dev/blog/getting-the-most-out-of-opus-5-6/).
 
 ## Instructions and retrieval
 

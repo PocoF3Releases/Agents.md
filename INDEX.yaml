@@ -408,6 +408,6 @@ legacy_routes:
   memory/repositories/TRACKED_HEADS.yaml: state/repositories.yaml
   memory/release-assets.md: operations/release-artwork.md
 budgets:
-  startup_bytes: 3800
-  root_rules_bytes: 1750
+  startup_bytes: 5200
+  root_rules_bytes: 3100
   topic_bytes: 10000

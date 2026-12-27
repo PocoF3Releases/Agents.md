@@ -1,12 +1,12 @@
-@AGENTS.md
-@.workhub/CLAUDE.md
+@~/Agents.md/AGENTS.md
+@~/Agents.md/CURRENT_STATE.md
 
-# Android Repo workspace
+# Evolution X source tree
 
-Start Claude Code inside this Linux checkout, including when using Windows/WSL.
-`.workhub/operations/claude-code.md` maps source, output, stock dumps, tools and
-reference checkouts. Each Android Repo project has its own Git history: inspect
-its instructions, status, branch and remote before editing or publishing.
+If the project rules above did not load, read `~/Agents.md/AGENTS.md` and
+`~/Agents.md/CURRENT_STATE.md` before starting: Claude Code asks once before it imports
+files from outside this folder.
 
-Use `.workhub` as the shared knowledge owner; do not maintain conflicting private
-memory. Old records do not authorize sync, builds, flashing or history rewrites.
+This folder is a Repo checkout, not one Git repository. Every project below it has its own
+history, remote and sometimes its own rules, so check `git status` and the branch inside the project.
+Our remote is called `poco`. The build output is `out/`; leave it out of searches.

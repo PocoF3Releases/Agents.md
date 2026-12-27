@@ -5,12 +5,10 @@ runtime, within the user's authorization. This is a workflow permission, not an
 installation, credential grant or bypass of runtime controls. Discover the live
 catalogue before reporting a capability unavailable; the catalogue can change.
 
-## Include in every delegation
+## What an agent needs
 
-Give the agent this guide, its owning topic and applicable AGENTS chain; specify
-its question, source/HEAD, output, allowed edits/tests and shared-file ownership.
-Read the matching SKILL.md before using it. Load only relevant references rather
-than every skill body. Do not restart completed lanes just to acknowledge a guide.
+Its question, the paths or revision, what is already known, the wanted result, and which
+files, builds or devices it may use. This guide helps only when the right skill is unclear.
 Keep the requested Codex model/concurrency in [maintenance](maintenance.md#internal-agents).
 
 Use skills to resolve the assigned question, not to open unrelated investigations.

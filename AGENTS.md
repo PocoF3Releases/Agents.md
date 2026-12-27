@@ -1,26 +1,42 @@
 # Alioth workhub
 
-This workhub supports POCO F3 (alioth) development on Evolution X Android 17.
-Read [CURRENT_STATE.md](CURRENT_STATE.md), then the topic that owns the task.
-Use [INDEX.yaml](INDEX.yaml) for discovery when the route is unclear.
+Notes for POCO F3 (alioth) development on Evolution X Android 17.
+[CURRENT_STATE.md](CURRENT_STATE.md) has the state and the page for each topic;
+[INDEX.yaml](INDEX.yaml) helps when the topic is unclear. Read the page a task needs, not all of them.
 
-- Work from the user's outcome and completion checks. Verify the checkout, scope,
-  and required tools. Keep permission tied to current user scope. Preserve
-  unrelated edits and finish authorized steps.
-- Build `lineage_alioth-cp4a-user`. Use incremental builds in development and
-  `m installclean` for release preparation. Choose build parallelism separately
-  from sync. Full ROM builds, flashing, and history rewrites require applicable
-  authorization. Native recovery lives in `~/evo`. PBRP has a separate tree.
-- Keep `hardware/xiaomi` standalone. Use root for diagnosis and land fixes in
-  source. Camera is finalized and reopens only on request.
-- Separate source, build, device, and user evidence. Capture and pull a fresh
-  uniquely named screenshot before inspecting it. Rerun checks when inputs,
-  failures, or uncertainty warrant it.
-- Search [prepared reference indexes](operations/repoindex.md) across both trees
-  by default. Use scoped live search for current source. Reuse ready caches
-  and rebuild indexes only for maintenance.
-- Follow [maintenance](operations/maintenance.md) when editing this repo. Run
-  `python3 scripts/check.py`. Keep private identifiers and task files out of Git.
-- After compaction or handoff, use the [continuity protocol](operations/continuity.md)
-  and [resume skill](.agents/skills/alioth-resume/SKILL.md). For tool failures,
-  use [bounded recovery](operations/tooling-recovery.md).
+## Good to know
+
+- `~/evo` holds many separate Git repositories. Our remote is `poco`, our branch `aosp-17`.
+- In `sm8250-common`, `alioth` and `frameworks/base`, local recovery commits sit on top of the published
+  ones. Put new commits below them, and push a commit ID there, because pushing `HEAD` would publish them.
+- The lunch target is `lineage_alioth-cp4a-user`. One module builds in minutes, a ROM in hours.
+- The vendor files are prebuilt. Kernel and HAL interfaces may grow, but the ones these files use must stay.
+- `hardware/xiaomi` is not part of Evolution X, so a fix offered there has to work without it.
+- [Ready indexes](operations/repoindex.md) find old Android and Qualcomm code faster than searching the trees.
+
+## How to work
+
+- Aim for the result the maintainer wants, not only the literal words.
+- Fix a fault you find in the code you are working on. Mention larger, unrelated work at the end.
+- Test as much as a mistake would cost: a text needs a look, while drivers, charging and startup need proof on
+  the phone. When a test shows something odd, follow it up; that is how real faults turn up here.
+- Say what was measured on the phone, only built, or only read, so nobody relies on an untested fix.
+- Run independent work side by side. Large builds and 3D or browser tests share the maintainer's PC, so
+  keep it usable, unless they ask for full speed.
+- Make one commit per change, with translations apart, so each can be taken or dropped alone.
+
+## Decide yourself
+
+The maintainer does not want to be asked about routine steps. Choose, do the work, commit it, push finished
+and checked commits, and report what you chose. When two ways are close, take the one that is easier to undo.
+
+Stop for an OK only where nothing can bring it back or other people see it at once: wiping data, installing or
+flashing the phone, publishing a post or release, rewriting published history, deleting work
+that is not yours, and sound that can be heard. "Build and install it" is the OK for all of its steps.
+Collect such points and bring them up once, at the end, with your recommendation.
+
+A protection the phone applies by itself gets a switch, because users want to decide without root.
+
+Skills: `alioth-device-test` for the phone, `aosp-wsl` for Android source work, `alioth-resume` when the
+state is unclear. For this repository see [maintenance](operations/maintenance.md); check it with
+`python3 scripts/check.py`.

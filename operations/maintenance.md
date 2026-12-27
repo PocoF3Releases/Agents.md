@@ -95,11 +95,9 @@ necessary sanitized excerpts with identity/scope. [Privacy boundary](../archive/
 
 ## Internal agents
 
-All assigned agents may use any relevant available skill within the current task.
-Include the [skill routing guide](agent-skills.md) in each delegation; read matching
-SKILL.md instructions and discover live tools. This grants no new subsystem work,
-credentials or override of runtime controls. Keep shared edits/build/device ownership
-explicit and completed lanes closed.
+Tell an agent the goal, the paths, what is already known and what a finished result looks like.
+Agents find skills by themselves; the [skill guide](agent-skills.md) is for unclear cases.
+Say who may edit files, build or use the phone, so two agents do not get in each other's way.
 
 Use delegation when the task and active instructions call for it. Preserve
 the selected model and effort unless the user or workflow sets a different
