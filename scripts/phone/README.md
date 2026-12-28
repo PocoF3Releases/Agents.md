@@ -24,7 +24,7 @@ Magisk, run `f3.py run install/root.sh` before the restart. It checks the image 
 The small helper `ue.jar` is built once from the ROM tree:
 
 ```bash
-E=~/evo; W=$(mktemp -d); cd ~/Agents.md/scripts/phone/install
+E=~/synkaeon; W=$(mktemp -d); cd ~/Agents.md/scripts/phone/install
 $E/prebuilts/jdk/jdk25/linux-x86/bin/javac -cp $E/prebuilts/sdk/current/system/android.jar -d $W Ue.java
 $E/out/host/linux-x86/bin/d8 --min-api 34 --lib $E/prebuilts/sdk/current/system/android.jar --output ue.jar $W/*.class
 ```

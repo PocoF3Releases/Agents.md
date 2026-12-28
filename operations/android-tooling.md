@@ -15,7 +15,7 @@ The tool table was checked on December 25. Use [workstation recovery](workstatio
 | Apktool, apksigner, aapt, TShark, Binwalk | Not installed | Use the checkout's `aapt2`, `apksigner` and extraction tools |
 | LLVM tools | Checkout `llvm-binutils-stable` | `llvm-objdump --version` passes |
 
-Check a downloaded release against the digest on GitHub. Ghidra 12.2 needs JDK 25; the checkout has it at `~/evo/prebuilts/jdk/jdk25/linux-x86`, to be set in Ghidra's `support/launch.properties`. JADX 1.5.7 works with `jdk21` beside it. Do not replace the global Java or compiler.
+Check a downloaded release against the digest on GitHub. Ghidra 12.2 needs JDK 25; the checkout has it at `~/synkaeon/prebuilts/jdk/jdk25/linux-x86`, to be set in Ghidra's `support/launch.properties`. JADX 1.5.7 works with `jdk21` beside it. Do not replace the global Java or compiler.
 
 The [Leanrea skill](../.agents/skills/leanrea/SKILL.md) is available in Codex user skills and this workhub; [license/provenance](../.agents/skills/leanrea/PROVENANCE.md). Use the installed Android QA/performance skills for emulator/device evidence, the kernel skill only for kernel/driver work, and Review for requested reviews. These existing plugins need no duplicate install.
 
@@ -38,7 +38,7 @@ Choose the product/release/**user** combination offered by that checkout. Do not
 
 For this checkout preserve `lineage_alioth-cp4a-user`. Full ROM builds require
 current authorization. The maintainer's release workflow is `. build/envsetup.sh
-&& lunch lineage_alioth-cp4a-user && m installclean && m evolution`; development
+&& lunch lineage_alioth-cp4a-user && m installclean && m synkaeon`; development
 and fix rebuilds omit `m installclean`. Do not clean output on every iteration.
 Use `repo sync --force-sync -j50` only for authorized sync. Keep build parallelism
 separate: the verified full build used `NINJA_ARGS="--local_jobs 8 -k 0"` and

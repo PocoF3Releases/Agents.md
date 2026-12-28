@@ -1,6 +1,6 @@
 # Rebase a fork onto its upstream base
 
-Every fork has one branch, `aosp-17`. Only the upstreams use other names, such as `cnb-q2`.
+Every fork has one branch, `aosp-17`. Only the upstreams use other names, such as `cnb`.
 
 ## What a history looks like
 
@@ -20,10 +20,10 @@ has no merges (kernel, device and vendor trees).
 
 ## Kernel example
 
-The path is that of this repository. Run from `~/evo` so the defconfig check finds the Android Clang prebuilts:
+The path is that of this repository. Run from `~/synkaeon` so the defconfig check finds the Android Clang prebuilts:
 
 ```bash
-python3 ~/Agents.md/scripts/rebase_fork.py --repo ~/evo/kernel/xiaomi/sm8250 --upstream https://github.com/LineageOS/android_kernel_qcom_sm8250 --upstream-branch lineage-20 --fork-remote poco --fork-branch aosp-17 --check-cmd 'scripts/update_defconfig --check'
+python3 ~/Agents.md/scripts/rebase_fork.py --repo ~/synkaeon/kernel/xiaomi/sm8250 --upstream https://github.com/LineageOS/android_kernel_qcom_sm8250 --upstream-branch lineage-20 --fork-remote poco --fork-branch aosp-17 --check-cmd 'scripts/update_defconfig --check'
 ```
 
 - No new upstream commits: it prints `nothing to rebase` and changes nothing.
@@ -38,7 +38,7 @@ python3 ~/Agents.md/scripts/rebase_fork.py --repo ~/evo/kernel/xiaomi/sm8250 --u
 - After the published tip is verified, keep the old tip as a local
   `refs/backup/YYYYMMDD/<branch>` ref and delete the remote backup branch.
 
-If upstream rewrote its branch (Evolution X force-pushes `cnb-q2`), the merge-base
+If upstream rewrote its branch (Evolution X did this with `cnb-q2`), the merge-base
 is too old and would replay rewritten upstream commits. Pass `--old-base` with
 the last upstream commit directly under our commits.
 `scripts/check_fork_bases.py` shows this as large `behind` and `ours` counts.
@@ -66,7 +66,7 @@ identity, author date, message and exact upstream commit objects.
 --check` regenerates the tracked `alioth_defconfig` and must match it. If upstream
 changes a Kconfig fragment, run `scripts/update_defconfig` without `--check` and
 add the regenerated defconfig before pushing. When the kernel is not under an
-Android tree, pass `--android-root ~/evo` to the defconfig script.
+Android tree, pass `--android-root ~/synkaeon` to the defconfig script.
 
 ## After the push
 

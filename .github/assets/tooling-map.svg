@@ -49,19 +49,19 @@
   <text class="label" x="343" y="203" font-size="16"><tspan x="343" dy="0">Device tools</tspan></text>
   <text class="detail" x="343" y="222" font-size="13.5"><tspan x="343" dy="0">ADB · fastboot</tspan></text>
   </g>
-  <g class="last" role="graphics-symbol" aria-label="Live edits and builds, ~/evo">
+  <g class="last" role="graphics-symbol" aria-label="Live edits and builds, ~/synkaeon">
   <rect class="node" x="638" y="25" width="219" height="52" rx="7"/>
   <text class="label" x="650" y="47" font-size="16"><tspan x="650" dy="0">Live edits and builds</tspan></text>
-  <text class="detail" x="650" y="66" font-size="13.5"><tspan x="650" dy="0">~/evo</tspan></text>
+  <text class="detail" x="650" y="66" font-size="13.5"><tspan x="650" dy="0">~/synkaeon</tspan></text>
   </g>
   <g class="last" role="graphics-symbol" aria-label="Reference inspection, ~/references_code · ~/miui/out">
   <rect class="node" x="638" y="103" width="219" height="52" rx="7"/>
   <text class="label" x="650" y="125" font-size="16"><tspan x="650" dy="0">Reference inspection</tspan></text>
   <text class="detail" x="650" y="144" font-size="13.5"><tspan x="650" dy="0">~/references_code · ~/miui/out</tspan></text>
   </g>
-  <g class="last" role="graphics-symbol" aria-label="Builds and device checks, ~/evo/out">
+  <g class="last" role="graphics-symbol" aria-label="Builds and device checks, ~/synkaeon/out">
   <rect class="node" x="638" y="181" width="219" height="52" rx="7"/>
   <text class="label" x="650" y="203" font-size="16"><tspan x="650" dy="0">Builds and device checks</tspan></text>
-  <text class="detail" x="650" y="222" font-size="13.5"><tspan x="650" dy="0">~/evo/out</tspan></text>
+  <text class="detail" x="650" y="222" font-size="13.5"><tspan x="650" dy="0">~/synkaeon/out</tspan></text>
   </g>
 </svg>

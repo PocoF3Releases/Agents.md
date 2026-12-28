@@ -3,7 +3,7 @@
 Use `scripts/release_history.py` inside the existing Linux checkout. This tool
 runs Git reads and optionally creates local retention refs under refs/changelog;
 it never syncs, checks out code, builds, flashes or generates release prose.
-Private working files belong below `~/evo/.repo/`, not in this repository. Output files and retention refs are
+Private working files belong below `~/synkaeon/.repo/`, not in this repository. Output files and retention refs are
 never replaced silently: use a new name for a new checkpoint.
 
 ## Comparison and eligibility

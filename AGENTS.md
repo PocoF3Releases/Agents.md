@@ -1,17 +1,17 @@
 # Alioth workhub
 
-Notes for POCO F3 (alioth) development on Evolution X Android 17.
+Notes for POCO F3 (alioth) development on Synkaeon Android 17 (Evolution X until December 28, 2026).
 [CURRENT_STATE.md](CURRENT_STATE.md) has the state and the page for each topic;
 [INDEX.yaml](INDEX.yaml) helps when the topic is unclear. Read the page a task needs, not all of them.
 
 ## Good to know
 
-- `~/evo` holds many separate Git repositories. Our remote is `poco`, our branch `aosp-17`.
+- `~/synkaeon` holds many separate Git repositories. Our remote is `poco`, our branch `aosp-17`.
 - In `sm8250-common`, `alioth` and `frameworks/base`, local recovery commits sit on top of the published
   ones. Put new commits below them, and push a commit ID there, because pushing `HEAD` would publish them.
 - The lunch target is `lineage_alioth-cp4a-user`. One module builds in minutes, a ROM in hours.
 - The vendor files are prebuilt. Kernel and HAL interfaces may grow, but the ones these files use must stay.
-- `hardware/xiaomi` is not part of Evolution X, so a fix offered there has to work without it.
+- `hardware/xiaomi` is not part of Synkaeon, so a fix offered there has to work without it.
 - [Ready indexes](operations/repoindex.md) find old Android and Qualcomm code faster than searching the trees.
 
 ## How to work

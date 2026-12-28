@@ -1,7 +1,7 @@
 @~/Agents.md/AGENTS.md
 @~/Agents.md/CURRENT_STATE.md
 
-# Evolution X source tree
+# Synkaeon source tree
 
 If the project rules above did not load, read `~/Agents.md/AGENTS.md` and
 `~/Agents.md/CURRENT_STATE.md` before starting: Claude Code asks once before it imports

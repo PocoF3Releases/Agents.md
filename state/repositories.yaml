@@ -257,7 +257,7 @@ repositories:
     head: 1c0e02bb0c45d1c95786d2668f0cb647012e3fcb
     kind: authored_recovery_overlay
 workspace:
-  android17_root: ~/evo
+  android17_root: ~/synkaeon
   recovery_workflow: operations/framework-manifest.md
   local_overlays: The checkout applies the optional recovery patch series over the published ROM sources.
 verification:

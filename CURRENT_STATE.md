@@ -1,12 +1,14 @@
 # Current state
 
-**December 26, 2026.** The sources moved to Android 17 QPR2: Evolution X 12.6, manifest `cnb-q2`, our
-forks on `aosp-17`. It builds, starts and passed the first checks on the phone; the
-open hand tests are in the [register](state/validation.md#v-qpr2). December 26 (QPR2) is the latest public build.
-Only a release that reaches users gets a record, a Telegram post and a banner. [Releases](state/releases.md).
+**December 28, 2026.** Evolution X became [Synkaeon](https://github.com/Synkaeon) (1.0, manifest `cnb`); the checkout moved
+from `~/evo` to `~/synkaeon`. Our platform forks are rebased locally, the published `aosp-17` branches are not. No Synkaeon ROM
+is built yet. Keys belong in `vendor/synkaeon-priv/keys`; without them an unofficial build silently uses others.
 
-The live checkout has the optional recovery patches; the published branches use stock recovery.
-Password and Weaver unlock are not verified. [Recovery workflow](operations/framework-manifest.md#recovery-overlay).
+The latest public build is Evolution X 12.6 (QPR2) from December 26; open hand tests are in the
+[register](state/validation.md#v-qpr2). Only a release gets a record, a post and a banner. [Releases](state/releases.md).
+
+The checkout has optional recovery patches; published branches use stock recovery. Password and Weaver
+unlock are not verified. [Recovery workflow](operations/framework-manifest.md#recovery-overlay).
 
 | Task | Owner |
 | --- | --- |

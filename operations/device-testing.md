@@ -16,8 +16,8 @@ Tests run at volume 0, and anything audible is asked first.
 
 | Goal | Command after `source build/envsetup.sh` and `lunch lineage_alioth-cp4a-user` |
 | --- | --- |
-| Whole ROM | `m evolution` |
-| Release | `m installclean`, then `m evolution` |
+| Whole ROM | `m synkaeon` |
+| Release | `m installclean`, then `m synkaeon` |
 | One app | `m XiaomiParts XiaomiDolby` |
 | Unit tests of the app | `m XiaomiPartsUnitTests` |
 | Kernel image only | `m bootimage` |

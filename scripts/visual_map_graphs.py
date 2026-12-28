@@ -28,7 +28,7 @@ GRAPHS = {
                 node("historical", "Historical source", "~/references_code"),
                 node("stock", "Stock HyperOS", "~/miui/out"),
             ),
-            (node("live", "Alioth ROM source", "~/evo"),),
+            (node("live", "Alioth ROM source", "~/synkaeon"),),
             (node("hub", "Workhub checkout", "~/Agents.md"),),
         ),
         (
@@ -87,7 +87,7 @@ GRAPHS = {
     ),
     "source-workspaces": Graph(
         (
-            (node("tree", "Alioth checkout", "~/evo"),),
+            (node("tree", "Alioth checkout", "~/synkaeon"),),
             (
                 node("product", "Product and board setup", "device/xiaomi/alioth", "device/xiaomi/sm8250-common"),
                 node("vendor", "Binaries and firmware", "vendor/xiaomi/alioth", "vendor/xiaomi/sm8250-common"),
@@ -140,7 +140,7 @@ GRAPHS = {
                 node("apps", "Stock user space", "out/{product,system,system_ext}/"),
                 node("boot", "Boot and board data", "out/{boot,vendor_boot,dtbo}/"),
             ),
-            (node("evox", "Live EvoX inputs", "~/evo"),),
+            (node("evox", "Live EvoX inputs", "~/synkaeon"),),
         ),
         (
             ("ota", "config", ""),
@@ -157,7 +157,7 @@ GRAPHS = {
     "recovery-paths": Graph(
         (
             (
-                node("native", "Native recovery", "~/evo/bootable/recovery"),
+                node("native", "Native recovery", "~/synkaeon/bootable/recovery"),
                 node("pbrp", "Standalone PBRP", "memory/pbrp-recovery.md"),
             ),
             (
@@ -204,7 +204,7 @@ GRAPHS = {
         (
             (node("stock", "Stock artifact", "~/miui/out"),),
             (node("reference", "Historical implementation", "~/references_code"),),
-            (node("live", "Current source owner", "~/evo"),),
+            (node("live", "Current source owner", "~/synkaeon"),),
         ),
         (
             ("stock", "reference", "trace interface"),
@@ -369,9 +369,9 @@ GRAPHS = {
                 node("device", "Device tools", "ADB · fastboot"),
             ),
             (
-                node("source", "Live edits and builds", "~/evo"),
+                node("source", "Live edits and builds", "~/synkaeon"),
                 node("compare", "Reference inspection", "~/references_code · ~/miui/out"),
-                node("artifacts", "Builds and device checks", "~/evo/out"),
+                node("artifacts", "Builds and device checks", "~/synkaeon/out"),
             ),
         ),
         (

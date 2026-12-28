@@ -9,7 +9,7 @@ checkout as refs/remotes/upstream-check/<branch> (no working-tree change) and
 compares that branch with the published fork revision recorded in the ledger.
 Local overlays are outside the comparison.
 
-  scripts/check_fork_bases.py [--android-root ~/evo] [--only PATH ...]
+  scripts/check_fork_bases.py [--android-root ~/synkaeon] [--only PATH ...]
 Exit status: 0 when all primary comparisons pass, 1 when a fork is behind,
 2 when a primary comparison could not be completed.
 """
@@ -103,7 +103,7 @@ def check(root, path, url, branches, fork_tip):
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--android-root", default=os.path.expanduser("~/evo"))
+    ap.add_argument("--android-root", default=os.path.expanduser("~/synkaeon"))
     ap.add_argument("--only", nargs="+")
     args = ap.parse_args(argv)
     try:

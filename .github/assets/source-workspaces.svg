@@ -39,10 +39,10 @@
   <text class="verb" x="627" y="198" font-size="12.5"><tspan x="627" dy="0">drives</tspan></text>
   <text class="verb" x="612" y="276" font-size="12.5"><tspan x="612" dy="0">builds</tspan></text>
   <text class="verb" x="616" y="354" font-size="12.5"><tspan x="616" dy="0">adds modules</tspan></text>
-  <g class="first" role="graphics-symbol" aria-label="Alioth checkout, ~/evo">
+  <g class="first" role="graphics-symbol" aria-label="Alioth checkout, ~/synkaeon">
   <rect class="node" x="22" y="181" width="142" height="52" rx="7"/>
   <text class="label" x="34" y="203" font-size="16"><tspan x="34" dy="0">Alioth checkout</tspan></text>
-  <text class="detail" x="34" y="222" font-size="13.5"><tspan x="34" dy="0">~/evo</tspan></text>
+  <text class="detail" x="34" y="222" font-size="13.5"><tspan x="34" dy="0">~/synkaeon</tspan></text>
   </g>
   <g class="middle" role="graphics-symbol" aria-label="Product and board setup, device/xiaomi/alioth, device/xiaomi/sm8250-common">
   <rect class="node" x="271" y="17" width="305" height="68" rx="7"/>

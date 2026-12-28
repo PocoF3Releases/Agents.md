@@ -6,7 +6,7 @@ how the components connect and contain selectable text.
 | Workbench | Location | Used for |
 | --- | --- | --- |
 | Shared knowledge | `~/Agents.md` | The only workhub checkout on this PC |
-| Live Android source | `~/evo` | Selected Evolution X Android 17 build inputs |
+| Live Android source | `~/synkaeon` | Selected Evolution X Android 17 build inputs |
 | Historical and stock inputs | `~/references_code`<br>`~/miui/out` | Historical source searches and stock artifact comparisons |
 
 [Standalone SVG](https://raw.githubusercontent.com/PocoF3Releases/Agents.md/main/.github/assets/workhub-hero.svg)
@@ -46,7 +46,7 @@ Start with the rules and current state, then follow the owner of the fact.
 
 ## What lives in the Android checkout
 
-Active build inputs under ~/evo. Use the source ledger to verify the selected Git revisions.
+Active build inputs under ~/synkaeon. Use the source ledger to verify the selected Git revisions.
 
 [Standalone SVG](https://raw.githubusercontent.com/PocoF3Releases/Agents.md/main/.github/assets/source-workspaces.svg)
 
@@ -63,7 +63,7 @@ Exact refs and local overlays: state/repositories.yaml
 
 ## Historical source search
 
-Search both prepared source snapshots in ~/references_code, then compare the live implementation in ~/evo.
+Search both prepared source snapshots in ~/references_code, then compare the live implementation in ~/synkaeon.
 
 [Standalone SVG](https://raw.githubusercontent.com/PocoF3Releases/Agents.md/main/.github/assets/reference-indexes.svg)
 
@@ -89,7 +89,7 @@ DumprX layout in ~/miui. Stock artifacts are local comparison inputs for EvoX.
 | Blobs and firmware | `out/vendor/lib/`<br>`out/vendor/lib64/`<br>`out/vendor/firmware/` | Compare native dependencies, firmware banks, and stock artifacts. |
 | Stock apps | `out/product/`<br>`out/system/`<br>`out/system_ext/` | Find MiSound, framework archives, and user-space behavior. |
 | Boot and DTBO | `out/boot/`<br>`out/vendor_boot/`<br>`out/dtbo/` | Read boot metadata, ramdisks, and the Alioth device tree. |
-| EvoX comparison | `~/evo` | Match a stock ABI, config, or artifact against the selected EvoX input. |
+| EvoX comparison | `~/synkaeon` | Match a stock ABI, config, or artifact against the selected EvoX input. |
 
 Record the exact stock input, the current source owner, and the check performed.
 
@@ -101,9 +101,9 @@ Choose the intended recovery source and keep its build and device evidence with 
 
 | Area | Location | Used for |
 | --- | --- | --- |
-| Stock build path | `~/evo/bootable/recovery` | The base EvoX manifest supports a stock recovery build. |
+| Stock build path | `~/synkaeon/bootable/recovery` | The base EvoX manifest supports a stock recovery build. |
 | Enhanced path | `bootable/recovery/integration/` | The optional runner checks and applies local recovery compatibility patches. |
-| ROM packaging | `~/evo/out/target/product/alioth` | Recovery resources are packaged in vendor_boot with the native ROM build. |
+| ROM packaging | `~/synkaeon/out/target/product/alioth` | Recovery resources are packaged in vendor_boot with the native ROM build. |
 | Standalone PBRP | [PBRP recovery topic](memory/pbrp-recovery.md) | Standalone Android 14 source and separate acceptance. |
 
 Use state/validation.md to match the recovery image to the recorded credential and install tests.
@@ -133,7 +133,7 @@ Use the same input identity throughout the comparison and record what the eviden
 | --- | --- | --- | --- |
 | 1 | Identify | `~/miui/out` | Pin the stock artifact, partition and ABI or configuration. |
 | 2 | Trace | `~/references_code` | Locate the historical interface or implementation with a bounded search. |
-| 3 | Compare | `~/evo` | Check the current caller, selected implementation and packaged input. |
+| 3 | Compare | `~/synkaeon` | Check the current caller, selected implementation and packaged input. |
 
 Record the result in the technical topic and link dated evidence when it changes a decision.
 
@@ -146,7 +146,7 @@ Follow each identity from selected source through build, device checks and publi
 | Step | Stage | Location | Used for |
 | --- | --- | --- | --- |
 | 1 | Source | `state/repositories.yaml` | Record the exact component refs, local overlays, and manifest. |
-| 2 | Build | `~/evo/out/target/product/alioth` | Match the artifact and hash to the build source snapshot. |
+| 2 | Build | `~/synkaeon/out/target/product/alioth` | Match the artifact and hash to the build source snapshot. |
 | 3 | Device | `state/validation.md`<br>`evidence/` | Record the installed or temporary image and what was tested. |
 | 4 | Publication | `state/releases.md` | Bind release notes and publication to the confirmed artifact. |
 
@@ -261,8 +261,8 @@ Choose the right host and tool for the live source, existing artifacts, or devic
 | Area | Location | Used for |
 | --- | --- | --- |
 | Desktop clients | `Windows`<br>`Codex / Claude Code` | Use the active client and check which tools it exposes. |
-| Source tools | `Ubuntu WSL`<br>`~/evo` | Use Git, Repo, ripgrep, and the checkout toolchain. |
+| Source tools | `Ubuntu WSL`<br>`~/synkaeon` | Use Git, Repo, ripgrep, and the checkout toolchain. |
 | Reference tools | `~/references_code`<br>`~/miui/out` | Search historical source and inspect extracted stock binaries or configs. |
-| Device and output | `ADB / fastboot`<br>`~/evo/out` | Match the image to the intended check and keep one ADB server owner. |
+| Device and output | `ADB / fastboot`<br>`~/synkaeon/out` | Match the image to the intended check and keep one ADB server owner. |
 
 See the host and Android tooling guides for checked commands and recovery steps.

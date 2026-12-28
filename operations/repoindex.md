@@ -4,7 +4,7 @@ Use [references_code main](https://github.com/PocoF3Releases/references_code/tre
 for historical Android/Qualcomm searches. Read its short `AGENTS.md`, then only the
 needed [search guide](https://github.com/PocoF3Releases/references_code/blob/main/docs/SEARCH.md).
 The ready bundles select both trees by default. Do not rebuild, benchmark or run
-a deep audit at chat startup. This snapshot is separate from active `~/evo`.
+a deep audit at chat startup. This snapshot is separate from active `~/synkaeon`.
 
 ## Use the ready checkout
 
@@ -87,7 +87,7 @@ fixture checks are explicit acceptance, not a reason to rebuild the real indexes
 
 ## Active build tree and historical indexes
 
-The ready historical references are separate from `~/evo`. For active source edits,
+The ready historical references are separate from `~/synkaeon`. For active source edits,
 use bounded scoped `rg`/`git grep` and verify the actual owning source. A build-tree
 index requires its own freshness check; the old [V-INDEX](../state/validation.md#v-index)
 is historical and does not establish current coverage.

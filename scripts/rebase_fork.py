@@ -2,7 +2,7 @@
 """Rebase a linear PocoF3Releases fork branch onto its updated upstream base.
 
 Typical kernel use (from anywhere):
-  scripts/rebase_fork.py --repo ~/evo/kernel/xiaomi/sm8250 \
+  scripts/rebase_fork.py --repo ~/synkaeon/kernel/xiaomi/sm8250 \
       --upstream https://github.com/LineageOS/android_kernel_qcom_sm8250 \
       --upstream-branch lineage-20 --fork-remote poco --fork-branch aosp-17 \
       --check-cmd 'scripts/update_defconfig --check'

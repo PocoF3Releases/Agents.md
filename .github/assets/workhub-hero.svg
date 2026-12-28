@@ -40,10 +40,10 @@
   <text class="label" x="34" y="125" font-size="16"><tspan x="34" dy="0">Stock HyperOS</tspan></text>
   <text class="detail" x="34" y="144" font-size="13.5"><tspan x="34" dy="0">~/miui/out</tspan></text>
   </g>
-  <g class="middle" role="graphics-symbol" aria-label="Alioth ROM source, ~/evo">
+  <g class="middle" role="graphics-symbol" aria-label="Alioth ROM source, ~/synkaeon">
   <rect class="node" x="345" y="64" width="190" height="52" rx="7"/>
   <text class="label" x="357" y="86" font-size="16"><tspan x="357" dy="0">Alioth ROM source</tspan></text>
-  <text class="detail" x="357" y="105" font-size="13.5"><tspan x="357" dy="0">~/evo</tspan></text>
+  <text class="detail" x="357" y="105" font-size="13.5"><tspan x="357" dy="0">~/synkaeon</tspan></text>
   </g>
   <g class="last" role="graphics-symbol" aria-label="Workhub checkout, ~/Agents.md">
   <rect class="node" x="668" y="64" width="190" height="52" rx="7"/>

@@ -62,9 +62,9 @@
   <text class="label" x="327" y="281" font-size="16"><tspan x="327" dy="0">Boot and board data</tspan></text>
   <text class="detail" x="327" y="300" font-size="13.5"><tspan x="327" dy="0">out/{boot,vendor_boot,dtbo}/</tspan></text>
   </g>
-  <g class="last" role="graphics-symbol" aria-label="Live EvoX inputs, ~/evo">
+  <g class="last" role="graphics-symbol" aria-label="Live EvoX inputs, ~/synkaeon">
   <rect class="node" x="705" y="142" width="152" height="52" rx="7"/>
   <text class="label" x="717" y="164" font-size="16"><tspan x="717" dy="0">Live EvoX inputs</tspan></text>
-  <text class="detail" x="717" y="183" font-size="13.5"><tspan x="717" dy="0">~/evo</tspan></text>
+  <text class="detail" x="717" y="183" font-size="13.5"><tspan x="717" dy="0">~/synkaeon</tspan></text>
   </g>
 </svg>

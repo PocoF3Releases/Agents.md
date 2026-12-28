@@ -8,20 +8,20 @@ specific to Claude Code. Checked on December 27, 2026 against the
 
 ## Start
 
-Open `~/evo` as the project folder: in Claude Desktop through WSL, or with `claude` if the
+Open `~/synkaeon` as the project folder: in Claude Desktop through WSL, or with `claude` if the
 CLI is installed in Linux. Opus 5.6 at medium effort is the default and fits most work here.
 Raise the effort for hard driver or framework faults instead of writing "think hard" in a prompt.
 
 ## How the rules reach a session
 
 Claude Code reads `CLAUDE.md` from the start folder and its parents. A CLAUDE.md in a
-subfolder loads only when Claude works on a file there, so starting in `~/evo` does not load
+subfolder loads only when Claude works on a file there, so starting in `~/synkaeon` does not load
 this repository by itself. After a new checkout, install the entry file and the skills:
 
 ```bash
-cp ~/Agents.md/templates/android-root-CLAUDE.md ~/evo/CLAUDE.md
-mkdir -p ~/evo/.claude/skills
-for s in ~/Agents.md/.agents/skills/* ~/Agents.md/skills/*; do ln -sfn "$s" ~/evo/.claude/skills/; done
+cp ~/Agents.md/templates/android-root-CLAUDE.md ~/synkaeon/CLAUDE.md
+mkdir -p ~/synkaeon/.claude/skills
+for s in ~/Agents.md/.agents/skills/* ~/Agents.md/skills/*; do ln -sfn "$s" ~/synkaeon/.claude/skills/; done
 ```
 
 The first start asks whether the files from `~/Agents.md` may be imported. `/context` and

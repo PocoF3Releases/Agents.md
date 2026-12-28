@@ -40,10 +40,10 @@ wsl --list --online
 
 An imported distro may start as root. Confirm the existing Linux user, then set `[user]` / `default=<existing-linux-user>` in `/etc/wsl.conf`; restart that distro when no tasks are running. Preserve its other configuration. Do not assume a Windows username is the Linux username. The latest inspected environment is Ubuntu 26.04.1 LTS. Use the checkout-provided JDK for builds; analysis tools may require their own JDK.
 
-Keep Android source inside the Linux filesystem, such as `~/evo`, rather than `/mnt/c`. Access it from Windows with `\\wsl.localhost\<distro>\home\<linux-user>\evo`. After a Windows rename or distro import, update workspace shortcuts and tool paths instead of hardcoding the former account name. Run Linux tools through Bash:
+Keep Android source inside the Linux filesystem, such as `~/synkaeon`, rather than `/mnt/c`. Access it from Windows with `\\wsl.localhost\<distro>\home\<linux-user>\evo`. After a Windows rename or distro import, update workspace shortcuts and tool paths instead of hardcoding the former account name. Run Linux tools through Bash:
 
 ```powershell
-wsl -d Ubuntu -- bash -lc 'cd ~/evo && git -C hardware/xiaomi status --short --branch'
+wsl -d Ubuntu -- bash -lc 'cd ~/synkaeon && git -C hardware/xiaomi status --short --branch'
 ```
 
 Use a Bash script or pipe a Python script to `wsl -d Ubuntu -- python3 -` for complex operations; avoid interpolating PowerShell variables into shell code.
@@ -63,19 +63,19 @@ Read AGENTS.md, CURRENT_STATE.md, then only the task's topic. The optional [Andr
 
 ## Restore Android source deliberately
 
-Use the saved effective manifest when available. For a clean checkout, follow [AOSP setup](https://source.android.com/docs/setup/start/requirements) and [source download](https://source.android.com/docs/setup/download), plus the selected Evolution X branch's instructions. Install its required host dependencies, Git LFS and the official Repo launcher. Keep signing keys private. Reauthenticate Git remotes using your chosen credential manager.
+Use the saved effective manifest when available. For a clean checkout, follow [AOSP setup](https://source.android.com/docs/setup/start/requirements) and [source download](https://source.android.com/docs/setup/download), plus the selected Synkaeon branch's instructions. Install its required host dependencies, Git LFS and the official Repo launcher. Keep signing keys private. Reauthenticate Git remotes using your chosen credential manager.
 
 For a signed Alioth build, restore the maintainer's private signing checkout to
-`vendor/evolution-priv/keys`. Before compiling, confirm
+`vendor/synkaeon-priv/keys`. Before compiling, confirm
 `DEFAULT_SYSTEM_DEV_CERTIFICATE` selects a certificate in that checkout and
 `BUILD_VERSION_TAGS` includes `release-keys`.
 
 Current observed Android 17 manifest identity is owned by [Sources](../state/repositories.yaml). Our 21 projects are selected by `.repo/local_manifests/alioth.xml`. Back up this file. An existing public fork does not mean the current build still needs it.
 
 ```bash
-mkdir -p ~/evo
-cd ~/evo
-repo init -u https://github.com/Evolution-X/manifest -b cnb-q2 --git-lfs
+mkdir -p ~/synkaeon
+cd ~/synkaeon
+repo init -u https://github.com/Synkaeon/manifest -b cnb --git-lfs
 # Review the effective project map and required overrides before syncing.
 repo manifest -o /tmp/evo-manifest.xml
 # Run repo sync only when authorized; choose jobs for available resources.
@@ -83,7 +83,7 @@ repo manifest -o /tmp/evo-manifest.xml
 
 Reconcile each necessary override by its existing manifest project name/path using a local manifest; do not add a second project at the same path. Consult the source map for Android 17 refs, then compare upstream for already merged fixes. Keep `hardware/xiaomi` standalone. Both camera repositories are mandatory device integration. Fetch LFS content for camera/vendor projects and verify real blobs rather than pointer files. Do not clone over a nonempty checkout or use force-sync/reset to hide divergence.
 
-The active Android 17 checkout is `~/evo`; verify its current upstream manifest and local overrides. User builds only; no full ROM build is started by this recovery procedure.
+The active Android 17 checkout is `~/synkaeon`; verify its current upstream manifest and local overrides. User builds only; no full ROM build is started by this recovery procedure.
 
 ## Completion checkpoint
 

@@ -30,7 +30,7 @@ versions and interface details belong in [ready indexes](repoindex.md).
    Separate ELF virtual addresses from decompiler image-base offsets; honor Thumb
    metadata, endianness and pointer width. A truncated body, guessed prototype or
    isolated probe crash is not a proven production defect.
-6. Compare with current ~/evo source and installed/build identities, then the
+6. Compare with current ~/synkaeon source and installed/build identities, then the
    relevant acceptance record. Adapt historical APIs rather than importing old
    framework code or enabling every optional property. Missing hits remain unknown.
 7. Implement only useful compatible fixes within the authorized task; preserve
