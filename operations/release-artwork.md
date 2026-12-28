@@ -10,12 +10,12 @@ in validation, separate from Telegram copy.
 
 Use an Arknights-inspired industrial/dystopian composition and a red-and-black
 palette: dark city towers, angular tactical panels, restrained red lights and
-accents, white readable typography and a red Evolution X accent. Both Arknights
+accents, white readable typography and a red accent. Both Arknights
 styling and red/black are required for this series. The supplied September 22
 banner is the visual reference, not current release metadata or feature evidence.
 
 Default composition: landscape 16:9, overlapping front/rear black POCO F3 phones
-on the left, Evolution X/device title above organized changelog panels on the
+on the left, Synkaeon/device title above organized changelog panels on the
 right. Match the front-screen wallpaper to the scene. Keep 2–4 concise bullets
 per panel, generous spacing and readable text at Telegram preview size. Avoid
 clutter, excessive glow and tiny technical paragraphs.

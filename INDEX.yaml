@@ -26,7 +26,7 @@ subsystems:
     keywords: [alioth, source, workspaces, repo, repositories, checkout, manifest, repo map, branch, vendor, poco]
     source_paths: [device/xiaomi/alioth, device/xiaomi/sm8250-common, kernel/xiaomi/sm8250, hardware/xiaomi]
   manifest:
-    title: EvoX source selection and enhanced recovery integration
+    title: Synkaeon source selection and enhanced recovery integration
     status: maintained
     memory: operations/framework-manifest.md
     keywords: [sync, manifest, native recovery, enhanced recovery, recovery overlay, stock recovery, vendor_boot]

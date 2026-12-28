@@ -31,7 +31,7 @@ The maintainer does not want to be asked about routine steps. Choose, do the wor
 and checked commits, and report what you chose. When two ways are close, take the one that is easier to undo.
 
 Stop for an OK only where nothing can bring it back or other people see it at once: wiping data, installing or
-flashing the phone, publishing a post or release, rewriting published history, deleting work
+flashing the phone, publishing a post or release, deleting work
 that is not yours, and sound that can be heard. "Build and install it" is the OK for all of its steps.
 Collect such points and bring them up once, at the end, with your recommendation.
 

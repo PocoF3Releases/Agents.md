@@ -9,8 +9,8 @@ Test results stay in the [validation register](../state/validation.md).
 
 Follow the [main organization build guide](https://github.com/PocoF3Releases/.github/blob/main/profile/README.md)
 for the manual branch and path selections. The default Alioth build uses the
-Evolution X manifest and stock EvoX `bootable/recovery`. The NXP HAL is
-Evolution X's too. Keep release signing keys and the companion GitLab camera source in
+Synkaeon manifest and stock Synkaeon `bootable/recovery`. The NXP HAL is
+Synkaeon's too. Keep release signing keys and the companion GitLab camera source in
 their documented paths. After sync, verify the selected Git heads before building.
 
 The live checkout uses `.repo/local_manifests/alioth.xml`, which selects all our repositories on `aosp-17`.
@@ -26,13 +26,13 @@ compare the two checked-out HEADs with the ledger before using either fork.
 For optional enhanced recovery, use the
 [single-repository integration guide](https://github.com/PocoF3Releases/android_bootable_recovery/tree/aosp-17/integration).
 Select its `aosp-17` at `bootable/recovery` and use the runner in `integration/`.
-The 31 patches cover 31 projects. A successful final check reports zero pending patches.
+The 29 patches cover 29 projects; the parts for the phone itself are commits in the device trees. A successful final check reports zero pending patches.
 A repo sync removes these local commits; run the script again after it. The standard ROM remains
 `lineage_alioth-cp4a-user`. Keep the recovery overlay commits local.
 
 ## Maintained repository ownership
 
-Preserve Evolution-X/LineageOS fork relationships and imported authorship.
+Preserve Synkaeon/LineageOS fork relationships and imported authorship.
 The optional recovery integration contains the shared-source compatibility patches. Keep the explicit qcom/sm8250 kernel base from the source ledger; do not
 substitute a differently named Xiaomi kernel repository.
 

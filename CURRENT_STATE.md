@@ -1,10 +1,12 @@
 # Current state
 
-**December 28, 2026.** Evolution X became [Synkaeon](https://github.com/Synkaeon) (1.0, manifest `cnb`); the checkout moved
-from `~/evo` to `~/synkaeon`. Our platform forks are rebased locally, the published `aosp-17` branches are not. No Synkaeon ROM
-is built yet. Keys belong in `vendor/synkaeon-priv/keys`; without them an unofficial build silently uses others.
+**December 29, 2026.** Base: [Synkaeon](https://github.com/Synkaeon) 1.0 (`cnb`), checkout `~/synkaeon`, signed with Synkaeon's
+private keys in `vendor/synkaeon-priv/keys`: moving from an older release needs a data wipe. A full build runs on the phone.
 
-The latest public build is Evolution X 12.6 (QPR2) from December 26; open hand tests are in the
+The phone becomes an official device: it must build on the unchanged tree with its own repositories. That layout is local until
+the device trees go to `alioth` branches. ROM-side forks are temporary; what helps other phones goes to Synkaeon as pull requests.
+
+The latest public release is Evolution X 12.6 (QPR2) from December 26; open hand tests are in the
 [register](state/validation.md#v-qpr2). Only a release gets a record, a post and a banner. [Releases](state/releases.md).
 
 The checkout has optional recovery patches; published branches use stock recovery. Password and Weaver

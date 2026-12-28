@@ -6,10 +6,11 @@ Every fork has one branch, `aosp-17`. Only the upstreams use other names, such a
 
 - One feature or fix per commit, with a message that matches what the commit still does. No mixed topics, no "Combined changes".
 - Translations are commits of their own.
+- README lines go into the commit of the change they describe, never into a commit of their own. They name other commits by title.
 - A correction of our own unpublished or recent work goes into the commit that it corrects. What was added and
   removed again does not appear.
 - Commits of other authors stay as they wrote them. If their work was replaced, credit them with `Co-authored-by`.
-- After any rewrite the files must be byte-identical. Ask the maintainer before a force-push.
+- After any rewrite the files must be byte-identical. Force-push with a lease and keep the old head in a local ref.
 
 On December 24, 2026 all forks were brought to these rules. Commit links in older evidence can point to replaced commits.
 

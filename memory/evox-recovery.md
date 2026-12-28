@@ -111,15 +111,15 @@ APatch (11307 since [December 21](../evidence/source-refresh-20261221.md#bundled
 
 Wi-Fi startup repairs stale labels by forcing restorecon of `/data/vendor/wifi` in common-device post-fs-data. An unlabeled cnss socket caused enforcing unlink/bind failures; relabelling restored Wi-Fi with APatch active. Existing vendor_init relabelfrom/relabelto permissions cover the repair; no broad allow rule or saved-network deletion is needed.
 
-For Virtual A/B clean installs, boot the installed OTA target successfully and confirm snapshot merge completion before requesting a factory reset. Wiping an unverified target without a forward-merge indicator intentionally marks it unbootable and restores the old slot (`SnapshotManager::HandleImminentDataWipe`). Do not bypass this guard or erase metadata to force the update.
+For Virtual A/B clean installs, boot the installed OTA target successfully and confirm snapshot merge completion before requesting a factory reset. Wiping an unverified target without a forward-merge indicator intentionally marks it unbootable and restores the old slot (`SnapshotManager::HandleImminentDataWipe`). Do not bypass this guard or erase metadata to force the update. `install.sh --erase` lets the update engine schedule the wipe with that indicator; it worked on December 28.
 
 ## Current source replay
 
 Use the [current recovery workflow](../operations/framework-manifest.md#recovery-overlay).
-The series has 31 patches for 31 projects and applies to Evolution X `cnb-q2`. The last check, on December 25,
+The series has 29 patches for 29 projects and applies to Synkaeon `cnb`; the two parts for the phone are commits in the device trees. The last check, on December 25,
 reported zero pending. Recovery built from these sources is not tested yet. Three details matter after an update:
 
-- Evolution X Keystore2 links the Rust `libopenssl`, so `external/rust/crates/openssl` is part of the series.
+- Synkaeon Keystore2 links the Rust `libopenssl`, so `external/rust/crates/openssl` is part of the series.
 - QPR2 uses the Rust bzip2. Its patch moved from `external/bzip2` to the Rust crates.
 - `vold` leaves its statistics out of recovery and needs the page size library there.
 
