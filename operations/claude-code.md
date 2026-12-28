@@ -38,6 +38,9 @@ The first start asks whether the files from `~/Agents.md` may be imported. `/con
 Keep memory short: `MEMORY.md` is an index, and only its first 200 lines or 25 KB load. Each
 note holds one fact or preference. Move finished work logs out of the folder.
 
+Memory belongs to the folder path. After moving the checkout, copy `memory/` into the project folder of the
+new path, or the next session starts without it. This happened with the move from `~/evo` to `~/synkaeon`.
+
 ## Write instructions for current models
 
 - Say what is wanted, why, and how the result is checked. Leave the steps to the model.
