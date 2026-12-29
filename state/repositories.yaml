@@ -60,9 +60,9 @@ repositories:
   - kernel/xiaomi/sm8250
   selected_ref: aosp-17
   refs:
-    aosp-17: 54e1545d3f8aec7c8e2d0efbca0c37dbb4c109e5
+    aosp-17: 34aefe26f9583363a2a8bcedecabd0afba793e70
   commit_links:
-    aosp-17: https://github.com/PocoF3Releases/kernel_xiaomi_sm8250/commit/54e1545d3f8aec7c8e2d0efbca0c37dbb4c109e5
+    aosp-17: https://github.com/PocoF3Releases/kernel_xiaomi_sm8250/commit/34aefe26f9583363a2a8bcedecabd0afba793e70
   local_a17: matches_selected_ref
   observation: 'Canonical base: LineageOS/android_kernel_qcom_sm8250 lineage-20 at 09e2ef5ec889,
     current on December 24.'

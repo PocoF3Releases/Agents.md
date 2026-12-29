@@ -31,3 +31,5 @@ $E/out/host/linux-x86/bin/d8 --min-api 34 --lib $E/prebuilts/sdk/current/system/
 
 Checked on December 27, 2026: every `f3.py` command on the phone; `install.sh` only with `--print`, where
 it gave the same script that installed the December 26 release. A full install with this version is still open.
+
+`kernel.sh [write]` puts a kernel `Image` from `/data/local/tmp` into the running slot and keeps Magisk. Without `write` it only checks the new image.
