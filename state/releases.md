@@ -48,23 +48,12 @@ not established. Historical VDS presence is not proof it survives current resync
 
 ## Produce and publish notes
 
-Use [current sources](repositories.yaml) and [scoped validation](validation.md).
-Group user-visible behavior; omit reverted experiments, docs/build tooling and
-rebased equivalents.
-Use bold Telegram headings and explicit Markdown hard breaks for Unicode bullet
-lines and blank spacing, so rendered GitHub copy does not collapse paragraphs.
-Copy rendered text into Telegram; raw Markdown contains formatting escapes. For an initial post, summarize cumulative supported features;
-for an update, compare with its actual published semantic baseline.
+See [Telegram posts](../operations/telegram-posts.md).
 
-[Full Telegram post](telegram-initial-full.md) and
-[short Telegram post](telegram-initial-short.md) are the October 9 initial-release
-copy. They follow grouped emoji headings; the short copy keeps only highlights.
-No message was sent. Confirm matching artifact inclusion before publication.
-Do not invent a build date, version, download link or install requirement.
-Banner highlights must come from the same features; see
-[artwork](../operations/release-artwork.md).
-After actual publication or explicit baseline declaration, record artifact identity
-and update current state. A draft never advances the release baseline by itself.
+## December 30 draft, Synkaeon 1.0
+
+First official release: [full](telegram-20261230-full.md), [short](telegram-20261230-short.md). Compared with the
+December 26 release. Waits for the merge of the OTA pull request.
 
 ## PBRP release
 
