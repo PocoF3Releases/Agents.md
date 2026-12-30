@@ -30,7 +30,7 @@ subsystems:
     status: maintained
     memory: operations/framework-manifest.md
     keywords: [sync, manifest, native recovery, enhanced recovery, recovery overlay, stock recovery, vendor_boot]
-    source_paths: [bootable/recovery, device/xiaomi/alioth, device/xiaomi/sm8250-common, frameworks/base, hardware/interfaces]
+    source_paths: [bootable/recovery, device/xiaomi/alioth, device/xiaomi/sm8250-common, frameworks/base]
   stock_firmware:
     title: Alioth stock HyperOS extraction and artifact comparisons
     status: maintained

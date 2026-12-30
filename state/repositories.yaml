@@ -115,13 +115,13 @@ repositories:
   - frameworks/base
   selected_ref: aosp-17
   refs:
-    aosp-17: c795b6da5e0df40620643ee11b86a23c076bc32f
+    aosp-17: 0032fb5a5401a38e307aae9351d06d39f82e954e
   commit_links:
-    aosp-17: https://github.com/PocoF3Releases/frameworks_base/commit/c795b6da5e0df40620643ee11b86a23c076bc32f
+    aosp-17: https://github.com/PocoF3Releases/frameworks_base/commit/0032fb5a5401a38e307aae9351d06d39f82e954e
   local_a17:
-    head: c08873432ced024e1068c1c01e6c63bbc470fe5c
+    head: 9b4d5cc466a0bbbc815ae972154a3af8d82023f8
     kind: authored_recovery_overlay
-  observation: Eight changes and a README on Synkaeon cnb. The local checkout adds the recovery overlay.
+  observation: Four changes on Synkaeon cnb. The local checkout adds the recovery overlay.
 - repository: https://github.com/PocoF3Releases/frameworks_native
   role: build_source
   source_tree_paths:
@@ -211,18 +211,6 @@ repositories:
   commit_links:
     aosp-17: https://github.com/PocoF3Releases/android_bootable_recovery/commit/2bf294c5e8af400c49ccdbc5aac48a2bd99f0fd1
   local_a17: matches_selected_ref
-- repository: https://github.com/PocoF3Releases/android_hardware_interfaces
-  role: build_source
-  source_tree_paths:
-  - hardware/interfaces
-  selected_ref: aosp-17
-  refs:
-    aosp-17: 5cb4b8f71cc79f6b605f1e561acaf7d3176a3868
-  commit_links:
-    aosp-17: https://github.com/PocoF3Releases/android_hardware_interfaces/commit/5cb4b8f71cc79f6b605f1e561acaf7d3176a3868
-  local_a17:
-    head: 1c0e02bb0c45d1c95786d2668f0cb647012e3fcb
-    kind: authored_recovery_overlay
 workspace:
   android17_root: ~/synkaeon
   recovery_workflow: operations/framework-manifest.md
