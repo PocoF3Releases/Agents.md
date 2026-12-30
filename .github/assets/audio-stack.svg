@@ -52,9 +52,9 @@
   <text class="label" x="628" y="39" font-size="16"><tspan x="628" dy="0">Dolby and MiSound effects</tspan></text>
   <text class="detail" x="628" y="58" font-size="13.5"><tspan x="628" dy="0">vendor/xiaomi/alioth</tspan><tspan x="628" dy="16">vendor/xiaomi/sm8250-common</tspan></text>
   </g>
-  <g class="last" role="graphics-symbol" aria-label="Qualcomm Audio HAL, hardware/qcom-caf/sm8250/audio">
+  <g class="last" role="graphics-symbol" aria-label="Qualcomm Audio HAL, hardware/qcom-caf/sm8250-xiaomi/audio">
   <rect class="node" x="616" y="103" width="241" height="52" rx="7"/>
   <text class="label" x="628" y="125" font-size="16"><tspan x="628" dy="0">Qualcomm Audio HAL</tspan></text>
-  <text class="detail" x="628" y="144" font-size="13.5"><tspan x="628" dy="0">hardware/qcom-caf/sm8250/audio</tspan></text>
+  <text class="detail" x="628" y="144" font-size="13.5"><tspan x="628" dy="0">hardware/qcom-caf/sm8250-xiaomi/audio</tspan></text>
   </g>
 </svg>

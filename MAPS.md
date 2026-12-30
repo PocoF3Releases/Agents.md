@@ -192,7 +192,7 @@ Track product configuration, control policy, the active effect, and the audio HA
 | --- | --- | --- |
 | Product and controls | `device/xiaomi/alioth`<br>`device/xiaomi/sm8250-common` | XiaomiParts, headset choices, audio policy and effect registration. |
 | Dolby controller | `hardware/xiaomi/dolby` | Settings and DAP state, game eligibility, and route changes. |
-| Framework and HAL | `frameworks/av`<br>`hardware/qcom-caf/sm8250/audio` | AudioFlinger effect ownership and Qualcomm playback/capture integration. |
+| Framework and HAL | `frameworks/av`<br>`hardware/qcom-caf/sm8250-xiaomi/audio` | AudioFlinger effect ownership and Qualcomm playback/capture integration. |
 | Vendor effect and DSP | `vendor/xiaomi/sm8250-common`<br>`vendor/xiaomi/alioth` | Patched MiSound binary, board DSP resources and factory calibration. |
 
 For stock comparisons, start at ~/miui/out/vendor/etc/audio_effects.xml.
@@ -233,7 +233,7 @@ Refresh policy, composition, kernel display, and userspace graphics are distinct
 | Area | Location | Used for |
 | --- | --- | --- |
 | Device policy | `device/xiaomi/alioth`<br>`device/xiaomi/sm8250-common` | Board defaults, refresh overrides and XiaomiParts choices. |
-| Composition | `frameworks/native`<br>`hardware/qcom-caf/sm8250/display` | SurfaceFlinger and the Qualcomm display composer and gralloc. |
+| Composition | `frameworks/native`<br>`hardware/qcom-caf/sm8250-xiaomi/display` | SurfaceFlinger and the Qualcomm display composer and gralloc. |
 | Kernel and vendor | `kernel/xiaomi/sm8250`<br>`vendor/xiaomi/sm8250-common` | DRM and KGSL drivers, plus Alioth-compatible GPU userspace and firmware. |
 | Comparison evidence | `memory/gaming-graphics.md / evidence/` | Find the tested refresh and rendering limits, including parked trials. |
 

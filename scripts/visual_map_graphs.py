@@ -278,7 +278,7 @@ GRAPHS = {
             (node("framework", "AudioFlinger", "frameworks/av"),),
             (
                 node("effects", "Dolby and MiSound effects", "vendor/xiaomi/alioth", "vendor/xiaomi/sm8250-common"),
-                node("hal", "Qualcomm Audio HAL", "hardware/qcom-caf/sm8250/audio"),
+                node("hal", "Qualcomm Audio HAL", "hardware/qcom-caf/sm8250-xiaomi/audio"),
             ),
         ),
         (

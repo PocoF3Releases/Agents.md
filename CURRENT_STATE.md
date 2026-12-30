@@ -3,8 +3,9 @@
 **December 29, 2026.** Base: [Synkaeon](https://github.com/Synkaeon) 1.0 (`cnb`), checkout `~/synkaeon`, signed with Synkaeon's
 private keys in `vendor/synkaeon-priv/keys`: moving from an older release needs a data wipe. A full build runs on the phone.
 
-The phone becomes an official device: it must build on the unchanged tree with its own repositories. That layout is local until
-the device trees go to `alioth` branches. ROM-side forks are temporary; what helps other phones goes to Synkaeon as pull requests.
+Official device: device, vendor and kernel trees are in [Synkaeon-Devices](https://github.com/Synkaeon-Devices) (`cnb`, names end in
+`-alioth`); PocoF3Releases `aosp-17` holds the same commits, so push both. `synkaeon.dependencies` fetches camera and patched HALs.
+ROM-side forks are temporary and not fetched by it; what helps other phones goes to Synkaeon as pull requests.
 
 The latest public release is Evolution X 12.6 (QPR2) from December 26; open hand tests are in the
 [register](state/validation.md#v-qpr2). Only a release gets a record, a post and a banner. [Releases](state/releases.md).

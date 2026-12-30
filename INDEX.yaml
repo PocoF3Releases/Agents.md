@@ -113,7 +113,6 @@ subsystems:
     - frameworks/av
     - device/xiaomi/sm8250-common
     - vendor/xiaomi/sm8250-common
-    - external/tinycompress
   camera:
     title: Finalized MiuiCamera
     status: finalized
@@ -186,7 +185,7 @@ subsystems:
     source_paths:
     - kernel/xiaomi/sm8250
     - vendor/xiaomi/sm8250-common
-    - hardware/qcom-caf/sm8250/display
+    - hardware/qcom-caf/sm8250-xiaomi/display
   release:
     title: Release baselines and changelogs
     status: maintained

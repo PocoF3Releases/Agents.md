@@ -10,7 +10,7 @@ Checked against source and phone on December 24, 2026.
 | Driver | Stock V@0502.0 (2021-10-04) with KGSL, Vulkan 1.1, no sparse support |
 | Panel | E4 AMOLED, 1080 x 2400, 60 and 120 Hz |
 | Refresh policy | `device/xiaomi/alioth/rro_overlays/FrameworkResOverlayDevice`, `ro.surface_flinger.*` in `vendor.prop` |
-| Composer | `hardware/qcom-caf/sm8250/display` |
+| Composer | `hardware/qcom-caf/sm8250-xiaomi/display` |
 
 ## Refresh rate and colour
 
