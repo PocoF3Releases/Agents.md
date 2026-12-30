@@ -6,12 +6,15 @@ Notes for POCO F3 (alioth) development on Synkaeon Android 17 (Evolution X until
 
 ## Good to know
 
-- `~/synkaeon` holds many separate Git repositories. Our remote is `poco`, our branch `aosp-17`.
-- In `sm8250-common`, `alioth` and `frameworks/base`, local recovery commits sit on top of the published
-  ones. Put new commits below them, and push a commit ID there, because pushing `HEAD` would publish them.
+- `~/synkaeon` holds many separate Git repositories. Push device, vendor and kernel
+  commits to both Synkaeon-Devices (`cnb`) and PocoF3Releases (`aosp-17`).
+- In `frameworks/base` and `hardware/interfaces`, a local recovery commit sits on top of the published ones. Put
+  new commits below it, and push a commit ID there, because pushing `HEAD` would publish it.
 - The lunch target is `lineage_alioth-cp4a-user`. One module builds in minutes, a ROM in hours.
 - The vendor files are prebuilt. Kernel and HAL interfaces may grow, but the ones these files use must stay.
 - `hardware/xiaomi` is not part of Synkaeon, so a fix offered there has to work without it.
+- `SECURITY.md` and `docs/security/threat-model.md` tell security scanners what counts as a finding. Update
+  them with every new exported component, service, device node or accepted risk.
 - [Ready indexes](operations/repoindex.md) find old Android and Qualcomm code faster than searching the trees.
 
 ## How to work

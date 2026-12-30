@@ -94,13 +94,13 @@ list them as working. Thermal protection stays on; root modules are for diagnosi
   only for 5.15 and newer.
 - `ro.bpf.kver_override` in `device_xiaomi_sm8250-common` therefore reports 5.15.200. Raise it only when the kernel has
   every function the programs of that version use. 5.15 needed `bpf_get_netns_cookie` for sock_ops
-  ([7cb423d](https://github.com/PocoF3Releases/kernel_xiaomi_sm8250/commit/7cb423d045bc)) and socket options
-  ([10e13e9](https://github.com/PocoF3Releases/kernel_xiaomi_sm8250/commit/10e13e99dcff)).
+  ("Allow bpf_get_netns_cookie in BPF_PROG_TYPE_SOCK_OPS") and socket options
+  ("... in BPF_PROG_TYPE_CGROUP_SOCKOPT").
 - Test without installing: start the kernel with `fastboot boot`, then run the new loader and programs in a private
   mount namespace with a fresh BPF file system. Use BusyBox `mount --make-rprivate /`; the Toybox one is ignored and
   the mounts leak into the system.
 - The arm64 JIT knew only the plain atomic add, although the verifier accepts all of them ("unknown atomic op code").
-  `54e1545d3f8a` adds the rest. 24 operations gave the right result on the phone, with and without LSE instructions.
+  "bpf, arm64: Support more atomic operations" adds the rest. 24 operations gave the right result on the phone, with and without LSE instructions.
 - All 15 cgroup hooks of `netd` are attached. The wakelock timer program loads since that fix.
 - Not added on purpose: `bpf_get_attach_cookie` for uprobestats (statistics that Google configures from its servers; the
   service does not run here), and the `dmabuf` and `wakeupsources` lists (need type data of the whole kernel; the second

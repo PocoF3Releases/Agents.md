@@ -1,6 +1,6 @@
 # Rebase a fork onto its upstream base
 
-Every fork has one branch, `aosp-17`. Only the upstreams use other names, such as `cnb`.
+Every fork has one branch, `aosp-17`. The official copies in Synkaeon-Devices use `cnb`, as the upstreams do.
 
 ## What a history looks like
 
