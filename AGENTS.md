@@ -1,6 +1,7 @@
 # Alioth workhub
 
-Notes for POCO F3 (alioth) development on Synkaeon Android 17 (Evolution X until December 28, 2026).
+Notes for POCO F3 (alioth) development on Synkaeon Android 17. Until December 28, 2026 it was based on
+Evolution X, a separate project.
 [CURRENT_STATE.md](CURRENT_STATE.md) has the state and the page for each topic;
 [INDEX.yaml](INDEX.yaml) helps when the topic is unclear. Read the page a task needs, not all of them.
 

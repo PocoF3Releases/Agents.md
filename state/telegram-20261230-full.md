@@ -1,27 +1,27 @@
 📱 **Synkaeon 1.0 · POCO F3 / Redmi K40 / Mi 11X (alioth)**\
 **Android 17 QPR2 · Official · 30.12.2026**\
-Changes since Evolution X 12.6 from 26.12.2026\
+New compared with our Evolution X 12.6 build from 26.12.2026\
 \
 🎉 **First official release**\
-• Evolution X is now Synkaeon, and the F3 is one of its official devices.\
+• Synkaeon is a new, actively developed ROM, and the F3 is one of its official devices.\
 • Updates come through the Updater from now on, with the changelog in the notification.\
-• ⚠️ **Clean install needed**, also from our Evolution X builds: the ROM has new signing keys. Later updates keep your data.\
+• ⚠️ **Clean install needed**, also from our Evolution X builds: the signing keys are different. Later updates keep your data.\
 \
 🔧 **Alioth device changes**\
 • Double-tap to wake works with a cable connected again.\
 • ⚠️ Custom kernels still need the BPF changes of QPR2. Older ones do not start this ROM.\
 \
-🎨 **New look**\
-• New logo, name and icons, with a themed logo option.\
-• 12 new boot animations: Aurora, Daylight, Dots, Flip, Glitch, Halo, Pulse, Stardust, Terminal, Tide, Trace and Warp. Trace is the default.\
-• The Evolver is now Aeon Lab, with cards, tiles, new sliders and pickers, and live values on top of its pages.\
+🎨 **Look and customization**\
+• Synkaeon's own logo and icons, with a themed logo option.\
+• 12 boot animations: Aurora, Daylight, Dots, Flip, Glitch, Halo, Pulse, Stardust, Terminal, Tide, Trace and Warp. Trace is the default.\
+• Aeon Lab in Settings holds all customization, with cards, tiles and live values on top of its pages.\
 • New Android version page, turn it on in Aeon Lab, About.\
 • Theme Store shows your downloaded styles without a connection.\
 \
 ⚙️ **Quick Settings and status bar**\
 • Better landscape layout, and Dual Shade follows dark mode.\
 • Network traffic monitor with new styles and a preview.\
-• The status bar shows HD calling, Wi-Fi calling and the Wi-Fi standard again.\
+• The status bar shows HD calling, Wi-Fi calling and the Wi-Fi standard.\
 • Plasma volume panel style.\
 \
 🔔 **Notifications and lock screen**\

@@ -1,0 +1,101 @@
+[CENTER][IMG]https://raw.githubusercontent.com/Synkaeon/.github/main/profile/xda/banner.png[/IMG]
+
+[SIZE=6][B][COLOR=rgb(124, 110, 245)]POCO F3 / REDMI K40 / Mi 11X[/COLOR]
+[alioth/aliothin][/B][/SIZE]
+
+[SIZE=5][B]Synkaeon 1.0 | Android 17 QPR2[/B][/SIZE]
+
+Synkaeon is a fast-moving Android ROM that stays stable enough for daily use, with deep customization that doesn't get in the way. The name joins "synk", from "sync", and "aeon", a very long span of time.
+
+[URL='https://xdaforums.com/m/joeyhuab.4936496/']Joey[/URL] - Founder/Lead Developer
+[URL='https://github.com/johnmart19']Ivan Martynov[/URL], [URL='https://github.com/QuinceROMs']Quince[/URL], [URL='https://github.com/ahmedtohamy1']Ahmed Tohamy[/URL], [URL='https://github.com/NullCode1337']NullCode[/URL] - Source contributors
+
+[IMG]https://raw.githubusercontent.com/Synkaeon/.github/main/profile/xda/features.png[/IMG][/CENTER]
+
+[LIST]
+[*][B]Aeon Lab:[/B] all customization in one place in Settings
+[*][B]Themes:[/B] fonts, emoji, icon packs, Monet settings, Liquid Glass, volume panel styles, boot and screen off animations
+[*][B]Lock screen:[/B] clock styles, widgets, Now Playing, edge light, weather, charging animations
+[*][B]Status bar:[/B] dynamic island, battery styles and battery bar, network traffic, clock styles, custom logo
+[*][B]Quick settings:[/B] panel styles, header image, slider styles, tile layout and animations
+[*][B]Notifications:[/B] open apps in a bubble, compact heads-up, themed app icons
+[*][B]Extras:[/B] shake and three-finger gestures, Smart Pixels, per-app sensor block
+[*][B]For alioth:[/B] Xiaomi Camera, Xiaomi Parts with thermal profiles, game touch controls and refresh rate per app, Dolby Atmos, MiSound, screen recording at up to 120 fps, and the phone can turn itself on for alarms
+[/LIST]
+
+[CENTER][IMG]https://raw.githubusercontent.com/Synkaeon/.github/main/profile/xda/known-issues.png[/IMG]
+
+[SIZE=5][B][COLOR=red]DO NOT FLASH GAPPS, THEY ARE ALREADY INCLUDED[/COLOR][/B][/SIZE][/CENTER]
+
+[LIST]
+[*]Nothing known so far
+[/LIST]
+
+[CENTER]Found something else? Send a log in the chat or in this thread.
+
+[IMG]https://raw.githubusercontent.com/Synkaeon/.github/main/profile/xda/installation.png[/IMG][/CENTER]
+
+[SPOILER="Installation"]
+[SIZE=5][B][COLOR=rgb(124, 110, 245)]First time install[/COLOR][/B][/SIZE]
+[COLOR=red][B]This wipes your phone. Back up your files first.[/B][/COLOR]
+[COLOR=rgb(251, 160, 38)](Note: the zip does not include firmware, get the latest for your phone [URL='https://xmfirmwareupdater.com/firmware/alioth/']here[/URL])[/COLOR]
+[LIST=1]
+[*]Download the [URL='https://downloads.sourceforge.net/project/synkaeon-alioth/1.0/Synkaeon-17.0-20261230-alioth-1.0-Official.zip']ROM[/URL]
+[*]Download the images from the same build: [URL='https://downloads.sourceforge.net/project/synkaeon-alioth/1.0/boot.img']boot[/URL], [URL='https://downloads.sourceforge.net/project/synkaeon-alioth/1.0/dtbo.img']dtbo[/URL], [URL='https://downloads.sourceforge.net/project/synkaeon-alioth/1.0/vendor_boot.img']vendor_boot[/URL]
+[*]Reboot to bootloader
+[*]fastboot flash boot boot.img
+[*]fastboot flash dtbo dtbo.img
+[*]fastboot flash vendor_boot vendor_boot.img
+[*]fastboot reboot recovery
+[*]Go to Factory reset -> Format data/factory reset and confirm
+[*]Go back, then to Apply update -> Apply from ADB
+[*]adb sideload rom.zip (replace "rom" with the actual filename)
+[*]Optional: reboot to recovery again to sideload add-ons (e.g. Magisk)
+[*]Reboot to system
+[/LIST]
+
+[SIZE=5][B][COLOR=rgb(124, 110, 245)]Update[/COLOR][/B][/SIZE]
+[LIST=1]
+[*]Reboot to recovery
+[*]Go to Apply update -> Apply from ADB
+[*]adb sideload rom.zip (replace "rom" with the actual filename)
+[*]Optional: reboot to recovery again to sideload add-ons (e.g. Magisk)
+[*]Reboot to system
+[/LIST]
+
+[SIZE=5][B][COLOR=rgb(124, 110, 245)]OTA[/COLOR][/B][/SIZE]
+[LIST=1]
+[*]Check for updates in the Updater. If there is one, select "Download and install"
+[*]Reboot
+[/LIST]
+[/SPOILER]
+
+[CENTER][URL='https://www.paypal.com/donate/?hosted_button_id=Z9M7JRG2G83R8'][IMG]https://raw.githubusercontent.com/Synkaeon/.github/main/profile/xda/donate.png[/IMG][/URL] [URL='https://discord.gg/kRJuWw3cHW'][IMG]https://raw.githubusercontent.com/Synkaeon/.github/main/profile/xda/chat.png[/IMG][/URL]
+
+[IMG]https://raw.githubusercontent.com/Synkaeon/.github/main/profile/xda/source.png[/IMG][/CENTER]
+
+[TABLE]
+[TR]
+[TD][B]Android version:[/B] [URL='https://github.com/Synkaeon/manifest/tree/cnb']17 QPR2[/URL][/TD]
+[/TR]
+[TR]
+[TD][B]Security patch level:[/B] [URL='https://source.android.com/docs/security/bulletin/2026/2026-12-01']December 2026[/URL][/TD]
+[/TR]
+[TR]
+[TD][B]Changelog:[/B] [URL='https://raw.githubusercontent.com/Synkaeon/OTA/cnb/changelogs/alioth.txt']Synkaeon 1.0[/URL][/TD]
+[/TR]
+[TR]
+[TD][B]Build author:[/B] [URL='https://xdaforums.com/m/johnmart19.9571345/']johnmart19[/URL][/TD]
+[/TR]
+[TR]
+[TD][B]Kernel source:[/B] [URL]https://github.com/Synkaeon-Devices/kernel_xiaomi_sm8250-alioth[/URL][/TD]
+[/TR]
+[TR]
+[TD][B]Device trees:[/B] [URL]https://github.com/Synkaeon-Devices[/URL][/TD]
+[/TR]
+[TR]
+[TD][B]Source code:[/B] [URL]https://github.com/Synkaeon[/URL][/TD]
+[/TR]
+[/TABLE]
+
+[CENTER]Built on AOSP and [URL='https://github.com/LineageOS']LineageOS[/URL]. Thanks to everyone whose work is in here![/CENTER]

@@ -5,7 +5,7 @@ private keys in `vendor/synkaeon-priv/keys`: moving from an older release needs 
 
 It is an official device now. `synkaeon.dependencies` fetches the patched HALs, but not our temporary ROM-side forks.
 
-The latest public release is Evolution X 12.6 (QPR2) from December 26; open hand tests are in the
+The latest public release is Synkaeon 1.0 from December 30, official; open hand tests are in the
 [register](state/validation.md#v-qpr2). Only a release gets a record, a post and a banner. [Releases](state/releases.md).
 
 The checkout has optional recovery patches; published branches use stock recovery. Password and Weaver

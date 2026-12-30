@@ -8,7 +8,7 @@ The [validation register](../state/validation.md) owns dated acceptance.
 
 ![Android source layout](../.github/assets/source-workspaces.svg)
 
-Since December 28 the manifest is Synkaeon `cnb` (before: Evolution X `cnb-q2`).
+Since December 28 the manifest is Synkaeon `cnb`. Before, we built on Evolution X, a separate project.
 `.repo/local_manifests/alioth.xml` selects our 18 projects, all on `aosp-17`. The ledger lists the ones with
 local recovery commits. Read each actual
 Git top-level, HEAD, remote, and local edits before relying on the effective

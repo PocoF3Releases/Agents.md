@@ -4,7 +4,7 @@
 
 ![Source to release evidence](../.github/assets/validation-flow.svg)
 
-**December 26 publication baseline**, confirmed December 27. Exclude features already announced through that build.
+**December 30 publication baseline**, Synkaeon 1.0. Exclude features already announced through that build.
 
 Android 17 historical published baseline: **23.09.2026 / Evolution X v12.2**,
 from maintainer-supplied September 22/23 notes. Exact ZIP hashes/included-commit
@@ -50,10 +50,12 @@ not established. Historical VDS presence is not proof it survives current resync
 
 See [Telegram posts](../operations/telegram-posts.md).
 
-## December 30 draft, Synkaeon 1.0
+## December 30 published release, Synkaeon 1.0
 
 First official release: [full](telegram-20261230-full.md), [short](telegram-20261230-short.md). Compared with the
-December 26 release. Waits for the merge of the OTA pull request.
+December 26 release. Published by the merge of [Synkaeon/OTA pull request 11](https://github.com/Synkaeon/OTA/pull/11). ZIP SHA-256
+`0d0358d84a1e3ba59691be7e77ed65ba4f9c20aa11df08c0da68696d15629d93`, kernel `#1`.
+The [XDA thread](xda-alioth.txt) comes from the generator in Synkaeon/XDA.
 
 ## PBRP release
 
