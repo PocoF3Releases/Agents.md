@@ -115,9 +115,9 @@ repositories:
   - frameworks/base
   selected_ref: aosp-17
   refs:
-    aosp-17: 0032fb5a5401a38e307aae9351d06d39f82e954e
+    aosp-17: aae2344529bec78a1c923ddaab48b5d9f1961b4d
   commit_links:
-    aosp-17: https://github.com/PocoF3Releases/frameworks_base/commit/0032fb5a5401a38e307aae9351d06d39f82e954e
+    aosp-17: https://github.com/PocoF3Releases/frameworks_base/commit/aae2344529bec78a1c923ddaab48b5d9f1961b4d
   local_a17:
     head: 9b4d5cc466a0bbbc815ae972154a3af8d82023f8
     kind: authored_recovery_overlay
@@ -128,9 +128,9 @@ repositories:
   - frameworks/native
   selected_ref: aosp-17
   refs:
-    aosp-17: 9c6ec7e4aa566c5c2118ab855a967445007820c9
+    aosp-17: 40e649fbae6825d4f44e5e48d9126db08135ff15
   commit_links:
-    aosp-17: https://github.com/PocoF3Releases/frameworks_native/commit/9c6ec7e4aa566c5c2118ab855a967445007820c9
+    aosp-17: https://github.com/PocoF3Releases/frameworks_native/commit/40e649fbae6825d4f44e5e48d9126db08135ff15
   local_a17: matches_selected_ref
 - repository: https://github.com/PocoF3Releases/frameworks_opt_telephony
   role: build_source
