@@ -15,6 +15,10 @@ $P restore before    # puts every difference back and says what is left
 Saved states contain private data, so they stay in `~/.cache/alioth-phone`. Calls to ADB wait for each
 other, because parallel ones can hang the Windows server.
 
+An equal settings list does not prove that the phone is back to normal. If an animation scale is only deleted,
+the window manager keeps the last speed until the next restart, and most apps stay slow. `restore` therefore sets
+it to 1 first. When you change one by hand, put it back with `settings put global animator_duration_scale 1.0`.
+
 ## Install a ROM
 
 `install/install.sh ROM.zip` writes the ROM into the slot that is not running and keeps the data. The file
@@ -30,6 +34,7 @@ $E/out/host/linux-x86/bin/d8 --min-api 34 --lib $E/prebuilts/sdk/current/system/
 ```
 
 Checked on December 27, 2026: every `f3.py` command on the phone; `install.sh` only with `--print`, where
-it gave the same script that installed the December 26 release. A full install with this version is still open.
+it gave the same script that installed the December 26 release. On December 31 `install.sh` and `root.sh` installed
+a full ROM into the other slot, with data and Magisk kept.
 
 `kernel.sh [write]` puts a kernel `Image` from `/data/local/tmp` into the running slot and keeps Magisk. Without `write` it only checks the new image.

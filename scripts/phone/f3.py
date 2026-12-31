@@ -23,6 +23,7 @@ import time
 ADB = os.environ.get('ADB') or ('/mnt/d/platform-tools/adb.exe' if os.path.exists('/mnt/d/platform-tools/adb.exe') else 'adb')
 CACHE = os.path.expanduser('~/.cache/alioth-phone')
 STREAMS = {1: 'system', 2: 'ring', 3: 'media', 4: 'alarm', 5: 'notification'}
+SCALES = ('window_animation_scale', 'transition_animation_scale', 'animator_duration_scale')
 # These change by themselves and say nothing about a test.
 NOISE = ('boot_count', 'global/last_', 'secure/last_', 'next_alarm', 'timestamp', 'config_update', 'usage_', 'system/volume_')
 
@@ -84,6 +85,9 @@ def restore(old):
         table, name = key.split('/', 1)
         if table != 'volume':
             value = old.get(key)
+            if value is None and name in SCALES:
+                # The window manager keeps its last speed when the value only disappears.
+                lines.append(f'settings put {table} {name} 1; sleep 1')
             lines.append(f'settings put {table} {name} {shlex.quote(value)}' if value is not None else f'settings delete {table} {name}')
     if lines:
         root('\n'.join(lines))
