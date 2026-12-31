@@ -6,6 +6,18 @@ banners must exclude already-announced equivalents. Use the same concise,
 verified highlights as the current copy. Technical acceptance evidence remains
 in validation, separate from Telegram copy.
 
+## Synkaeon release banner
+
+[`device-banner.py`](../scripts/device-banner.py) draws the banner of Synkaeon's release posts in 4K, for every
+device in [Synkaeon/OTA](https://github.com/Synkaeon/OTA). Names, maintainer, version and picture come from there:
+
+```bash
+python3 scripts/device-banner.py alioth
+```
+
+`all` makes every device; `--image`, `--name` and `--maintainer` serve a device without an entry. It needs Python 3.9
+and Chrome. When `.github/announce.py` in Synkaeon/OTA changes its layout, change this script too.
+
 ## Android 17 style — mandatory
 
 Use an Arknights-inspired industrial/dystopian composition and a red-and-black
