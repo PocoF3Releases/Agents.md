@@ -1,11 +1,12 @@
 # Current state
 
-**December 29, 2026.** Base: [Synkaeon](https://github.com/Synkaeon) 1.0 (`cnb`), checkout `~/synkaeon`, signed with Synkaeon's
-private keys in `vendor/synkaeon-priv/keys`: moving from an older release needs a data wipe. A full build runs on the phone.
+**December 31, 2026.** Base: [Synkaeon](https://github.com/Synkaeon) 1.0 (`cnb`), checkout `~/synkaeon`, signed with Synkaeon's
+private keys in `vendor/synkaeon-priv/keys`: moving from an older release needs a data wipe. The phone runs a
+[test build](evidence/glass-20261231.md).
 
 It is an official device now. `synkaeon.dependencies` fetches the patched HALs, but not our temporary ROM-side forks.
 
-The latest public release is Synkaeon 1.0 from December 30, official; open hand tests are in the
+The latest public release is Synkaeon 1.0 from December 30, official; open tests: the
 [register](state/validation.md#v-qpr2). Only a release gets a record, a post and a banner. [Releases](state/releases.md).
 
 The checkout has optional recovery patches; published branches use stock recovery. Password and Weaver

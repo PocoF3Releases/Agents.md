@@ -24,6 +24,10 @@ Tests run at volume 0, and anything audible is asked first.
 
 - Commit first: the kernel name contains the commit. If its objects are older, remove
   `out/target/product/alioth/obj/KERNEL_OBJ` before a release build.
+- For a quick check of SystemUI code, build `SystemUI-core`. The plain `SystemUI` app does not link here, because
+  the ROM uses `SystemUIGoogle`.
+- A new hidden method in the public framework needs the `@Hide` annotation. The old `@hide` tag stops the whole
+  build, but not a build of SystemUI alone.
 - A build of the same day has the same file name. Move the old ZIP away to keep it as a fallback, and tell
   builds apart with `ro.build.version.incremental`.
 

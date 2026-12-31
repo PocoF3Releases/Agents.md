@@ -40,13 +40,31 @@ wsl --list --online
 
 An imported distro may start as root. Confirm the existing Linux user, then set `[user]` / `default=<existing-linux-user>` in `/etc/wsl.conf`; restart that distro when no tasks are running. Preserve its other configuration. Do not assume a Windows username is the Linux username. The latest inspected environment is Ubuntu 26.04.1 LTS. Use the checkout-provided JDK for builds; analysis tools may require their own JDK.
 
-Keep Android source inside the Linux filesystem, such as `~/synkaeon`, rather than `/mnt/c`. Access it from Windows with `\\wsl.localhost\<distro>\home\<linux-user>\evo`. After a Windows rename or distro import, update workspace shortcuts and tool paths instead of hardcoding the former account name. Run Linux tools through Bash:
+Keep Android source inside the Linux filesystem, such as `~/synkaeon`, rather than `/mnt/c`. Access it from Windows with `\\wsl.localhost\<distro>\home\<linux-user>\synkaeon`. After a Windows rename or distro import, update workspace shortcuts and tool paths instead of hardcoding the former account name. Run Linux tools through Bash:
 
 ```powershell
 wsl -d Ubuntu -- bash -lc 'cd ~/synkaeon && git -C hardware/xiaomi status --short --branch'
 ```
 
 Use a Bash script or pipe a Python script to `wsl -d Ubuntu -- python3 -` for complex operations; avoid interpolating PowerShell variables into shell code.
+
+### Memory for ROM builds
+
+WSL takes half of the PC's memory and adds swap unless told otherwise. This PC has 128 GB and uses this
+`%UserProfile%\.wslconfig` since December 31, 2026:
+
+```ini
+[wsl2]
+memory=90GB
+swap=0
+
+[experimental]
+autoMemoryReclaim=disabled
+```
+
+The last line keeps the file cache while WSL is idle. Soong's analysis alone needs more than 50 GB for this tree.
+Apply a change with `wsl --shutdown`, only after builds have stopped. A full build took 52 minutes with 20 jobs on a
+Ryzen 7 5800X3D ([settings reference](https://learn.microsoft.com/en-us/windows/wsl/wsl-config)).
 
 ## Restore knowledge first
 
