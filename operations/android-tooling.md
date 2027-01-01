@@ -2,7 +2,7 @@
 
 ![Windows and WSL tools](../.github/assets/tooling-map.svg)
 
-The tool table was checked on December 25. Use [workstation recovery](workstation-recovery.md) for backups and source setup. Set command paths explicitly and inspect existing destinations before replacing files.
+The tool table was checked on January 2, 2027. `~/tools/env.sh`, sourced by `~/.bashrc`, adds `~/tools/bin` and the LLVM of the checkout at the end of the path, and `romclang` puts that Clang first for one shell. Use [workstation recovery](workstation-recovery.md) for backups and source setup. Set command paths explicitly and inspect existing destinations before replacing files.
 
 [Source/tool verification record](../evidence/source-tools-20261023.json).
 
@@ -11,8 +11,12 @@ The tool table was checked on December 25. Use [workstation recovery](workstatio
 | Tool | Installed version / location | Check |
 | --- | --- | --- |
 | cppcheck, Prettier, Ruff, ShellCheck, yamllint | `~/.local/bin` | Source checks |
-| JADX, Ghidra, detekt, Python measuring tools | Not installed | Download them again when a task needs them |
-| Apktool, apksigner, aapt, TShark, Binwalk | Not installed | Use the checkout's `aapt2`, `apksigner` and extraction tools |
+| JADX 1.5.7, Apktool 3.1.0, baksmali and smali 3.0.10, Vineflower 1.12.0, ripgrep 16.0.0 | `~/tools/bin` | Downloads match the digests on GitHub; each prints its version |
+| samloader 3.0.0, payload-dumper-go 2.1.0, `fsck.erofs`, `lpunpack`, `magiskboot` | `~/tools/bin` | Unpacking firmware |
+| Ghidra 12.2, detekt 1.23.8 | `ghidra-headless` and `detekt` in `~/tools/bin` | Check that the download in `~/tools/dl` is complete first; detekt has no digest |
+| Python: lief, capstone, pyelftools, pycryptodome, protobuf, lz4, Pillow, numpy | `re-python` (`~/tools/venv`) | Import test passes |
+| aapt2, apksigner, dexdump | `~/tools/bin`, from the checkout | Version prints |
+| TShark, Binwalk | Not installed | Need `sudo apt` |
 | LLVM tools | Checkout `llvm-binutils-stable` | `llvm-objdump --version` passes |
 
 Check a downloaded release against the digest on GitHub. Ghidra 12.2 needs JDK 25; the checkout has it at `~/synkaeon/prebuilts/jdk/jdk25/linux-x86`, to be set in Ghidra's `support/launch.properties`. JADX 1.5.7 works with `jdk21` beside it. Do not replace the global Java or compiler.
@@ -68,7 +72,7 @@ For convenient relinking, keep these exports in a private, reviewable environmen
 
 ## Ghidra and APK analysis
 
-Neither tool is installed now. Unpack a release outside the source tree and call it by path. Official distributions and setup references: [Ghidra releases](https://github.com/NationalSecurityAgency/ghidra/releases), [JADX releases](https://github.com/skylot/jadx/releases), [Ghidra setup](https://github.com/NationalSecurityAgency/ghidra/blob/master/GhidraDocs/GettingStarted.md).
+Both are in `~/tools`, outside the source tree. Firmware for comparison is in folders named by codename, such as `~/stallion/out`, which is the Pixel 10a that SettingsGoogle and SystemUIGoogle come from. Official distributions and setup references: [Ghidra releases](https://github.com/NationalSecurityAgency/ghidra/releases), [JADX releases](https://github.com/skylot/jadx/releases), [Ghidra setup](https://github.com/NationalSecurityAgency/ghidra/blob/master/GhidraDocs/GettingStarted.md).
 
 Analyze only copies in a new private directory. Do not publish proprietary APKs, ELF files, credentials or extracted personal data. Copy SQLite WAL companions before opening a database read-only. Decompiler output is a hypothesis: verify ABI, relocations, callers and instruction bytes against the exact binary. Headless startup is not a completed decompilation test. Keep saved projects before version upgrades.
 
