@@ -37,6 +37,7 @@ Clang r596125, ThinLTO and CFI.
 | Change worth knowing | Record |
 | --- | --- |
 | Apps read the clock without a kernel entry, `ARM_ARCH_TIMER_VCT_ACCESS` | [Clock reads](../evidence/clock-trap-20270101.md) |
+| No logs that nobody can read, app compression skips shared pages, earlier memory cleanup | [Hidden costs](../evidence/hidden-costs-20270101.md) |
 | Fewer ACKs make Wi-Fi downloads faster, `net.ipv4.tcp_ack_spacing_us` | [Wi-Fi speed](../evidence/wifi-speed-20261223.md) |
 | Stock brightness range, heat dimming, better DC dimming | [Brightness](../evidence/device-recheck-20261224.md) |
 | Reported battery temperature has a floor for replacement packs | [Thermistor](../evidence/battery-thermistor-20261031.md) |

@@ -14,9 +14,9 @@ repositories:
   - device/xiaomi/sm8250-common
   selected_ref: aosp-17
   refs:
-    aosp-17: 2ce09cd69aeb76cb7829806c1200f7556b8f6b6c
+    aosp-17: 000c64dbbd406a26606188b21f20d3e71f892f65
   commit_links:
-    aosp-17: https://github.com/PocoF3Releases/device_xiaomi_sm8250-common/commit/2ce09cd69aeb76cb7829806c1200f7556b8f6b6c
+    aosp-17: https://github.com/PocoF3Releases/device_xiaomi_sm8250-common/commit/000c64dbbd406a26606188b21f20d3e71f892f65
   local_a17: matches_selected_ref
   observation: Same commits as Synkaeon-Devices/device_xiaomi_sm8250-common-alioth, branch cnb.
 - repository: https://github.com/PocoF3Releases/device_xiaomi_alioth
@@ -57,9 +57,9 @@ repositories:
   - kernel/xiaomi/sm8250
   selected_ref: aosp-17
   refs:
-    aosp-17: faa60d8927f8de7ef5ae87c340ecf883513b254d
+    aosp-17: 84093e9963eaec1ee4dc90b2456b98150469de5b
   commit_links:
-    aosp-17: https://github.com/PocoF3Releases/kernel_xiaomi_sm8250/commit/faa60d8927f8de7ef5ae87c340ecf883513b254d
+    aosp-17: https://github.com/PocoF3Releases/kernel_xiaomi_sm8250/commit/84093e9963eaec1ee4dc90b2456b98150469de5b
   local_a17: matches_selected_ref
   observation: 'Canonical base: LineageOS/android_kernel_qcom_sm8250 lineage-20 at 09e2ef5ec889,
     current on December 24.'

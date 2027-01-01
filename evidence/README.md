@@ -24,6 +24,7 @@ Commit links in old records can point to replaced commits, and some old reposito
 | [December 23 components](components-20261223.md) | Speakers, microphones, harmless kernel messages |
 | [December 23 GNSS](gnss-20261223.md) | Antenna paths, settings against stock |
 | [December 23 Wi-Fi speed](wifi-speed-20261223.md) | Slow downloads and the ACK spacing fix |
+| [Hidden costs, January 1](hidden-costs-20270101.md) | Unread driver logs, app compression, memory cleanup, and suspects that cost nothing |
 | [Clock reads, January 1](clock-trap-20270101.md) | Why Chrome entered the kernel so often, kernel fix, advice for other 4.19 devices |
 | [Glass rework, December 31](glass-20261231.md) | Review, fixes and F3 test of the glass pull requests, with pictures and speed |
 | [December 22 release](release-smoke-20261222.md) | Phone checks, USB restart fix |
