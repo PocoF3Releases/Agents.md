@@ -28,6 +28,7 @@ Commit links in old records can point to replaced commits, and some old reposito
 | [Clock reads, January 1](clock-trap-20270101.md) | Why Chrome entered the kernel so often, kernel fix, advice for other 4.19 devices |
 | [Glass rework, December 31](glass-20261231.md) | Review, fixes and F3 test of the glass pull requests, with pictures and speed |
 | [Fixes of January 1](fixes-20270101.md) | F3 test of the fixes for clocks, Pulse, album art, background work and the app sandbox, with pictures |
+| [Fixes of January 2](fixes-20270102.md) | F3 test of charging animations, battery bar, ColorOS sizes, access from other apps and A-GPS, with pictures |
 | [OEM styles, January 2](oem-styles-20270102.md) | Our styles compared with real HyperOS firmware, with renders |
 | [December 22 release](release-smoke-20261222.md) | Phone checks, USB restart fix |
 | [December 22 merged requests](upstream-prs-20261222.md) | What Evolution X took over |
