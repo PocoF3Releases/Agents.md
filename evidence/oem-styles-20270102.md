@@ -9,6 +9,7 @@ Sizes, colors and behavior are read from the firmware. The code and drawings are
 | ColorOS animated icons and light effects | ColorOS 17, OnePlus 16 | Drawn anew with our own code |
 | ColorOS sizes, volume panel and charging animation | ColorOS 17, OnePlus 16 | Sizes, strength of icons, drag and timeout of the volume panel, level in the charging ring |
 | ColorOS notification pile | ColorOS 17, OnePlus 16 | New option, off by default |
+| Lock screen clocks | HyperOS 4, ColorOS 17, One UI 9 | 13 new clocks and three styles for the shortcuts |
 
 These pictures are renders from the values and fonts in the layouts, not screenshots. They are not proof that the
 code works on a phone.
@@ -18,3 +19,9 @@ code works on a phone.
 ![Own animated icons of the ColorOS style, from off to on](oem-styles-20270102/coloros-icons.webp)
 ![Own light effects of the ColorOS style](oem-styles-20270102/coloros-lights.webp)
 ![Notification pile on dark and on glass](oem-styles-20270102/coloros-pile.webp)
+
+New lock screen clocks. The rows are without notifications, with notifications, and always-on.
+
+![HyperOS clocks](oem-styles-20270102/lock-hyperos.webp)
+![ColorOS clocks](oem-styles-20270102/lock-coloros.webp)
+![One UI clocks](oem-styles-20270102/lock-oneui.webp)
