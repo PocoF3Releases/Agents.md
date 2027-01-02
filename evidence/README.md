@@ -29,7 +29,7 @@ Commit links in old records can point to replaced commits, and some old reposito
 | [Glass rework, December 31](glass-20261231.md) | Review, fixes and F3 test of the glass pull requests, with pictures and speed |
 | [Fixes of January 1](fixes-20270101.md) | F3 test of clocks, Pulse, album art, background work and the app sandbox, with pictures |
 | [Fixes of January 2](fixes-20270102.md) | F3 test of charging, battery bar, ColorOS and access from other apps |
-| [OEM styles, January 2](oem-styles-20270102.md) | Styles compared with real firmware, renders |
+| OEM styles, January 2: [draft](oem-styles-20270102.md), [F3 test](oem-test-20270102.md) | With firmware |
 | [December 22 release](release-smoke-20261222.md) | Phone checks, USB restart fix |
 | [December 22 merged requests](upstream-prs-20261222.md) | What Evolution X took over |
 | [December 23 charge limits](charge-limits-20261223.md) | Charger, socket and battery ratings against our limits |
